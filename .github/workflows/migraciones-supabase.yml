@@ -10,10 +10,10 @@
 # registradas. Es el flujo que documenta Supabase en "Managing environments"
 # (supabase.com/docs/guides/deployment/managing-environments, 14-10-2026).
 #
-# Las migraciones anteriores al 14-10-2026 se aplicaron a mano y no constan en
-# el registro de Supabase: sin el paso "Registrar las aplicadas a mano", db push
-# intentaría crear otra vez las tablas y fallaría. Marcarlas de nuevo es
-# inofensivo, así que el paso se queda.
+# Las migraciones anteriores al 14-10-2026 se aplicaron a mano; se marcaron como
+# aplicadas con `supabase migration repair` en los primeros runs (14-10-2026) y ya
+# constan en el registro de Supabase. En un repo nuevo con migraciones a mano hay
+# que hacer ese repair una vez, con --remote --yes (la CLI 3.x pide confirmación).
 #
 # Necesita dos secretos nuevos (Settings > Secrets and variables > Actions):
 #   SUPABASE_ACCESS_TOKEN  token personal (supabase.com/dashboard/account/tokens)
@@ -74,14 +74,8 @@ jobs:
           ref=$(echo "$SUPABASE_URL" | sed -E 's#https://([^.]+)\..*#\1#')
           supabase link --project-ref "$ref"
 
-      - name: Registrar las aplicadas a mano
-        run: |
-          for version in 20260914200000 20260915090000 20260929120000; do
-            supabase migration repair --remote --password "$SUPABASE_DB_PASSWORD" --status applied "$version"
-          done
-
       - name: Aplicar las pendientes
-        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
+        run: supabase db push --remote --yes --password "$SUPABASE_DB_PASSWORD"
 
       - name: Regenerar los tipos de la base
         run: supabase gen types typescript --remote --schema public > src/lib/supabase/tipos.ts
