@@ -1,11 +1,11 @@
 import 'server-only';
-import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Db } from '@/lib/supabase/db';
 import { registrarErrorDb } from '@/lib/supabase/errores';
 import type { NuevaEntrevista } from './esquema';
 
 export type Entrevista = NuevaEntrevista & { id: string; creada_en: string };
 
-export async function listarEntrevistas(db: SupabaseClient, userId: string): Promise<Entrevista[]> {
+export async function listarEntrevistas(db: Db, userId: string): Promise<Entrevista[]> {
   const { data } = await db
     .from('entrevistas')
     .select('*')
@@ -15,7 +15,7 @@ export async function listarEntrevistas(db: SupabaseClient, userId: string): Pro
 }
 
 export async function crearEntrevista(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   e: NuevaEntrevista,
 ): Promise<{ ok: boolean }> {
@@ -24,7 +24,7 @@ export async function crearEntrevista(
   return { ok: !error };
 }
 
-export async function borrarEntrevista(db: SupabaseClient, id: string): Promise<{ ok: boolean }> {
+export async function borrarEntrevista(db: Db, id: string): Promise<{ ok: boolean }> {
   const { error } = await db.from('entrevistas').delete().eq('id', id);
   return { ok: !error };
 }

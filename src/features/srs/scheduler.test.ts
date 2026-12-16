@@ -72,3 +72,22 @@ describe('repasar', () => {
     expect(estaVencida(card, dias(400))).toBe(true);
   });
 });
+
+describe('retención deseada', () => {
+  // Misma historia, distinta retención: quien acepta recordar menos espera más
+  // entre repasos, y quien quiere recordar más, menos.
+  function intervaloTrasDosBien(retencion: 0.8 | 0.85 | 0.9) {
+    const primera = repasar(tarjetaNueva(T0), 'good', T0, retencion).card;
+    const cuando = new Date(primera.due.getTime());
+    return repasar(primera, 'good', cuando, retencion).card.scheduled_days;
+  }
+  it('con menos retención los repasos se espacian más', () => {
+    expect(intervaloTrasDosBien(0.8)).toBeGreaterThan(intervaloTrasDosBien(0.85));
+    expect(intervaloTrasDosBien(0.85)).toBeGreaterThan(intervaloTrasDosBien(0.9));
+  });
+  it('sin indicarla se usa la de serie, 0,85', () => {
+    const a = repasar(tarjetaNueva(T0), 'good', T0).card.scheduled_days;
+    const b = repasar(tarjetaNueva(T0), 'good', T0, 0.85).card.scheduled_days;
+    expect(a).toBe(b);
+  });
+});

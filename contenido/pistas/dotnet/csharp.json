@@ -221,6 +221,167 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "dotnet-csharp-05",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "csharp",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Activas los nullable reference types en un proyecto antiguo y salen cientos de avisos. Un compañero propone llenarlo de `!` para que desaparezcan. ¿Qué hacen de verdad los nullable reference types y por qué es mala idea ese atajo?",
+        "en": "You turn on nullable reference types in an old project and hundreds of warnings appear. A teammate suggests sprinkling `!` everywhere to make them go away. What do nullable reference types really do, and why is that shortcut a bad idea?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que un `string` no admite null y un `string?` sí, y que el compilador avisa cuando no se respeta",
+          "Aclara que es una comprobación del compilador y no cambia nada al ejecutar: no evita por sí sola un NullReferenceException"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que `!` le dice al compilador 'confía en mí' y apaga justo la protección: cada uso es un sitio donde el aviso ya no te cuida",
+          "Propone alternativas: comprobar null, reestructurar el código o anotar la API (por ejemplo con `[NotNullWhen]`), y migrar poco a poco",
+          "Menciona los casos que el análisis no ve, como un array nuevo o el `default` de un struct, que dejan referencias a null sin avisar"
+        ]
+      },
+      "respuestaModelo": "Los nullable reference types le dicen al compilador qué variables pueden valer null y cuáles no: `string` es 'siempre tiene valor' y `string?` es 'puede ser null'. Con eso, el compilador te avisa cuando asignas un posible null a algo que no lo admite, o cuando usas algo que puede ser null sin comprobarlo antes. Ojo con esto: es solo del compilador. Al ejecutar no cambia nada, y `string` y `string?` son el mismo tipo. El atajo de poner `!` por todas partes es mala idea porque `!` significa 'confía en mí, esto no es null' y apaga justo el aviso que te protegía. Cada `!` es un sitio donde ya nadie vigila. Mejor comprobar el null, reorganizar el código o anotar la API con atributos como `[NotNullWhen]`, y migrar el proyecto poco a poco. Y recuerda que hay casos que el análisis no ve, como un array recién creado (sus elementos empiezan en null) o el `default` de un struct.",
+      "resumen": "Le dicen al compilador qué puede ser null y te avisa cuando no lo respetas, pero solo al compilar: al ejecutar no cambia nada. Llenarlo de `!` apaga justo el aviso que te protege.",
+      "test": {
+        "enunciado": "¿Qué cambia al ejecutar un programa cuando activas los nullable reference types?",
+        "opciones": [
+          {
+            "texto": "El runtime lanza una excepción en cuanto asignas null a un `string`.",
+            "porque": "No: es una comprobación del compilador. El programa se ejecuta igual que antes, solo que ves avisos al compilar."
+          },
+          {
+            "texto": "Los `string?` pasan a ser un tipo distinto de `string`.",
+            "porque": "Son el mismo tipo (`System.String`). El `?` solo le cuenta al compilador qué intención tienes."
+          },
+          {
+            "texto": "Se comprueban todos los accesos y ya nunca sale un `NullReferenceException`.",
+            "porque": "No lo garantiza: hay casos que el análisis no ve (arrays nuevos, `default` de structs) y el operador `!` lo apaga."
+          },
+          {
+            "texto": "Nada: es una comprobación del compilador y solo emite avisos.",
+            "porque": "Es una función de compilación: te ayuda a encontrar errores antes, pero el comportamiento al ejecutar es el mismo."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["nullable", "compilador"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/null-safety/nullable-reference-types",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Es una función solo de compilación, `?` y `!`, atributos como NotNullWhen y los casos que el análisis no ve (structs por defecto, arrays nuevos). ms.date 2026-05-04."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-csharp-06",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "csharp",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tu API abre un `StreamReader` y, a las pocas horas, empieza a dar errores de ficheros bloqueados, aunque el recolector de basura funciona. ¿Qué se te ha olvidado y qué hace `using`?",
+        "en": "Your API opens a `StreamReader` and a few hours later it starts failing with locked files, even though the garbage collector is running. What did you forget, and what does `using` do?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que el recolector de basura libera memoria de objetos gestionados, pero no llama a `Dispose`: ficheros, conexiones y sockets se quedan abiertos",
+          "Explica que `using` llama a `Dispose` al salir del bloque, incluso si hay una excepción"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice que `using` equivale a un `try/finally` que llama a `Dispose` y que existe la forma sin llaves (`using var`), que libera al acabar el ámbito",
+          "Menciona `IAsyncDisposable` y `await using`, y que una clase con un campo `IDisposable` también debería implementarlo",
+          "Señala que `using` solo sirve para lo que se usa dentro del método; si el objeto vive más tiempo hay que gestionarlo con otra estrategia (try/finally o el contenedor de dependencias)"
+        ]
+      },
+      "respuestaModelo": "Se te ha olvidado liberar el fichero. El recolector de basura limpia la memoria de los objetos de .NET, pero no sabe nada de `Dispose`: no cierra solo los ficheros, las conexiones ni los sockets, y por eso se quedan abiertos hasta que algo lo hace explícitamente. Para eso está `using`: lo escribes delante del objeto (`using var lector = new StreamReader(...)`) y el compilador lo convierte en un `try/finally` que llama a `Dispose` al salir, también si salta una excepción por el camino. Existe en dos formas, con llaves (se libera al cerrar el bloque) y sin ellas (se libera al acabar el ámbito, por ejemplo al terminar el método). Y para objetos asíncronos hay `await using` con `IAsyncDisposable`. Una regla práctica: si una clase tiene un campo que es `IDisposable`, la clase también debería serlo.",
+      "resumen": "El recolector de basura no llama a `Dispose`, así que ficheros y conexiones se quedan abiertos. `using` lo convierte en un `try/finally` que libera al salir, aunque haya una excepción.",
+      "test": {
+        "enunciado": "¿Qué hace el compilador con un bloque `using` sobre un `StreamReader`?",
+        "opciones": [
+          {
+            "texto": "Deja que el recolector de basura cierre el fichero cuando le toque.",
+            "porque": "El recolector no llama a `Dispose`: no sabe nada de `IDisposable`. Solo sabe si un objeto tiene finalizador."
+          },
+          {
+            "texto": "Lo convierte en un try/finally que llama a `Dispose`.",
+            "porque": "Por eso el fichero se libera al salir del bloque, también si hay una excepción dentro."
+          },
+          {
+            "texto": "Cierra el fichero justo tras la primera lectura.",
+            "porque": "Se libera al terminar el bloque (o el ámbito), no antes: puedes leerlo cuantas veces quieras dentro."
+          },
+          {
+            "texto": "Hace que el objeto viva en la pila y no necesite liberarse.",
+            "porque": "`using` no cambia dónde vive el objeto: solo asegura que se llame a `Dispose`."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["idisposable", "using", "recursos"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/standard/garbage-collection/using-objects",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "\"The GC does not dispose your objects\"; using equivale a un try/finally; using declaration. ms.date 2021-05-18."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-csharp-07",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "csharp",
+      "tipo": "razonamiento",
+      "modos": ["verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tienes que cargar el perfil de 20 usuarios, cada uno con una llamada a otra API. Un compañero lo hace con un `foreach` y un `await` dentro, y tarda 20 veces lo que una sola llamada. ¿Cómo lo arreglas y qué cuidado hay que tener?",
+        "en": "You need to load the profile of 20 users, each with a call to another API. A teammate does it with a `foreach` and an `await` inside, and it takes 20 times as long as a single call. How do you fix it and what do you need to watch out for?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que cada `await` espera a que termine la llamada antes de empezar la siguiente, así que van una detrás de otra",
+          "Propone lanzar todas las tareas primero y esperarlas juntas con `Task.WhenAll`"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Avisa de que con LINQ la tarea no se lanza hasta recorrer la secuencia (ejecución diferida): hay que materializarla con `ToList` o `ToArray` antes de `WhenAll`",
+          "Menciona poner un tope de llamadas a la vez (por ejemplo con un `SemaphoreSlim`) para no saturar la otra API",
+          "Explica que `Task.WhenAny` sirve para ir tratando los resultados según llegan"
+        ]
+      },
+      "respuestaModelo": "Cada `await` dentro del `foreach` espera a que termine esa llamada antes de empezar la siguiente, así que van en fila y tardas 20 veces más. Como las llamadas no dependen unas de otras, las lanzas todas primero, sin esperar, y luego las esperas juntas: `var tareas = ids.Select(id => ObtenerPerfilAsync(id)).ToArray(); var perfiles = await Task.WhenAll(tareas);`. El cuidado importante es el `ToArray()` (o `ToList()`): LINQ es perezoso, y si no lo materializas las llamadas no se lanzan hasta recorrer la secuencia, con lo que pierdes la ventaja. Otro: con muchas llamadas a la vez conviene poner un tope (por ejemplo con un `SemaphoreSlim`), para no tumbar a la otra API ni agotar tus conexiones. Y si prefieres ir tratando cada resultado según llega, en vez de esperar a todos, existe `Task.WhenAny`. Y para esperar, nunca `.Result` ni `.Wait()`: siempre `await`.",
+      "resumen": "Un `await` por vuelta hace que las llamadas vayan en fila. Lánzalas todas y espéralas juntas con `Task.WhenAll`, materializando el LINQ con `ToArray` para que no sea perezoso.",
+      "etiquetas": ["async", "task", "linq"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/async-scenarios",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Task.WhenAll y WhenAny, el aviso de que LINQ es de ejecución diferida y hay que usar ToArray o ToList, y no bloquear con Wait o Result. ms.date 2025-03-12."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

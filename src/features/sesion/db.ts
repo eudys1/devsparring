@@ -1,8 +1,9 @@
 // Acceso a sesiones y respuestas. Recibe el cliente de Supabase ya autenticado;
 // el RLS garantiza que cada usuario solo toca lo suyo.
 import 'server-only';
-import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Modo, Nivel, Pista } from '../preguntas/esquema';
+import type { Db } from '@/lib/supabase/db';
+import type { Json } from '@/lib/supabase/tipos';
 import { registrarErrorDb } from '@/lib/supabase/errores';
 
 export type Sesion = {
@@ -24,8 +25,8 @@ export type NuevaRespuesta = {
   preguntaId: string;
   preguntaVersion: number;
   respuesta: string;
-  resultadoTests?: unknown;
-  correccion?: unknown;
+  resultadoTests?: Json;
+  correccion?: Json;
   puntuacion?: number;
   modelo?: string;
   versionRubrica?: number;
@@ -33,7 +34,7 @@ export type NuevaRespuesta = {
 };
 
 export async function crearSesion(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   datos: { modo: Modo; nivel: Nivel; idioma: 'es' | 'en'; pista?: Pista; pistas?: Pista[] },
 ): Promise<{ ok: true; id: string } | { ok: false; code: 'db' }> {
@@ -58,17 +59,17 @@ export async function crearSesion(
   return { ok: true, id: data.id as string };
 }
 
-export async function obtenerSesion(db: SupabaseClient, id: string): Promise<Sesion | null> {
+export async function obtenerSesion(db: Db, id: string): Promise<Sesion | null> {
   const { data } = await db.from('sesiones').select('*').eq('id', id).maybeSingle();
   return (data as Sesion | null) ?? null;
 }
 
-export async function terminarSesion(db: SupabaseClient, id: string): Promise<void> {
+export async function terminarSesion(db: Db, id: string): Promise<void> {
   await db.from('sesiones').update({ terminada_en: new Date().toISOString() }).eq('id', id);
 }
 
 export async function guardarRespuesta(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   r: NuevaRespuesta,
 ): Promise<{ ok: true; id: string } | { ok: false; code: 'db' }> {
@@ -97,7 +98,7 @@ export async function guardarRespuesta(
 }
 
 // Ids ya respondidos en una sesión, para retomarla donde se dejó.
-export async function respondidasEnSesion(db: SupabaseClient, sesionId: string): Promise<string[]> {
+export async function respondidasEnSesion(db: Db, sesionId: string): Promise<string[]> {
   const { data } = await db.from('respuestas').select('pregunta_id').eq('sesion_id', sesionId);
   return ((data ?? []) as { pregunta_id: string }[]).map((x) => x.pregunta_id);
 }
@@ -111,7 +112,7 @@ export type ResumenRespuesta = {
 };
 
 export async function ultimasRespuestas(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   n = 8,
 ): Promise<ResumenRespuesta[]> {
@@ -134,7 +135,7 @@ export async function ultimasRespuestas(
   }));
 }
 
-export async function contarRespuestas(db: SupabaseClient, userId: string): Promise<number> {
+export async function contarRespuestas(db: Db, userId: string): Promise<number> {
   const { count } = await db
     .from('respuestas')
     .select('id', { count: 'exact', head: true })
@@ -146,10 +147,7 @@ export type SesionAbierta = Sesion & { respondidas: number };
 
 // Las sesiones sin terminar de la última semana, todas, para retomarlas desde
 // Inicio. Antes solo se veía la última y las demás quedaban olvidadas.
-export async function sesionesAbiertas(
-  db: SupabaseClient,
-  userId: string,
-): Promise<SesionAbierta[]> {
+export async function sesionesAbiertas(db: Db, userId: string): Promise<SesionAbierta[]> {
   const hace = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
   const { data } = await db
     .from('sesiones')
@@ -174,7 +172,7 @@ export type SesionTerminada = Sesion & { notas: { pregunta_id: string; nota: 1 |
 // cada respuesta: el historial pinta con eso el resumen de cada informe sin
 // abrirlo. El informe entero se rehace al entrar en él.
 export async function sesionesTerminadas(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   limite = 60,
 ): Promise<SesionTerminada[]> {
@@ -207,10 +205,7 @@ export type RespuestaDeSesion = {
 };
 
 // Lo respondido en una sesión con su nota de repaso: es lo que cuenta el informe.
-export async function respuestasDeSesion(
-  db: SupabaseClient,
-  sesionId: string,
-): Promise<RespuestaDeSesion[]> {
+export async function respuestasDeSesion(db: Db, sesionId: string): Promise<RespuestaDeSesion[]> {
   const { data } = await db
     .from('respuestas')
     .select('pregunta_id, puntuacion, duracion_ms, creada_en, repasos(nota)')
@@ -233,11 +228,7 @@ export async function respuestasDeSesion(
 
 // Días (AAAA-MM-DD, hora local del servidor) con al menos una respuesta en las
 // últimas semanas: con eso se calcula la racha.
-export async function diasConRespuesta(
-  db: SupabaseClient,
-  userId: string,
-  semanas = 8,
-): Promise<string[]> {
+export async function diasConRespuesta(db: Db, userId: string, semanas = 8): Promise<string[]> {
   const desde = new Date(Date.now() - semanas * 7 * 24 * 60 * 60 * 1000).toISOString();
   const { data } = await db
     .from('respuestas')

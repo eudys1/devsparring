@@ -195,6 +195,350 @@
       ],
       "origen": "curada",
       "estado": "publicada"
+    },
+    {
+      "id": "web-css-05",
+      "version": 1,
+      "pista": "web",
+      "familia": "css",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Pones `z-index: 9999` a un menú desplegable y sigue quedando por detrás de otro elemento de la página. ¿Qué es un contexto de apilamiento (stacking context) y por qué un `z-index` enorme no siempre gana?",
+        "en": "You set `z-index: 9999` on a dropdown menu and it still ends up behind another element on the page. What is a stacking context, and why doesn't a huge `z-index` always win?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que un `z-index` solo compite con los de su mismo contexto de apilamiento, no con toda la página",
+          "Dice que un elemento con contexto propio se apila como un bloque dentro de su padre: sus hijos no pueden salirse de él"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Nombra lo que crea un contexto sin que lo notes: `position` con `z-index`, `opacity` menor que 1, `transform`, `filter`, `isolation: isolate`...",
+          "Explica cómo depurarlo: buscar hacia arriba el antepasado que crea el contexto y arreglarlo ahí, en vez de subir el número",
+          "Menciona `isolation: isolate` como forma de crear un contexto a propósito para que los `z-index` de un componente no se escapen"
+        ]
+      },
+      "respuestaModelo": "Un contexto de apilamiento es como una caja cerrada donde los elementos se ordenan entre ellos, aparte del resto de la página. Y un `z-index` solo compite con los de su misma caja. Cuando la caja entera ya está puesta, se trata como una sola pieza dentro del contexto de su padre. Por eso, si tu menú está dentro de un elemento que crea su propio contexto y ese elemento queda por debajo de otro, da igual que el menú tenga `z-index: 9999`: no puede salirse de su caja. Lo que crea un contexto muchas veces sin que te des cuenta: un `position` con `z-index`, `position: fixed` o `sticky`, `opacity` menor que 1, `transform`, `filter`, `will-change` o `isolation: isolate`. Para arreglarlo, no subas el número: busca hacia arriba el antepasado que crea el contexto y corrígelo ahí. Y `isolation: isolate` sirve justo al revés: crea un contexto a propósito para que los `z-index` de un componente no se escapen.",
+      "resumen": "Un `z-index` solo compite con los de su mismo contexto de apilamiento. Si el padre crea uno propio (opacity, transform, position con z-index...), el hijo no puede salirse, tenga el número que tenga.",
+      "test": {
+        "enunciado": "Un menú con `z-index: 9999` queda por detrás de otro elemento. ¿Qué es lo más probable?",
+        "opciones": [
+          {
+            "texto": "El navegador ignora los z-index por encima de 1000.",
+            "porque": "No existe un tope así: el número no es el problema, sino con quién compite."
+          },
+          {
+            "texto": "Un antepasado del menú crea su propio contexto de apilamiento.",
+            "porque": "Entonces el menú solo compite dentro de ese contexto, y el antepasado entero se apila como una pieza en el de su padre."
+          },
+          {
+            "texto": "Hay que usar position: static para que el z-index funcione.",
+            "porque": "Al revés: en un elemento static el z-index no se aplica, salvo que sea un elemento flex o grid."
+          },
+          {
+            "texto": "El otro elemento tiene un z-index negativo.",
+            "porque": "Un z-index negativo lo manda al fondo, no por encima del menú."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["css", "z-index", "stacking context"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "\"Each stacking context is self-contained\", lista de lo que crea un contexto (opacity, transform, filter, isolation, etc.) y el ejemplo del z-index que no escapa de su padre. Última modificación 2026-09-28."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-css-06",
+      "version": 1,
+      "pista": "web",
+      "familia": "css",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Pones `margin-top: 40px` al primer hijo de una tarjeta y, en vez de separarse de la parte de arriba de la tarjeta, es la tarjeta entera la que baja 40px. ¿Qué está pasando y cómo lo evitas?",
+        "en": "You put `margin-top: 40px` on the first child of a card and, instead of spacing it from the top of the card, the whole card moves down 40px. What is happening and how do you avoid it?"
+      },
+      "rubrica": {
+        "junior": [
+          "Reconoce el colapso de márgenes: el margen del hijo y el del padre se combinan y se usa el mayor",
+          "Dice que se evita poniendo borde o `padding` al padre, o creando un contexto de formato de bloque (por ejemplo con `display: flow-root`)"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Enumera los tres casos: hermanos adyacentes, padre con su primer o último hijo y bloques vacíos",
+          "Sabe que los márgenes no colapsan en contenedores flex o grid, ni entre elementos flotantes o con posición absoluta, y que solo ocurre en vertical",
+          "Explica cómo se calcula: el mayor de los positivos; con signos mezclados se suman el mayor positivo y el más negativo"
+        ]
+      },
+      "respuestaModelo": "Es el colapso de márgenes. Cuando no hay nada que separe el margen de arriba del padre del margen de arriba de su primer hijo (ni borde, ni `padding`, ni texto), los dos se juntan en uno solo del tamaño del mayor, y el margen del hijo acaba 'fuera' del padre. Por eso baja la tarjeta entera. Pasa en tres casos: hermanos que van uno tras otro (el margen entre ellos es el mayor de los dos, no la suma), un padre con su primer o último hijo, y bloques vacíos. Solo ocurre en vertical. Se evita poniéndole al padre un borde o un `padding` (aunque sea de 1px), o creando un contexto de formato de bloque, por ejemplo con `display: flow-root`. Y en contenedores `flex` o `grid` los márgenes no colapsan, que es una de las razones por las que ahí el espaciado es más predecible. Otro detalle: con signos mezclados se suman el mayor positivo y el más negativo.",
+      "resumen": "Los márgenes verticales se combinan (el mayor gana) cuando nada los separa: entre hermanos, entre padre e hijo, o en bloques vacíos. Se evita con borde, `padding`, `flow-root`, o usando flex o grid.",
+      "test": {
+        "enunciado": "Dos párrafos seguidos: el primero con `margin-bottom: 20px` y el segundo con `margin-top: 30px`. ¿Cuánto espacio hay entre ellos?",
+        "opciones": [
+          {
+            "texto": "50px, la suma de los dos márgenes.",
+            "porque": "Es lo que mucha gente espera, pero los márgenes verticales de hermanos colapsan en uno."
+          },
+          {
+            "texto": "20px, el del primero.",
+            "porque": "No gana el primero, sino el mayor de los dos."
+          },
+          {
+            "texto": "25px, la media.",
+            "porque": "No se hace ninguna media: se queda con el mayor."
+          },
+          {
+            "texto": "30px, el mayor de los dos.",
+            "porque": "Los márgenes verticales de hermanos adyacentes colapsan y se usa el mayor."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["css", "márgenes", "box model"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_box_model/Mastering_margin_collapsing",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Los tres casos de colapso, qué lo evita (borde, padding, nuevo contexto de formato de bloque, flex y grid) y el cálculo con márgenes negativos. Última modificación 2025-11-20."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-css-07",
+      "version": 1,
+      "pista": "web",
+      "familia": "css",
+      "tipo": "razonamiento",
+      "modos": ["verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Usas una librería de componentes y para pisar uno de sus estilos acabas escribiendo selectores cada vez más largos, hasta con `!important`. ¿Qué son las capas de cascada (`@layer`) y cómo te ayudan?",
+        "en": "You use a component library and, to override one of its styles, you end up writing longer and longer selectors, even with `!important`. What are cascade layers (`@layer`) and how do they help?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que `@layer` agrupa estilos en capas y que gana la capa declarada después, sin mirar la especificidad",
+          "Dice que lo que no está en ninguna capa gana a lo que está en una capa"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que el orden se fija al declarar las capas (`@layer reset, base, componentes, utilidades;`) y que dentro de ese orden la especificidad deja de importar entre capas",
+          "Sabe que con `!important` el orden se invierte: gana la capa más baja",
+          "Propone usarlas para meter la librería en una capa inferior y poder pisarla con selectores sencillos"
+        ]
+      },
+      "respuestaModelo": "Las capas de cascada te dejan decidir a mano quién gana, en vez de pelearte con la especificidad. Declaras un orden, por ejemplo `@layer reset, libreria, tuscomponentes, utilidades;`, y la regla es sencilla: la capa declarada más tarde gana a las anteriores, aunque su selector sea mucho menos específico. Entre capas, la especificidad deja de importar. Dos detalles que suelen preguntar: lo que no está dentro de ninguna capa gana a todo lo que sí está en una, y con `!important` el orden se invierte (ganan las capas más bajas), igual que ocurre con los estilos de usuario frente a los de la página. Para tu caso: metes los estilos de la librería en una capa inferior (`@import url(...) layer(libreria)` o envolviéndolos en `@layer libreria { ... }`) y los tuyos en una capa posterior o sin capa, y los pisas con selectores sencillos y sin `!important`.",
+      "resumen": "`@layer` define un orden entre grupos de estilos: la capa declarada después gana, sin mirar la especificidad. Lo que no tiene capa gana a todo. Meter una librería en una capa baja permite pisarla fácilmente.",
+      "etiquetas": ["css", "layers", "especificidad"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@layer",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "La capa declarada después gana, lo no encapsulado gana a lo encapsulado, la especificidad se ignora entre capas y !important invierte el orden. Última modificación 2026-04-20."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-css-08",
+      "version": 1,
+      "pista": "web",
+      "familia": "css",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Tienes una tarjeta de producto que a veces sale en una columna ancha y a veces en una barra lateral estrecha. Con media queries no sabes qué hacer, porque el ancho de la pantalla es el mismo en los dos casos. ¿Qué son las container queries y cuándo las usarías?",
+        "en": "You have a product card that sometimes appears in a wide column and sometimes in a narrow sidebar. With media queries you're stuck, because the screen width is the same in both cases. What are container queries and when would you use them?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que una media query mira el tamaño de la ventana y una container query mira el tamaño del contenedor donde está el componente",
+          "Dice que el contenedor tiene que declarar `container-type` (por ejemplo `inline-size`)"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Da la sintaxis de `@container (width > 700px)` y que puede llevar nombre con `container-name`",
+          "Explica por qué ayudan a los componentes reutilizables: no necesitan saber dónde se van a colocar",
+          "Sabe que, sin nombre, la consulta se aplica al contenedor más cercano que tenga `container-type`"
+        ]
+      },
+      "respuestaModelo": "Una media query mira el tamaño de la ventana; una container query mira el tamaño del contenedor donde está el componente. Para tu tarjeta es justo lo que hace falta: la pantalla mide lo mismo, pero el contenedor es ancho en un sitio y estrecho en otro. Se hace en dos pasos: el contenedor declara `container-type: inline-size` (opcionalmente un `container-name`), y dentro escribes `@container (width > 700px) { .tarjeta { ... } }`. Si no le pones nombre, la consulta se aplica al antepasado más cercano que tenga `container-type`. La gran ventaja es que el componente se vuelve reutilizable: se adapta a donde lo pongas, sin saber cuánta pantalla hay ni en qué parte de la página está. Las media queries siguen siendo lo adecuado para decisiones de la página entera, como cambiar el menú de sitio.",
+      "resumen": "Una container query mira el tamaño del contenedor, no el de la ventana. El contenedor declara `container-type` y el componente se adapta a donde lo pongas.",
+      "test": {
+        "enunciado": "¿Qué necesitas para poder usar una `@container (width > 700px)`?",
+        "opciones": [
+          {
+            "texto": "Que un antepasado declare container-type, por ejemplo inline-size.",
+            "porque": "Sin esa declaración, el navegador no sabe que quieres medir ese elemento y la consulta no se aplica."
+          },
+          {
+            "texto": "Que la página tenga un viewport de más de 700px.",
+            "porque": "Eso es una media query. La container query mide el contenedor, no la ventana."
+          },
+          {
+            "texto": "Ponerle un id al componente que quieres adaptar.",
+            "porque": "El id no importa: lo que cuenta es que el contenedor sea un contexto de contención."
+          },
+          {
+            "texto": "Activar un flag experimental en el navegador.",
+            "porque": "Ya funcionan en los navegadores actuales sin activar nada."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["css", "container queries", "responsive"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Container queries como alternativa a las media queries, container-type, container-name y la sintaxis @container. Última modificación 2026-07-08."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-css-09",
+      "version": 1,
+      "pista": "web",
+      "familia": "css",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Diseño te pide quitar el borde azul que sale al hacer clic en los botones, porque 'queda feo'. Un compañero pone `outline: none` a todo. ¿Qué problema tiene y cómo lo harías bien?",
+        "en": "Design asks you to remove the blue ring that appears when you click buttons because 'it looks ugly'. A teammate adds `outline: none` to everything. What is the problem and how would you do it properly?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que quitar el indicador de foco deja sin pista visual a quien navega con teclado",
+          "Propone usar `:focus-visible`, que solo enseña el anillo cuando hace falta (teclado), en vez de quitarlo a todo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica la diferencia: `:focus` siempre coincide con el elemento enfocado y `:focus-visible` solo cuando el navegador decide que hay que hacer evidente el foco",
+          "Dice que hay que dar un indicador propio con contraste suficiente (al menos 3 a 1, WCAG 1.4.11) si se cambia el de serie",
+          "Menciona el caso del campo de texto, donde el foco se enseña también con el ratón"
+        ]
+      },
+      "respuestaModelo": "El anillo de foco no es decoración: es lo que le dice a quien navega con el teclado dónde está. Si lo quitas con `outline: none` y no pones nada en su lugar, esa gente se queda sin saber dónde está el foco, y eso es un fallo de accesibilidad serio. Lo que molesta a diseño es que el anillo salga al hacer clic con el ratón, y para eso existe `:focus-visible`: coincide con el elemento enfocado, pero solo cuando el navegador decide que el foco debe ser evidente. Con el ratón en un botón, normalmente no sale; con el teclado, sí. Lo harías así: `button:focus-visible { outline: 2px solid ...; outline-offset: 2px; }`, con un contraste de al menos 3 a 1 contra el fondo (WCAG 1.4.11), y sin tocar `:focus`. En un campo de texto el foco se sigue enseñando también con el ratón, porque quien escribe necesita saber dónde está.",
+      "resumen": "Quitar el anillo de foco deja a quien usa teclado a ciegas. `:focus-visible` lo muestra solo cuando hace falta (teclado), así que puedes ocultarlo con el ratón sin perder accesibilidad.",
+      "test": {
+        "enunciado": "¿Qué diferencia hay entre `:focus` y `:focus-visible`?",
+        "opciones": [
+          {
+            "texto": ":focus-visible solo vale para campos de texto.",
+            "porque": "Vale para cualquier elemento enfocable; en los campos de texto el foco se enseña siempre, pero no es exclusivo."
+          },
+          {
+            "texto": ":focus solo coincide al navegar con el teclado.",
+            "porque": "Es al revés: `:focus` siempre coincide con el elemento enfocado, también con el ratón."
+          },
+          {
+            "texto": ":focus-visible coincide cuando conviene hacer evidente el foco.",
+            "porque": "El navegador lo decide con sus heurísticas: con teclado sí, con un clic de ratón en un botón normalmente no."
+          },
+          {
+            "texto": "Son sinónimos: dan el mismo resultado en todos los casos.",
+            "porque": "Se diferencian justo en el ratón: `:focus` siempre coincide y `:focus-visible` solo si hace falta enseñar el foco."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["css", "accesibilidad", "foco"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Qué coincide :focus-visible, la diferencia con :focus, \"removing focus styles makes keyboard navigation inaccessible\" y la referencia a WCAG 1.4.11 (contraste 3:1). Última modificación 2026-10-14."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-css-10",
+      "version": 1,
+      "pista": "web",
+      "familia": "css",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Tu landing tiene una animación de entrada grande con el contenido que se desliza y se escala, y una persona te escribe diciendo que le provoca mareo. ¿Qué es `prefers-reduced-motion` y cómo lo usas?",
+        "en": "Your landing page has a big entrance animation where content slides and scales, and someone writes to tell you it makes them dizzy. What is `prefers-reduced-motion` and how do you use it?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que es una media query que detecta si la persona ha pedido en su sistema menos movimiento",
+          "Dice que, con `reduce`, se quitan o se sustituyen las animaciones de movimiento"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica por qué: los movimientos grandes (escalar, desplazar) pueden provocar molestias a personas con trastornos vestibulares",
+          "Sabe que no hace falta quitar todo: se cambia por algo más suave, como un fundido con opacidad, y se conserva lo que comunica un cambio de estado",
+          "Menciona que el override va después en el CSS, con la misma especificidad, para que gane por orden"
+        ]
+      },
+      "respuestaModelo": "`prefers-reduced-motion` es una media query que detecta si la persona ha pedido en su sistema operativo que se reduzca el movimiento que no es esencial. Sus valores son `no-preference` y `reduce`. La razón es de accesibilidad: animaciones grandes, como escalar o desplazar objetos, pueden provocar molestias a personas con trastornos vestibulares (los del equilibrio), y a eso se refiere el mareo que te cuentan. La forma de usarla: dejas tu animación normal y, dentro de `@media (prefers-reduced-motion: reduce) { ... }`, la quitas o la sustituyes. No hace falta eliminar todo: un fundido con `opacity` es mucho más suave que mover y escalar, y los cambios que comunican algo (que un botón se ha activado) conviene mantenerlos. Un detalle práctico: esa regla va después de la animación, con la misma especificidad, para que gane por orden en el CSS.",
+      "resumen": "Detecta si la persona ha pedido menos movimiento. Con `reduce` quitas o suavizas las animaciones grandes (escalar, desplazar), por ejemplo cambiándolas por un fundido.",
+      "test": {
+        "enunciado": "Con `@media (prefers-reduced-motion: reduce)`, ¿qué se recomienda hacer con una animación que escala y desplaza?",
+        "opciones": [
+          {
+            "texto": "Subirle la velocidad para que dure menos.",
+            "porque": "Más rápido no es menos movimiento: puede ser incluso peor."
+          },
+          {
+            "texto": "Dejarla igual: la media query solo afecta a los vídeos.",
+            "porque": "Se aplica a cualquier animación de tu CSS: tienes que escribir tú qué se cambia."
+          },
+          {
+            "texto": "Eliminar también los cambios de estado, como un botón que se activa.",
+            "porque": "Lo que comunica un cambio de estado conviene conservarlo; lo que se quita es el movimiento innecesario."
+          },
+          {
+            "texto": "Quitarla o cambiarla por algo más suave, como un fundido.",
+            "porque": "Un fundido con opacidad no es un detonante de molestias vestibulares, a diferencia de escalar o desplazar."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["css", "accesibilidad", "animaciones"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Valores no-preference y reduce, \"vestibular motion disorders\", ejemplo que sustituye una animación de escala por un fundido y el orden en el CSS. Última modificación 2026-06-10."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

@@ -1,0 +1,363 @@
+{
+  "pista": "javascript",
+  "familia": "detecta-fallo",
+  "preguntas": [
+    {
+      "id": "js-detecta-fallo-01",
+      "version": 1,
+      "pista": "javascript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué es un closure?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What is a closure?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Un closure es una función que, cuando la creas, hace una copia de las variables de fuera. Así, aunque esas variables cambien después, la función se queda siempre con el valor que tenían cuando nació.",
+      "rubrica": {
+        "junior": [
+          "Detecta que el closure no copia los valores: mantiene acceso a las variables mismas",
+          "Sabe que, si las variables cambian después, el closure ve el valor nuevo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Pone un ejemplo, como un contador que sube una variable privada en cada llamada",
+          "Relaciona el fallo con el clásico de `var` en un bucle con `setTimeout`, donde todas las funciones ven el mismo `i`"
+        ]
+      },
+      "respuestaModelo": "Un closure es una función que se acuerda de las variables del sitio donde nació, aunque la ejecutes en otro lado. Ojo con lo que dice el candidato: no guarda una copia de los valores, guarda acceso a las variables mismas. Por eso, si esas variables cambian después, el closure ve el valor nuevo. Es lo que hace funcionar un contador: la función sube la variable `n` en cada llamada y la sigue viendo. Y es también el origen del fallo clásico de `var` en un bucle con `setTimeout`: todas las funciones comparten el mismo `i`, y al ejecutarse ven el último valor.",
+      "resumen": "Un closure no copia las variables de fuera: mantiene acceso a ellas y ve sus cambios. Por eso un contador funciona, y por eso falla `var` en un bucle con `setTimeout`.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: el closure guarda el valor que tenían al crearse.",
+            "porque": "No: guarda acceso a las variables, no una copia. Si cambian después, el closure ve el valor nuevo."
+          },
+          {
+            "texto": "Falla: no copia los valores; mantiene las variables y ve sus cambios.",
+            "porque": "Exacto. Por eso un contador puede subir su variable privada en cada llamada."
+          },
+          {
+            "texto": "Falla: un closure solo existe dentro de las clases.",
+            "porque": "No hace falta ninguna clase: cualquier función puede ser un closure."
+          },
+          {
+            "texto": "Falla: un closure nunca puede cambiar las variables de fuera.",
+            "porque": "Sí puede: es lo que hace un contador que sube su variable en cada llamada."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["closures", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/lydiahallie/javascript-questions",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "MIT. Pregunta adaptada, no copiada."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "js-detecta-fallo-02",
+      "version": 1,
+      "pista": "javascript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué diferencia hay entre `==` y `===`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What's the difference between `==` and `===`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> `==` compara el valor y también el tipo, y `===` solo el valor. Por eso yo siempre uso `==`, que es más estricto.",
+      "rubrica": {
+        "junior": [
+          "Detecta que lo tiene al revés: el estricto es `===`",
+          "Explica que `==` convierte los tipos antes de comparar"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Da un ejemplo de resultado sorprendente, como `'' == 0` o `'0' == false`",
+          "Nombra el único uso razonable de `==`: `valor == null` para cubrir `null` y `undefined`"
+        ]
+      },
+      "respuestaModelo": "El candidato lo tiene al revés. `===` compara valor y tipo sin convertir nada, así que es el estricto. `==` primero intenta convertir los dos lados a un mismo tipo y luego compara, y de ahí salen sorpresas como que `'' == 0` o `'0' == false` den `true`. Por eso lo normal es usar siempre `===`. Hay un único caso en el que `==` se usa a propósito: `valor == null`, que da `true` tanto si `valor` es `null` como si es `undefined`.",
+      "resumen": "El estricto es `===` (valor y tipo, sin convertir); `==` convierte tipos antes de comparar. Se usa `===` casi siempre.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: `==` es el más estricto de los dos.",
+            "porque": "Es al revés: `===` es el estricto, y `==` convierte los tipos antes de comparar."
+          },
+          {
+            "texto": "Falla: `==` y `===` hacen exactamente lo mismo.",
+            "porque": "No lo hacen: `'' == 0` es `true` pero `'' === 0` es `false`."
+          },
+          {
+            "texto": "Falla: `===` solo sirve con números.",
+            "porque": "Sirve con cualquier tipo: compara el valor y el tipo tal cual."
+          },
+          {
+            "texto": "Falla: lo tiene al revés; el estricto es `===`.",
+            "porque": "Eso es. `===` no convierte nada y `==` sí, y de ahí salen sus resultados sorprendentes."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["comparación", "coerción", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://www.webreactiva.com/blog/15-preguntas-entrevistas-javascript",
+          "fecha": "2026-09-14",
+          "tipo": "leida"
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "js-detecta-fallo-03",
+      "version": 1,
+      "pista": "javascript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Si haces un `setTimeout(fn, 0)` y un `Promise.resolve().then(fn2)`, ¿cuál se ejecuta antes y por qué?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'If you do a `setTimeout(fn, 0)` and a `Promise.resolve().then(fn2)`, which runs first and why?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Se ejecuta antes el `setTimeout`, porque tiene cero milisegundos de espera. La promesa tiene que esperar a que se resuelva, así que va después.",
+      "rubrica": {
+        "junior": [
+          "Detecta que es al revés: la promesa (microtask) va antes que el `setTimeout` (macrotask)",
+          "Explica que el tiempo en cero no da prioridad: el timeout es una tarea que espera su turno"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que, con el call stack vacío, el event loop vacía entera la cola de microtasks antes de coger una macrotask",
+          "Aplica la regla a un ejemplo con varios `console.log` y predice el orden"
+        ]
+      },
+      "respuestaModelo": "Al revés de lo que dice el candidato: se ejecuta antes la promesa. Después del código normal, el event loop vacía entera la cola de microtasks (promesas y `queueMicrotask`) antes de coger una sola macrotask (`setTimeout`, eventos del DOM). Que el `setTimeout` tenga 0 milisegundos no le da prioridad: sigue siendo una tarea que espera su turno. Por eso `console.log('a'); setTimeout(() => console.log('b'), 0); Promise.resolve().then(() => console.log('c')); console.log('d')` imprime `a, d, c, b`.",
+      "resumen": "La promesa va antes que el `setTimeout(fn, 0)`: el event loop vacía todas las microtasks antes de coger una macrotask, aunque el tiempo sea cero.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: la promesa va antes, porque sus microtasks se vacían primero.",
+            "porque": "Eso es: con el código normal terminado, se atienden todas las microtasks antes de la primera macrotask."
+          },
+          {
+            "texto": "Es correcta: con cero milisegundos, el timeout gana.",
+            "porque": "El cero no da prioridad. Las promesas van en la cola de microtasks, que se vacía primero."
+          },
+          {
+            "texto": "Falla: depende del navegador, no hay un orden fijo.",
+            "porque": "El orden está definido por el lenguaje y es igual en todos los motores."
+          },
+          {
+            "texto": "Falla: el cero hace que el timeout se ejecute en el mismo momento que la promesa.",
+            "porque": "No se ejecutan a la vez: JavaScript es de un solo hilo y una cola se atiende antes que la otra."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["event loop", "microtasks", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/lydiahallie/javascript-questions",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "MIT. Pregunta adaptada, no copiada literalmente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "js-detecta-fallo-04",
+      "version": 1,
+      "pista": "javascript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué quiere decir que algo esté declarado con `const`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What does it mean for something to be declared with `const`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> `const` hace que el valor sea constante: si lo declaras con un objeto o un array, no puedes cambiar lo que tiene dentro. Por eso `const lista = []` y luego `lista.push(1)` daría un error.",
+      "rubrica": {
+        "junior": [
+          "Detecta que `const` protege la variable, no el contenido",
+          "Sabe que `lista.push(1)` funciona con `const lista = []`"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Nombra `Object.freeze` como forma de impedir cambios de primer nivel, y que es superficial",
+          "Resume la diferencia: `const` no deja reasignar la variable; no hace inmutable el valor"
+        ]
+      },
+      "respuestaModelo": "El candidato mezcla dos cosas. `const` impide reasignar la variable (`lista = otra` da error), pero no congela lo que hay dentro: si guarda un objeto o un array, ese contenido se puede seguir cambiando. Así que `const lista = []; lista.push(1)` funciona sin problema. Si de verdad quieres impedir cambios hay que usar `Object.freeze`, y aun así solo protege el primer nivel: un objeto anidado dentro se podría seguir modificando.",
+      "resumen": "`const` impide reasignar la variable, no cambiar el contenido: `const lista = []; lista.push(1)` funciona. Para congelar, `Object.freeze` (solo el primer nivel).",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: `const` no deja ni declarar objetos ni arrays.",
+            "porque": "Sí deja: `const lista = []` es de lo más habitual."
+          },
+          {
+            "texto": "Es correcta: con `const`, el array queda congelado.",
+            "porque": "No: para congelar hace falta `Object.freeze`, y `const` por sí solo no protege el contenido."
+          },
+          {
+            "texto": "Falla: `const` solo impide reasignar la variable, no cambiar su contenido.",
+            "porque": "Eso es. `lista.push(1)` funciona; lo que da error es `lista = otraCosa`."
+          },
+          {
+            "texto": "Falla: `const` tiene alcance de función, no de bloque.",
+            "porque": "Es al revés: `const` y `let` tienen alcance de bloque; el de función es `var`."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["const", "variables", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://www.webreactiva.com/blog/15-preguntas-entrevistas-javascript",
+          "fecha": "2026-09-14",
+          "tipo": "leida"
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "js-detecta-fallo-05",
+      "version": 1,
+      "pista": "javascript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Cargas tres widgets independientes de un panel y quieres pintar los que funcionen aunque alguno falle. ¿Qué usas?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'You load three independent widgets on a dashboard and want to render the ones that work even if one fails. What do you use?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Usaría `Promise.all`: espera a que terminen todas y, si alguna falla, la ignora y me da los resultados de las que han ido bien.",
+      "rubrica": {
+        "junior": [
+          "Detecta que `Promise.all` falla en cuanto una promesa falla, y se pierden los resultados de las demás",
+          "Propone `Promise.allSettled`"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que `allSettled` devuelve el estado de cada una (fulfilled o rejected) y así se pintan las buenas",
+          "Compara con `race` (la primera que termine) y `any` (la primera que salga bien)"
+        ]
+      },
+      "respuestaModelo": "El candidato describe `Promise.allSettled`, no `Promise.all`. `Promise.all` espera a todas y devuelve sus resultados en orden, pero rechaza en cuanto una falla, y entonces pierdes lo que habían devuelto las demás. Para tu caso, `Promise.allSettled` espera a todas sin rendirse cuando una falla y te dice cómo acabó cada una (fulfilled o rejected), así pintas las buenas. Y completando: `race` se queda con la primera que acabe, salga bien o mal, y `any` con la primera que salga bien.",
+      "resumen": "`Promise.all` rechaza en cuanto una falla; lo que el candidato describe es `Promise.allSettled`, que espera a todas y dice cómo acabó cada una.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: `Promise.all` no espera a que terminen todas.",
+            "porque": "Sí espera, pero se corta en el primer rechazo."
+          },
+          {
+            "texto": "Es correcta: `Promise.all` ignora las que fallan.",
+            "porque": "No las ignora: rechaza en cuanto una falla, y entonces no recibes nada de las demás."
+          },
+          {
+            "texto": "Falla: `Promise.all` solo admite dos promesas.",
+            "porque": "Admite cualquier número de promesas."
+          },
+          {
+            "texto": "Falla: `Promise.all` rechaza en cuanto una falla; eso lo hace `allSettled`.",
+            "porque": "Eso es. Con `all` se pierden los resultados buenos si una falla."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["promesas", "asincronía", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://www.geeksforgeeks.org/javascript/implement-polyfill-for-promise-all-method-in-javascript/",
+          "fecha": "2026-09-14",
+          "tipo": "resumen"
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "js-detecta-fallo-06",
+      "version": 1,
+      "pista": "javascript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué diferencia hay entre `debounce` y `throttle`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What's the difference between `debounce` and `throttle`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> `debounce` espera a que pare la actividad (por ejemplo, que el usuario deje de escribir) y entonces ejecuta una sola vez. `throttle` ejecuta como mucho una vez cada cierto tiempo mientras la actividad sigue. Yo usaría `debounce` para un buscador y `throttle` para el scroll.",
+      "rubrica": {
+        "junior": [
+          "Confirma que la respuesta es correcta: distingue los dos y da un caso de uso razonable de cada uno",
+          "No inventa un fallo donde no lo hay"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Añade que `debounce` reinicia el temporizador en cada llamada y `throttle` guarda cuándo fue la última ejecución",
+          "Menciona las variantes leading y trailing"
+        ]
+      },
+      "respuestaModelo": "La respuesta es correcta: `debounce` espera a que pare la actividad y ejecuta una sola vez al final, y `throttle` ejecuta como mucho una vez cada intervalo mientras la actividad continúa. Los dos casos de uso están bien elegidos: un buscador (esperar a que termine de escribir) y el scroll (reaccionar mientras se mueve). Para sumar nivel, añadiría cómo se implementan (`debounce` cancela y reinicia el temporizador en cada llamada; `throttle` apunta cuándo fue la última ejecución) y las variantes leading y trailing.",
+      "resumen": "La respuesta es correcta: `debounce` ejecuta al final de la actividad y `throttle` a ritmo fijo durante ella; buscador y scroll son los casos típicos.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: `throttle` es para el buscador y `debounce` para el scroll.",
+            "porque": "El candidato ya dice lo contrario de eso: `debounce` para el buscador y `throttle` para el scroll, y es lo correcto."
+          },
+          {
+            "texto": "Es correcta: distingue bien los dos y sus usos.",
+            "porque": "Sí: `debounce` al final de la actividad, `throttle` a ritmo fijo, y los dos ejemplos encajan."
+          },
+          {
+            "texto": "Falla: `debounce` ejecuta en cada llamada, pero con retraso.",
+            "porque": "No: cancela las llamadas anteriores y solo ejecuta la última cuando pasa el tiempo sin nuevas."
+          },
+          {
+            "texto": "Falla: `throttle` no ejecuta nunca hasta que la actividad acaba.",
+            "porque": "Ejecuta durante la actividad, como mucho una vez por intervalo."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["debounce", "throttle", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://prachub.com/interview-questions/implement-robust-debounce-and-throttle-in-javascript",
+          "fecha": "2026-09-14",
+          "tipo": "resumen",
+          "nota": "Reformulada como fundamento en vez de kata por depender de temporizadores reales, no determinista de forma síncrona."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

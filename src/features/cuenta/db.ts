@@ -1,6 +1,7 @@
 import 'server-only';
-import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Nivel, Pista } from '../preguntas/esquema';
+import { RETENCION_POR_DEFECTO, type Retencion } from '../srs/scheduler';
+import type { Db } from '@/lib/supabase/db';
 import { registrarErrorDb } from '@/lib/supabase/errores';
 
 export type Perfil = {
@@ -11,13 +12,25 @@ export type Perfil = {
   idioma: 'es' | 'en';
   // Tu stack: las pistas de las que salen las sesiones mezcladas. Vacío = todas.
   pistas_foco: Pista[];
+  // Cuánto quieres acordarte de lo repasado (retención deseada de FSRS).
+  retencion: Retencion;
 };
 
-export async function obtenerPerfil(db: SupabaseClient, userId: string): Promise<Perfil> {
+export async function obtenerPerfil(db: Db, userId: string): Promise<Perfil> {
   const { data } = await db.from('perfiles').select('*').eq('user_id', userId).maybeSingle();
-  const p = data as (Omit<Perfil, 'pistas_foco'> & { pistas_foco?: Pista[] | null }) | null;
+  const p = data as
+    | (Omit<Perfil, 'pistas_foco' | 'retencion'> & {
+        pistas_foco?: Pista[] | null;
+        retencion?: number | null;
+      })
+    | null;
   return p
-    ? { ...p, pistas_foco: p.pistas_foco ?? [] }
+    ? {
+        ...p,
+        pistas_foco: p.pistas_foco ?? [],
+        // numeric llega de la base como número o como texto según el cliente.
+        retencion: (Number(p.retencion) || RETENCION_POR_DEFECTO) as Retencion,
+      }
     : {
         user_id: userId,
         nombre: null,
@@ -25,11 +38,12 @@ export async function obtenerPerfil(db: SupabaseClient, userId: string): Promise
         nivel_por_defecto: 'mid',
         idioma: 'es',
         pistas_foco: [],
+        retencion: RETENCION_POR_DEFECTO,
       };
 }
 
 export async function actualizarPerfil(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   cambios: Partial<Omit<Perfil, 'user_id'>>,
 ): Promise<{ ok: boolean }> {
@@ -47,11 +61,16 @@ export async function actualizarPerfil(
  * impide tocar lo de otro, y aquí no hay TRUNCATE ni CASCADE masivo.
  */
 export async function borrarPractica(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   opciones: { entrevistas: boolean },
 ): Promise<{ ok: boolean }> {
-  const tablas = ['repasos', 'respuestas', 'tarjetas', 'sesiones'];
+  const tablas: ('repasos' | 'respuestas' | 'tarjetas' | 'sesiones' | 'entrevistas')[] = [
+    'repasos',
+    'respuestas',
+    'tarjetas',
+    'sesiones',
+  ];
   if (opciones.entrevistas) tablas.push('entrevistas');
   for (const t of tablas) {
     const { error } = await db.from(t).delete().eq('user_id', userId);

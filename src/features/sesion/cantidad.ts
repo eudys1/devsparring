@@ -6,6 +6,7 @@ export const CANTIDAD: Record<Modo, number> = {
   verbal: 4,
   kata: 2,
   review: 3,
+  fallo: 6,
   diseno: 2,
   star: 4,
 };

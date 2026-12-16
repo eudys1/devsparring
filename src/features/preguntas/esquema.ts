@@ -29,7 +29,9 @@ export const TIPOS = [
   'comportamental',
 ] as const;
 
-export const MODOS = ['flash', 'verbal', 'kata', 'review', 'diseno', 'star'] as const;
+// 'fallo' (Detecta el fallo, 16-10-2026): una respuesta de candidato con un fallo
+// sutil (o ninguno) y cuatro opciones de qué le dirías. Reutiliza el bloque `test`.
+export const MODOS = ['flash', 'verbal', 'kata', 'review', 'fallo', 'diseno', 'star'] as const;
 
 // Niveles de práctica: los tres de siempre y un escalón intermedio entre cada par
 // (13-10-2026). Las preguntas del banco solo marcan junior, mid o senior como
@@ -144,11 +146,28 @@ export const Pregunta = z
         message: 'Tipo test solo para preguntas de definición o fundamento.',
       });
     }
-    if (p.test && !p.modos.includes('flash')) {
+    if (p.test && !p.modos.includes('flash') && !p.modos.includes('fallo')) {
       ctx.addIssue({
         code: 'custom',
         path: ['modos'],
-        message: 'Una pregunta con opciones de test tiene que estar en el modo flash (Tipo test).',
+        message:
+          'Una pregunta con opciones de test tiene que estar en el modo flash (Tipo test) o en fallo (Detecta el fallo).',
+      });
+    }
+    if (p.modos.includes('fallo') && !p.test) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['test'],
+        message:
+          'El modo fallo necesita el bloque test: las opciones de qué le dirías al candidato.',
+      });
+    }
+    if (p.modos.includes('fallo') && !p.contexto) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['contexto'],
+        message:
+          'El modo fallo necesita el contexto: la respuesta del candidato, en una cita (> ...).',
       });
     }
     if (p.test && new Set(p.test.opciones.map((o) => o.texto.trim())).size < 4) {

@@ -4,7 +4,16 @@
 // nunca deja elegir una combinación vacía: la cuenta se recalcula al vuelo y lo
 // que no tiene preguntas se deshabilita con su motivo, en vez de dejarte
 // empezar una sesión de cero preguntas.
-import { Boxes, Check, Code, GitPullRequest, MessageSquareText, Users, Zap } from 'lucide-react';
+import {
+  Boxes,
+  Bug,
+  Check,
+  Code,
+  GitPullRequest,
+  MessageSquareText,
+  Users,
+  Zap,
+} from 'lucide-react';
 import { useState } from 'react';
 import { Boton } from '@/components/ui/Boton';
 import { Casilla, Selector } from '@/components/ui/Campo';
@@ -31,6 +40,7 @@ const ICONO: Record<Modo, typeof Zap> = {
   verbal: MessageSquareText,
   kata: Code,
   review: GitPullRequest,
+  fallo: Bug,
   diseno: Boxes,
   star: Users,
 };

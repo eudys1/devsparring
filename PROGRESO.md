@@ -77,6 +77,38 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
   cada kata de cada sesión tiene el suyo; un e2e lo comprueba y falla sin el
   arreglo.
 
+## Hecho el 16-10-2026 (tarde)
+
+- **Tipos de Supabase en uso:** los clientes son `SupabaseClient<Database>` (tipos
+  generados por el workflow); `FilaTarjeta` sale de ellos. Los tipos con uniones
+  (modo, nivel, pista) se quedan escritos a mano: la base solo sabe que son texto.
+- **Retención deseada** en Cuenta (3 opciones: menos repasos, equilibrado, más
+  repasos): `perfiles.retencion` y `repasar(..., retencion)`. Migración
+  `20261016090000_retencion.sql`.
+- **Modo nuevo "Detecta el fallo"** (séptimo): 21 preguntas con la respuesta de
+  un candidato (casi todas con un fallo sutil, cinco correctas) y cuatro opciones
+  de qué le dirías. Migración `20261016120000_modo_fallo.sql`.
+- **Más contenido:** 9 preguntas de .NET (22 en total) y 6 de CSS (10 en Web),
+  todas con la fuente oficial leída el 16-10-2026. El banco llega a 434.
+- **e2e** de Revisión, Diseño y STAR enteros hasta el informe, y de Detecta el fallo.
+- **Ideas guardadas, sin hacer** (decisión de Eudys del 16-10-2026: no se hacen
+  ahora, pero se conservan para valorarlas más adelante): practicar las preguntas
+  de tus entrevistas reales (un botón en Entrevistas que monte una sesión con
+  ellas) y un simulacro de entrevista (una sesión que mezcla modos, sin decir el
+  tema y con reloj). Ver `docs/decisiones.md`, "Ideas en reserva".
+- **Descartado por Eudys:** respuesta por voz en Explicar.
+
+## Hecho el 16-12-2026
+
+- **Barrido de diciembre:** falló porque la app de GitHub de Claude ya no estaba
+  instalada en el repo (`Claude Code is not installed on this repository`).
+  Eudys la reinstaló y relanzó: en verde. El barrido hace un mes hacia atrás, así
+  que el tramo 02-11 a 15-11 quedó sin revisar.
+- **PR #2 del barrido de noviembre** (2 preguntas de "Programar con agentes")
+  traída al árbol, reescrita en lenguaje llano, sin las cifras de un solo informe
+  como dato firme, y publicada (la 09 y la 10, con sus fuentes). La PR se cierra.
+- **Norma nueva:** cambios directo a `main`, sin PR (`C:\dev\CLAUDE.md`).
+
 ## Bloqueos (dependen de Eudys)
 
 - **Aviso legal y privacidad:** el contacto es el canal de incidencias del
@@ -87,9 +119,6 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
   publicadas con fuentes leídas, como decidimos el 14-09; se revisan usándolas.
 
 ## Pendiente
-
-- Cuando llegue la primera PR de tipos de Supabase: fusionarla y pasar
-  `<Database>` a los clientes, quitando los tipos escritos a mano en cada `db.ts`.
 
 - Calibrar FSRS cuando haya unos 1000 repasos (`docs/arquitectura.md`, deuda 2).
 - Candidata a Tipo test propuesta y sin respuesta: `js-tipos-coercion-kata-suma`.

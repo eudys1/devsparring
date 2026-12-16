@@ -101,9 +101,10 @@ export function Motor({
   const esKata = sesion.modo === 'kata';
   // Explicar: respuesta desarrollada; al terminar se enseña además la repregunta.
   const esVerbal = sesion.modo === 'verbal';
-  // Tipo test es el modo flash con opciones. Una sesión antigua de flash que
-  // caiga en una pregunta sin opciones se responde escribiendo, como antes.
-  const esTest = sesion.modo === 'flash' && !!pregunta?.test;
+  // Tipo test es el modo flash con opciones, y Detecta el fallo se responde igual
+  // (elegir una de cuatro). Una sesión antigua de flash que caiga en una
+  // pregunta sin opciones se responde escribiendo, como antes.
+  const esTest = (sesion.modo === 'flash' || sesion.modo === 'fallo') && !!pregunta?.test;
 
   useEffect(() => {
     inicio.current = Date.now();

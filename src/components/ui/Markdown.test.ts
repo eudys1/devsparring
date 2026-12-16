@@ -14,4 +14,9 @@ describe('markdownAHtml', () => {
   it('une líneas de un mismo párrafo y separa por línea en blanco', () => {
     expect(markdownAHtml('a\nb\n\nc')).toBe('<p>a b</p><p>c</p>');
   });
+  it('convierte las líneas con > en una cita, escapando el HTML', () => {
+    expect(markdownAHtml('Responde:\n\n> uno `x`\n> <b>dos</b>\n\nfin')).toBe(
+      '<p>Responde:</p><blockquote>uno <code>x</code> &lt;b&gt;dos&lt;/b&gt;</blockquote><p>fin</p>',
+    );
+  });
 });

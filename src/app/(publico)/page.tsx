@@ -267,7 +267,7 @@ export default async function Landing() {
               <Paso n={1} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Eliges modo y nivel</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
-                Seis modos y cinco niveles, de junior a senior. El nivel cambia lo que se te exige.
+                Siete modos y cinco niveles, de junior a senior. El nivel cambia lo que se te exige.
               </p>
               <p className="mt-auto flex flex-wrap gap-1.5 pt-2">
                 {(['flash', 'verbal', 'kata'] as const).map((m) => (
@@ -386,7 +386,7 @@ export default async function Landing() {
             <div>
               <span className="rotulo">Asalto 02</span>
               <h2 className={titulo2}>
-                Seis modos,
+                Siete modos,
                 <br />
                 cuatro entrevistas
               </h2>

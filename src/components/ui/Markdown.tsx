@@ -30,6 +30,16 @@ export function markdownAHtml(md: string): string {
       html.push(`<pre><code>${escapar(bloque.join('\n'))}</code></pre>`);
       continue;
     }
+    // Cita: la respuesta de otra persona (modo Detecta el fallo).
+    if (l.startsWith('> ') || l === '>') {
+      const cita: string[] = [];
+      while (i < lineas.length && ((lineas[i] ?? '').startsWith('> ') || lineas[i] === '>')) {
+        cita.push((lineas[i] ?? '').replace(/^> ?/, ''));
+        i++;
+      }
+      html.push(`<blockquote>${enLinea(cita.join(' '))}</blockquote>`);
+      continue;
+    }
     if (/^\s*[-*] /.test(l)) {
       const items: string[] = [];
       while (i < lineas.length && /^\s*[-*] /.test(lineas[i] ?? '')) {
@@ -62,7 +72,7 @@ export function markdownAHtml(md: string): string {
     while (
       i < lineas.length &&
       (lineas[i] ?? '').trim() !== '' &&
-      !/^(```|\s*[-*] |\s*\d+\. |#{1,3} )/.test(lineas[i] ?? '')
+      !/^(```|> |\s*[-*] |\s*\d+\. |#{1,3} )/.test(lineas[i] ?? '')
     ) {
       parrafo.push(lineas[i] ?? '');
       i++;

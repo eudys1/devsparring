@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic';
 
 const Peticion = z.object({
   preguntaId: z.string().min(1),
-  modo: z.enum(['flash', 'verbal', 'kata', 'review', 'diseno', 'star']),
+  modo: z.enum(['flash', 'verbal', 'kata', 'review', 'fallo', 'diseno', 'star']),
   nivel: z.enum(['junior', 'mid', 'senior']),
   idioma: z.enum(['es', 'en']),
   respuesta: z.string().max(20_000),

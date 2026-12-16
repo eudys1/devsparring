@@ -2,6 +2,7 @@
 // ellas antes de enviar y la Server Action vuelve a validar con las mismas.
 import { z } from 'zod';
 import { NIVELES, PISTAS } from '../preguntas/esquema';
+import { RETENCIONES } from '../srs/scheduler';
 
 export const EsquemaPerfil = z.object({
   nombre: z.string().trim().max(60, 'El nombre puede tener como mucho 60 caracteres.'),
@@ -13,6 +14,16 @@ export const EsquemaPerfil = z.object({
   nivel_por_defecto: z.enum(NIVELES, { message: 'Elige un nivel de la lista.' }),
   idioma: z.enum(['es', 'en'], { message: 'Elige español o inglés.' }),
   pistas_foco: z.array(z.enum(PISTAS)).max(PISTAS.length),
+  // Llega del formulario como texto ("0.85") y se guarda como número.
+  retencion: z
+    .string()
+    .transform(Number)
+    .refine(
+      (n): n is (typeof RETENCIONES)[number] => (RETENCIONES as readonly number[]).includes(n),
+      {
+        message: 'Elige una de las opciones de la lista.',
+      },
+    ),
 });
 export type DatosPerfil = z.infer<typeof EsquemaPerfil>;
 

@@ -5,7 +5,7 @@
 import type { Nivel } from '../preguntas/esquema';
 
 export type EntradaCorreccion = {
-  modo: 'flash' | 'verbal' | 'kata' | 'review' | 'diseno' | 'star';
+  modo: 'flash' | 'verbal' | 'kata' | 'review' | 'fallo' | 'diseno' | 'star';
   nivel: Nivel;
   idioma: 'es' | 'en';
   pregunta: { es: string; en: string };
@@ -30,6 +30,7 @@ const NOMBRE_MODO: Record<EntradaCorreccion['modo'], string> = {
   verbal: 'pregunta de razonamiento con respuesta desarrollada',
   kata: 'ejercicio de código (se entrega solo el código del editor, sin explicación en prosa)',
   review: 'revisión de código ajeno',
+  fallo: 'valorar una respuesta de otro candidato con un posible fallo',
   diseno: 'diseño de sistemas',
   star: 'pregunta comportamental (formato STAR)',
 };

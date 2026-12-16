@@ -59,7 +59,7 @@ devsparring/
       (publico)/             # landing, login
       (app)/                 # todo lo autenticado
         hoy/                 # la sesión del día
-        practicar/           # configurar sesión; [sesionId]/ es el motor (6 modos)
+        practicar/           # configurar sesión; [sesionId]/ es el motor (7 modos)
         pistas/              # catálogo y progreso por pista
         entrevistas/         # registro de entrevistas reales
         cuenta/              # perfil, clave de API, idioma

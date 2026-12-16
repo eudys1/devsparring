@@ -1,0 +1,246 @@
+{
+  "pista": "react",
+  "familia": "detecta-fallo",
+  "preguntas": [
+    {
+      "id": "react-detecta-fallo-01",
+      "version": 1,
+      "pista": "react",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"React te avisa de que falta la `key` en un `.map()`. ¿Para qué sirve?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'React warns that the `key` is missing in a `.map()`. What is it for?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> La `key` es una prop más que le llega al componente, así que dentro puedes leer `props.key` para saber qué elemento eres. React se queja si falta para que no se te olvide.",
+      "rubrica": {
+        "junior": [
+          "Detecta que `key` no llega al componente: dentro `props.key` no existe",
+          "Explica que sirve para dar una identidad estable a cada elemento de la lista"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica qué pasa sin `key` estable: React tira de la posición y se pueden mezclar estados o trozos del DOM al reordenar",
+          "Desaconseja usar el índice como `key` en listas que cambian"
+        ]
+      },
+      "respuestaModelo": "El candidato se equivoca en lo principal. `key` no es una prop que le llegue al componente: dentro, `props.key` no existe. Es una marca que usa React por dentro para dar a cada elemento de la lista una identidad fija, y así saber, entre un render y el siguiente, qué elemento corresponde a qué dato. Sin ella, React tira de la posición, y eso funciona mientras la lista no cambie, pero en cuanto reordenas, filtras o metes algo en medio, se mezclan estados o trozos del DOM. Por eso avisa, y por eso el índice del array no es buena `key` en listas que cambian.",
+      "resumen": "`key` no llega al componente (`props.key` no existe): es la identidad que usa React para saber qué elemento es cuál entre renders. Sin ella se pueden mezclar estados al reordenar.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: dentro del componente se lee con `props.key`.",
+            "porque": "No: `key` no llega como prop, `props.key` no existe."
+          },
+          {
+            "texto": "Falla: `key` solo sirve para quitar el aviso de la consola.",
+            "porque": "Sirve para algo real: dar identidad a cada elemento y evitar que se mezclen estados."
+          },
+          {
+            "texto": "Falla: `key` hace que React renderice la lista más rápido y nada más.",
+            "porque": "Su función no es la velocidad, es la identidad: saber qué elemento es cuál entre renders."
+          },
+          {
+            "texto": "Falla: `key` no llega al componente; es la identidad que usa React por dentro.",
+            "porque": "Eso es. Sin ella, React se guía por la posición y se pueden mezclar estados."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["key", "listas", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/sudheerj/reactjs-interview-questions",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "MIT. Pregunta adaptada de la sección Keys, no copiada literalmente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-detecta-fallo-02",
+      "version": 1,
+      "pista": "react",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué pasa si usas una prop dentro de un `useEffect` y no la pones en el array de dependencias?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What happens if you use a prop inside a `useEffect` and don't put it in the dependency array?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> React no vuelve a ejecutar el efecto cuando esa prop cambia, pero eso no es grave: dentro del efecto sigues viendo siempre el valor actual de la prop.",
+      "rubrica": {
+        "junior": [
+          "Detecta que el efecto se queda viendo el valor del render en que se creó, no el actual",
+          "Nombra el fallo: stale closure (closure obsoleta)"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice que `eslint-plugin-react-hooks` avisa de esto y que se trata como error, no como sugerencia",
+          "Menciona `useEffectEvent` para leer un valor sin que dispare el efecto"
+        ]
+      },
+      "respuestaModelo": "La primera parte es cierta (el efecto no se vuelve a ejecutar), pero la segunda es el fallo: dentro del efecto no ves el valor actual, sino el del render en que se creó. A eso se le llama stale closure (closure obsoleta) y es de los bugs más comunes en React: por ejemplo, un `setInterval` que guarda siempre el texto inicial. El plugin `eslint-plugin-react-hooks` te avisa; trátalo como error. Si necesitas leer un valor sin que ese valor dispare el efecto, `useEffectEvent` te deja sacarlo de las dependencias sin caer en el bug.",
+      "resumen": "Si falta la dependencia, el efecto se queda con el valor del render en que se creó (stale closure), no con el actual.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: sin la dependencia, el efecto da un error al montarse.",
+            "porque": "No da ningún error: simplemente se queda con valores viejos, que es peor porque no avisa."
+          },
+          {
+            "texto": "Falla: el efecto se ejecuta dos veces en cada render.",
+            "porque": "No: se ejecuta cuando cambian las dependencias que sí declaraste."
+          },
+          {
+            "texto": "Falla: el efecto sigue viendo el valor del render en que se creó (stale closure).",
+            "porque": "Eso es. Por eso el plugin de ESLint de hooks avisa y conviene tratarlo como error."
+          },
+          {
+            "texto": "Es correcta: el efecto siempre ve el valor actual de la prop.",
+            "porque": "No: ve el del render en que se creó. Eso es una stale closure."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["useEffect", "dependencias", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/sudheerj/reactjs-interview-questions",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "MIT. Pregunta adaptada de la sección Hooks, no copiada literalmente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-detecta-fallo-03",
+      "version": 1,
+      "pista": "react",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Has envuelto un componente en `React.memo` y se sigue repintando en cada render del padre. ¿Por qué?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'You wrapped a component in `React.memo` and it still re-renders on every parent render. Why?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> `React.memo` compara las props una a una por encima. Si le pasas una función o un objeto que el padre crea de nuevo en cada render, para la comparación siempre es distinto, así que `memo` no evita nada. Lo arreglaría con `useCallback` o `useMemo` en el padre, pero antes mediría con el Profiler si de verdad compensa.",
+      "rubrica": {
+        "junior": [
+          "Confirma que la respuesta es correcta: la comparación es superficial y una función u objeto nuevo siempre es distinto",
+          "No inventa un fallo donde no lo hay"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Añade que comparar también tiene un coste y que `memo` puede empeorar si nunca evita nada",
+          "Menciona que React Compiler puede hacerlo automáticamente"
+        ]
+      },
+      "respuestaModelo": "La respuesta es correcta y bien razonada: `React.memo` compara las props de forma superficial, y una función u objeto creado de nuevo en cada render del padre siempre es 'distinto', así que `memo` nunca se ahorra el render. Arreglarlo con `useCallback` o `useMemo` en el padre es lo habitual, y medir antes con el Profiler es justo lo que se espera. Para sumar nivel: comparar las props también cuesta, así que un `memo` que nunca evita nada es peor que no ponerlo, y React Compiler puede aplicar esto solo en proyectos que lo usan.",
+      "resumen": "Respuesta correcta: la comparación de `React.memo` es superficial y una función u objeto nuevo siempre cuenta como distinto; se arregla estabilizándolos y midiendo antes.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: explica bien la causa, la solución y que hay que medir.",
+            "porque": "Sí: comparación superficial, función u objeto nuevo en cada render, `useCallback` o `useMemo`, y Profiler."
+          },
+          {
+            "texto": "Falla: `useCallback` empeora siempre el rendimiento.",
+            "porque": "No siempre: sirve para estabilizar una función que se pasa a un componente memoizado."
+          },
+          {
+            "texto": "Falla: `React.memo` compara en profundidad, así que debería funcionar.",
+            "porque": "Compara de forma superficial por defecto; por eso una función u objeto nuevo cuenta como distinto."
+          },
+          {
+            "texto": "Falla: `React.memo` solo funciona con componentes de clase.",
+            "porque": "Funciona con componentes de función; es justo para lo que se usa."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["memo", "rendimiento", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/sudheerj/reactjs-interview-questions",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "MIT. Pregunta adaptada, no copiada literalmente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-detecta-fallo-04",
+      "version": 1,
+      "pista": "react",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "senior",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿En qué se diferencian los Server Components del SSR de toda la vida?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'How do Server Components differ from traditional SSR?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Es lo mismo con otro nombre: el servidor genera el HTML y luego el navegador descarga el JavaScript de los componentes para hidratarlos y hacerlos interactivos.",
+      "rubrica": {
+        "junior": [
+          "Detecta que los Server Components no se hidratan: su código nunca llega al navegador",
+          "Describe correctamente el SSR clásico: HTML en el servidor y después hidratación en el navegador"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que por eso pueden leer la base de datos o ficheros sin filtrar credenciales",
+          "Aclara que solo los Client Components (`\"use client\"`) se hidratan y se ejecutan también en el navegador"
+        ]
+      },
+      "respuestaModelo": "El candidato describe bien el SSR clásico, pero no los Server Components. Con SSR, el servidor genera el HTML para que la primera pantalla salga rápido, y después el navegador descarga el JavaScript de esos mismos componentes y los vuelve a ejecutar enteros para hidratarlos: el código viaja al navegador igualmente. Los Server Components solo se ejecutan en el servidor y su código nunca entra en lo que descarga el navegador. Por eso pueden leer la base de datos o ficheros directamente sin filtrar credenciales. Solo los Client Components, los marcados con `\"use client\"`, se hidratan y se ejecutan también en el navegador.",
+      "resumen": "El SSR clásico hidrata los mismos componentes en el navegador; los Server Components solo se ejecutan en el servidor y su código nunca llega al navegador.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: los Server Components solo funcionan con clases.",
+            "porque": "Son componentes de función normales; lo que cambia es dónde se ejecutan."
+          },
+          {
+            "texto": "Es correcta: son el SSR con otro nombre.",
+            "porque": "No: en el SSR el código también viaja al navegador para hidratarse; en los Server Components no."
+          },
+          {
+            "texto": "Falla: el SSR no genera HTML en el servidor.",
+            "porque": "Sí lo genera: es justo lo que hace para que la primera pantalla salga rápido."
+          },
+          {
+            "texto": "Falla: los Server Components no se hidratan; su código nunca llega al navegador.",
+            "porque": "Eso es. Esa es la diferencia con el SSR clásico, donde el código sí viaja para hidratarse."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["server components", "ssr", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://nextjs.org/blog/next-16",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "Sección React 19.2 de la nota de lanzamiento de Next.js 16, leída completa vía WebFetch."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

@@ -217,3 +217,57 @@ test('al pasar a la siguiente kata el editor enseña su código, no el de la ant
   await expect(page.getByLabel(/Asalto 2 de/)).toBeVisible();
   await expect.poll(codigo, { timeout: 20_000 }).not.toBe(primera);
 });
+
+// Revisión, Diseño y STAR comparten el recorrido de Explicar (respuesta escrita y
+// autoevaluación por criterios) pero cada uno trae su material: nunca se había
+// recorrido uno entero hasta el informe.
+for (const modo of ['review', 'diseno', 'star'] as const) {
+  test(`el modo ${modo} se recorre entero, de la primera pregunta al informe`, async ({ page }) => {
+    await page.goto(`/practicar?modo=${modo}`);
+    await page.getByRole('button', { name: 'Empezar' }).click();
+    for (let i = 1; ; i++) {
+      const asalto = page.getByLabel(new RegExp(`Asalto ${i} de (\\d+)`));
+      await expect(asalto).toBeVisible();
+      const total = Number((await asalto.getAttribute('aria-label'))?.match(/de (\d+)/)?.[1]);
+      await page.getByLabel(/Tu (respuesta|explicación)/).fill('Respuesta de prueba del e2e.');
+      await page.getByTestId('autoevaluar').click();
+      // Se marca un criterio (propone la nota) y se pasa a la siguiente.
+      await page
+        .locator('label')
+        .filter({ has: page.getByRole('checkbox') })
+        .first()
+        .click();
+      await page.getByTestId('siguiente').click();
+      if (i >= total) break;
+    }
+    await expect(page).toHaveURL(/\/informe$/, { timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: 'Cómo ha ido' })).toBeVisible();
+  });
+}
+
+test('Detecta el fallo enseña la respuesta del candidato, se elige qué decirle y se llega al informe', async ({
+  page,
+}) => {
+  await page.goto('/practicar?modo=fallo');
+  await expect(page.getByRole('button', { name: /Detecta el fallo/ })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  for (let i = 1; ; i++) {
+    const asalto = page.getByLabel(new RegExp(`Asalto ${i} de (\\d+)`));
+    await expect(asalto).toBeVisible();
+    const total = Number((await asalto.getAttribute('aria-label'))?.match(/de (\d+)/)?.[1]);
+    // La respuesta del candidato sale como una cita, antes de las opciones.
+    await expect(page.locator('blockquote').first()).toBeVisible();
+    await page.keyboard.press('1');
+    // Al elegir, las cuatro opciones dicen si valen o no, no solo la elegida.
+    for (const k of [0, 1, 2, 3]) {
+      await expect(page.getByTestId(`opcion-${k}`)).toHaveAttribute('data-estado', /ok|mal|resto/);
+    }
+    await expect(page.locator('[data-estado="ok"]')).toHaveCount(1);
+    await page.keyboard.press('Enter');
+    if (i >= total) break;
+  }
+  await expect(page).toHaveURL(/\/informe$/, { timeout: 15_000 });
+});

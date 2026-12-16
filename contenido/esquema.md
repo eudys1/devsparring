@@ -22,6 +22,8 @@ validador y sin revisión humana en una pull request.
 | `diseno`         | Diseño de sistemas o de API                                                | `diseno`           |
 | `comportamental` | Situaciones (STAR) y screening de RRHH                                     | `star`             |
 
+El modo `fallo` (Detecta el fallo) usa `tipo` `fundamento` con bloque `test`; ver su sección.
+
 ## Reglas de redacción
 
 - `texto.es` es la pregunta tal como la haría un entrevistador en España.
@@ -61,6 +63,25 @@ cuando se espera excepción. Solo tipos serializables en JSON (sin funciones,
 fechas ni Map en los casos; si el ejercicio los necesita, se describen en
 `contexto` y se comprueban con `lanza` o con un resultado derivado).
 
+## Detecta el fallo
+
+El modo `fallo` enseña la respuesta de un candidato a una pregunta de entrevista y
+tú eliges qué le dirías. Se responde como un Tipo test (cuatro opciones con su
+porqué), pero la pregunta es otra. Reglas:
+
+- `modos: ["fallo"]`, `tipo: "fundamento"`, y el bloque `test` como en Tipo test.
+- `texto.es`: "Te preguntan en una entrevista: \"…\". Un candidato responde lo de
+  abajo. ¿Qué le dirías?" (sin comillas «», que no pasan el test de tipografía).
+- `contexto` (obligatorio en este modo): `**Responde el candidato:**` y, debajo, su
+  respuesta en una cita (`> …`). La respuesta tiene un fallo sutil y una sola
+  corrección posible, o es correcta: **al menos una de cada cuatro tiene que ser
+  correcta**, para que no se aprenda "siempre hay un fallo".
+- Opciones: una correcta (la que nombra el fallo, o "es correcta" si no lo hay) y
+  tres que suenan razonables pero no lo son, cada una con su porqué.
+- `fuentes`: las de la pregunta en la que se basa. Nada de fallos inventados
+  sobre un hecho sin fuente.
+- Mínimo cuatro preguntas por nivel, como el resto de modos.
+
 ## Tipo test
 
 El modo `flash` se llama Tipo test en pantalla y **solo ofrece preguntas con
@@ -69,7 +90,7 @@ opción, también de las falsas; sin eso el modo enseña el error. Si una
 pregunta no tiene buenos distractores, se queda fuera del modo.
 
 - Solo para `tipo` `definicion` o `fundamento`, y la pregunta tiene que estar en
-  `modos` con `flash`. Nunca katas, diseño ni comportamental.
+  `modos` con `flash` (o con `fallo`). Nunca katas, diseño ni comportamental.
 - `test.enunciado` (opcional): la pregunta concreta a la que responden las
   opciones, cuando `texto.es` pide varias cosas o un ejemplo propio.
 - `test.opciones`: exactamente cuatro, distintas, de hasta 140 caracteres, cada

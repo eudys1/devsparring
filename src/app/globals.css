@@ -58,6 +58,7 @@
   --m-verbal: oklch(0.78 0.13 170);
   --m-kata: oklch(0.82 0.15 80);
   --m-review: oklch(0.73 0.17 350);
+  --m-fallo: oklch(0.77 0.15 48);
   --m-diseno: oklch(0.72 0.15 295);
   --m-star: oklch(0.79 0.17 140);
   --sobre-modo: #0f2140;
@@ -436,6 +437,9 @@ select:not(:disabled) {
 .m-review {
   --c: var(--m-review);
 }
+.m-fallo {
+  --c: var(--m-fallo);
+}
 .m-diseno {
   --c: var(--m-diseno);
 }
@@ -540,6 +544,16 @@ select:not(:disabled) {
   padding: 0;
   font-size: inherit;
   white-space: pre;
+}
+/* La respuesta de otra persona (Detecta el fallo): se lee como una cita */
+.prosa blockquote {
+  margin: 0.7rem 0;
+  padding: 0.7rem 1rem;
+  border-left: 5px solid var(--c, var(--punto));
+  border-radius: 0 var(--radio) var(--radio) 0;
+  background: var(--papel-2);
+  color: var(--tinta);
+  font-style: normal;
 }
 .prosa ul,
 .prosa ol {

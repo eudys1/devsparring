@@ -454,6 +454,90 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "ia-programar-con-agentes-09",
+      "version": 1,
+      "pista": "ia",
+      "familia": "programar-con-agentes",
+      "tipo": "razonamiento",
+      "modos": ["verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "En la entrevista te dejan usar un asistente de IA (por ejemplo dentro de CodeSignal) para resolver el ejercicio. ¿Cómo lo usas para que se vea que entiendes la solución y no solo que sabes pedírsela a la IA?",
+        "en": "In an interview you're given access to an AI assistant, for example inside CodeSignal, to solve the coding exercise. How do you use it so the interviewer sees you understand the solution, not just that you know how to ask the AI for it?"
+      },
+      "rubrica": {
+        "junior": [
+          "Revisa la propuesta de la IA antes de enviarla, en vez de aceptarla a ciegas",
+          "Explica en voz alta qué hace el código antes de que se lo pidan"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Hace preguntas de aclaración sobre la especificación antes de pedir código, no después",
+          "Da una explicación completa de su propio código cuando se la piden, no solo la idea general",
+          "Sabe que revisar la propuesta antes del primer envío suele dar mejores resultados y lo hace por costumbre"
+        ]
+      },
+      "respuestaModelo": "Trataría al asistente como a un compañero que me propone cosas, no como el que decide. Antes de pedirle código, aclaro con el entrevistador lo que falte del enunciado: muchas de estas rondas lo dejan incompleto a propósito para ver si preguntas antes de construir. Cuando el asistente propone algo, lo leo entero antes de enviarlo y voy diciendo en voz alta qué hace cada parte y por qué lo acepto o lo cambio. Si luego me piden que explique el código, no me quedo en la idea general: sigo cada decisión paso a paso, que es justo donde más se atascan los candidatos. Un informe de Nyrion de octubre de 2026, hecho con sesiones de práctica (tómalo como orientación, no como cifra firme), va en la misma línea: quien revisaba la propuesta antes de enviarla aprobaba bastantes más tests, y pocas explicaciones del propio código salían completas. Esta ronda ya no premia escribir rápido. Premia entender lo que entregas y saber defenderlo, aunque lo haya escrito la IA.",
+      "resumen": "Revisa la propuesta de la IA antes de enviarla, aclara el enunciado antes de construir y sé capaz de explicar el código entero, no solo la idea. Eso es lo que se evalúa.",
+      "etiquetas": ["agentes", "entrevista", "revisión"],
+      "fuentes": [
+        {
+          "url": "https://nyrion.ai/research/ai-coding-interviews-2026",
+          "fecha": "2026-11-01",
+          "tipo": "leida",
+          "nota": "Datos de sesiones de práctica con asistente hasta el 21-10-2026 (informe de una empresa de preparación, no un estudio independiente): explicaciones de código propio y aciertos según si se revisó la propuesta antes del primer envío."
+        },
+        {
+          "url": "https://www.techempower.com/blog/2026/09/11/hiring-in-the-age-of-agentic-ai/",
+          "fecha": "2026-11-01",
+          "tipo": "leida",
+          "nota": "Ejercicio con especificación incompleta a propósito, para evaluar preguntas de aclaración y no reconocimiento de algoritmos."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "ia-programar-con-agentes-10",
+      "version": 1,
+      "pista": "ia",
+      "familia": "programar-con-agentes",
+      "tipo": "razonamiento",
+      "modos": ["verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "baja",
+      "texto": {
+        "es": "En una entrevista te piden clonar un repositorio que ningún agente ha tocado y dejarlo \"listo\" para trabajar con un agente de código, sin decirte qué significa \"listo\". ¿Qué haces primero y por qué?",
+        "en": "In a technical interview you're asked to clone a repository no agent has touched and get it \"ready\" for agent-driven development, without being told what \"ready\" means. What do you do first, and why?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explora el repositorio (documentación, tests, convenciones) antes de pedirle código a nada",
+          "No empieza a implementar hasta entender cómo se construye y se prueba el proyecto"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Interpreta \"listo\" como que un agente no tenga que adivinar nada: comandos de build y test, convenciones, trampas documentadas",
+          "Tras implementar con el agente, revisa la salida de forma crítica, no la acepta solo porque pasó los tests",
+          "Convierte cada error del agente en una regla que se queda en el repo (CLAUDE.md o AGENTS.md), para no repetirlo"
+        ]
+      },
+      "respuestaModelo": "Lo primero es no tocar código: leo qué hay (documentación, tests, cómo se construye, qué convenciones sigue) para entender el proyecto antes de pedirle nada a un agente. \"Listo\" lo entiendo como que un agente podría entrar y no tener que adivinar: que estén escritos los comandos para compilar y probar, que las trampas que no se ven a simple vista estén apuntadas en algún sitio (aunque sea un fichero cortito) y que el agente pueda comprobar por su cuenta si lo que hizo funciona. Con eso listo, hago el ticket con el agente, pero reviso lo que sale como revisaría la PR de una persona: que las dependencias que añade existan de verdad, que no haya tocado tests para que pasen y que no se haya ido más allá de lo que pedía el ticket. Y si el agente comete un error que se puede repetir, no me lo guardo en la cabeza: lo apunto como regla en el fichero de instrucciones (CLAUDE.md o AGENTS.md) para que la próxima vez no tropiece con lo mismo.",
+      "resumen": "Explora el repo antes de tocar código: \"listo\" es que un agente no tenga que adivinar nada. Revisa su salida como una PR de una persona y apunta cada error suyo como regla.",
+      "etiquetas": ["agentes", "entrevista", "preparación del repo"],
+      "fuentes": [
+        {
+          "url": "https://www.techempower.com/blog/2026/09/11/hiring-in-the-age-of-agentic-ai/",
+          "fecha": "2026-11-01",
+          "tipo": "leida",
+          "nota": "Tercer ejercicio de la nueva entrevista: repo que ningún agente ha tocado, prepararlo, implementar un ticket con IA y revisar la salida."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

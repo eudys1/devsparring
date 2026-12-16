@@ -42,6 +42,11 @@ export const NOMBRE_MODO: Record<Modo, { nombre: string; frase: string; minutos:
     frase: 'Encuentra lo que falla en código ajeno',
     minutos: '20 min',
   },
+  fallo: {
+    nombre: 'Detecta el fallo',
+    frase: 'Una respuesta con un fallo sutil: ¿qué le dirías?',
+    minutos: '5 min',
+  },
   diseno: {
     nombre: 'Diseño',
     frase: 'Sistemas y APIs: requisitos y trade-offs',
@@ -85,6 +90,7 @@ export const NOMBRE_FAMILIA: Record<string, string> = {
   csharp: 'C#',
   css: 'CSS',
   despliegue: 'Despliegue',
+  'detecta-fallo': 'Detecta el fallo',
   'diseno-sistemas': 'Diseño de sistemas',
   docker: 'Docker',
   'dom-eventos': 'DOM y eventos',

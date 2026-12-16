@@ -1,4 +1,4 @@
-// Los seis modos con una muestra real de cada uno: no se cuenta lo que hace,
+// Los siete modos con una muestra real de cada uno: no se cuenta lo que hace,
 // se enseña. Cada muestra está construida con contenido del banco o con la
 // misma pieza que usa la app (la tarjeta del juez, el editor, la rúbrica).
 import { enLinea } from '@/components/ui/Markdown';
@@ -121,6 +121,17 @@ export function Modos({
       ),
     },
     {
+      modo: 'fallo',
+      ancho: '',
+      explica: 'Una respuesta de otro candidato con un fallo sutil. ¿Qué le dirías?',
+      cuerpo: (
+        <div className="space-y-1.5 font-mono text-[0.75rem]">
+          <Linea tono="apagado">Candidato: «== compara valor y tipo»</Linea>
+          <Linea tono="mal">✗ Eso es ===: el == convierte tipos antes</Linea>
+        </div>
+      ),
+    },
+    {
       modo: 'diseno',
       ancho: '',
       explica: 'Requisitos, trade-offs y números. Lo que de verdad separa niveles.',
@@ -142,7 +153,7 @@ export function Modos({
     },
     {
       modo: 'star',
-      ancho: 'sm:col-span-2',
+      ancho: '',
       explica: 'Conflicto, error grave, plazo imposible. Con la estructura que esperan.',
       cuerpo: (
         <ul className="space-y-1 font-mono text-[0.75rem]">

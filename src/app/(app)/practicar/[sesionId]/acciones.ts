@@ -4,6 +4,7 @@
 // espaciado (feature srs). Las features no se conocen entre sí; app/ las junta.
 import { z } from 'zod';
 import { Correccion } from '@/features/correccion/esquema-salida';
+import { obtenerPerfil } from '@/features/cuenta/db';
 import { guardarRespuesta, terminarSesion } from '@/features/sesion/db';
 import { guardarRepaso, obtenerTarjeta } from '@/features/srs/db';
 import { repasar, tarjetaNueva, type Nota } from '@/features/srs/scheduler';
@@ -14,7 +15,8 @@ const Datos = z.object({
   preguntaId: z.string().min(1),
   preguntaVersion: z.number().int().positive(),
   respuesta: z.string().max(20_000),
-  resultadoTests: z.unknown().optional(),
+  // Lo que llega es JSON de verdad: la base lo guarda como jsonb.
+  resultadoTests: z.json().optional(),
   correccion: Correccion.optional(),
   modelo: z.string().optional(),
   versionRubrica: z.number().int().optional(),
@@ -48,7 +50,9 @@ export async function guardarYRepasar(
 
   const ahora = new Date();
   const tarjeta = (await obtenerTarjeta(db, usuario.id, d.data.preguntaId)) ?? tarjetaNueva(ahora);
-  const resultado = repasar(tarjeta, d.data.nota as Nota, ahora);
+  // La retención es una preferencia del usuario: decide cuánto se espacian los repasos.
+  const { retencion } = await obtenerPerfil(db, usuario.id);
+  const resultado = repasar(tarjeta, d.data.nota as Nota, ahora, retencion);
   const g = await guardarRepaso(db, usuario.id, d.data.preguntaId, resultado, {
     respuestaId: r.id,
     puntuacion: d.data.correccion?.puntuacion,

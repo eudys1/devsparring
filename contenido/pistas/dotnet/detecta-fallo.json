@@ -1,0 +1,186 @@
+{
+  "pista": "dotnet",
+  "familia": "detecta-fallo",
+  "preguntas": [
+    {
+      "id": "dotnet-detecta-fallo-01",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué ciclo de vida le das al `DbContext` en ASP.NET Core?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'Which lifetime do you give the `DbContext` in ASP.NET Core?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Lo registraría como Singleton, para reutilizar siempre la misma instancia y la misma conexión y no crear uno nuevo en cada petición, que es más lento.",
+      "rubrica": {
+        "junior": [
+          "Detecta que el `DbContext` debe ser Scoped, una instancia por petición",
+          "Explica que no es seguro entre hilos y que compartirlo mezclaría el estado de peticiones distintas"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que `AddDbContext` ya lo registra como Scoped",
+          "Menciona el peligro de inyectar un servicio Scoped en un Singleton (dependencia cautiva)"
+        ]
+      },
+      "respuestaModelo": "El candidato se equivoca: el `DbContext` va como Scoped, una instancia por petición (es lo que hace `AddDbContext`). No es seguro entre hilos y su seguimiento de cambios solo tiene sentido dentro de una petición: si lo compartes en un Singleton, las peticiones de usuarios distintos mezclarían datos y cambios pendientes, y habría errores de concurrencia. Crear uno por petición es barato (la conexión se reutiliza por detrás gracias al pool), así que no hay ahorro que justifique el riesgo. Y recuerda: un servicio Singleton no puede recibir un Scoped sin caer en una dependencia cautiva.",
+      "resumen": "El `DbContext` es Scoped (una instancia por petición): no es seguro entre hilos y compartirlo mezclaría datos de peticiones distintas. Crear uno por petición es barato.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: debe ser Transient, uno nuevo cada vez que se inyecta.",
+            "porque": "Dos servicios de la misma petición tendrían contextos distintos y no verían los cambios del otro."
+          },
+          {
+            "texto": "Es correcta: así se ahorra crear uno en cada petición.",
+            "porque": "Crear uno por petición es barato y compartirlo es peligroso: no es seguro entre hilos."
+          },
+          {
+            "texto": "Falla: debe ser Scoped; compartirlo mezclaría datos de peticiones distintas.",
+            "porque": "Eso es. Es lo que hace `AddDbContext`: una instancia por petición."
+          },
+          {
+            "texto": "Falla: el DbContext no se puede registrar en el contenedor.",
+            "porque": "Se registra con `AddDbContext` y se inyecta por constructor como cualquier servicio."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["inyección de dependencias", "dbcontext", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection",
+          "fecha": "2026-10-13",
+          "tipo": "leida",
+          "nota": "Ciclos de vida, validación de ámbitos y servicios Scoped resueltos desde la raíz."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-detecta-fallo-02",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué pasa si en una acción de ASP.NET Core llamas a `servicio.ObtenerAsync().Result` en vez de usar `await`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What happens if in an ASP.NET Core action you call `service.GetAsync().Result` instead of using `await`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> No pasa nada especial: `.Result` solo espera a que termine la tarea y te da el resultado, igual que `await` pero con menos código. Es cuestión de estilo.",
+      "rubrica": {
+        "junior": [
+          "Detecta que `.Result` bloquea el hilo hasta que la tarea termina, mientras que `await` lo suelta",
+          "Propone usar `await` en toda la cadena de llamadas"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Nombra el agotamiento del pool de hilos (thread pool starvation) con mucha carga",
+          "Explica por qué solo se nota con muchas peticiones a la vez y que envolverlo en `Task.Run` no lo arregla"
+        ]
+      },
+      "respuestaModelo": "El candidato se equivoca: no es cuestión de estilo. `.Result` bloquea el hilo hasta que la tarea termina, mientras que `await` lo suelta para que atienda otra petición. ASP.NET Core atiende miles de peticiones con un pool pequeño de hilos precisamente porque, en un `await`, el hilo vuelve al pool. Si cada petición deja un hilo bloqueado esperando a la base de datos, con mucha carga los hilos se agotan y las peticiones nuevas esperan: los tiempos se disparan aunque la CPU esté tranquila. Con poca carga no se nota, porque sobran hilos. Se arregla con `await` en toda la cadena; envolverlo en `Task.Run` solo mueve el bloqueo a otro hilo del mismo pool.",
+      "resumen": "`.Result` bloquea el hilo; `await` lo suelta. Con carga, los hilos bloqueados agotan el pool y la API se para: no es cuestión de estilo.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: `.Result` bloquea un hilo y con carga se agota el pool.",
+            "porque": "Eso es. Con muchas peticiones a la vez, no quedan hilos libres para atender las nuevas."
+          },
+          {
+            "texto": "Falla: `.Result` es más rápido porque no crea una máquina de estados.",
+            "porque": "La diferencia de velocidad es mínima y no compensa dejar un hilo parado esperando."
+          },
+          {
+            "texto": "Es correcta: `.Result` y `await` hacen lo mismo.",
+            "porque": "No: `await` suelta el hilo mientras espera; `.Result` lo deja bloqueado."
+          },
+          {
+            "texto": "Falla: `.Result` abre una conexión nueva a la base de datos.",
+            "porque": "Las conexiones no dependen de cómo se espere la tarea."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["async", "thread pool", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/best-practices",
+          "fecha": "2026-10-13",
+          "tipo": "leida",
+          "nota": "\"Do not block asynchronous execution by calling Task.Wait or Task<TResult>.Result\" y el agotamiento del pool de hilos."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-detecta-fallo-03",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Dos objetos `Precio` con los mismos datos dan `false` con `==`. ¿Qué cambia si `Precio` es un `record`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'Two `Price` objects with the same data return `false` with `==`. What changes if `Price` is a `record`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Con una `class`, `==` compara referencias: dos objetos distintos no son iguales aunque tengan los mismos datos. Un `record` genera la igualdad por valor, propiedad a propiedad, así que daría `true`. Además es inmutable con propiedades `init` y se copia con `with`. Lo que no haría es usar records como entidades de EF Core.",
+      "rubrica": {
+        "junior": [
+          "Confirma que la respuesta es correcta: referencia frente a valor",
+          "No inventa un fallo donde no lo hay"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Distingue `record class` (tipo referencia) de `record struct` (tipo valor)",
+          "Añade que las propiedades que son arrays se comparan por referencia"
+        ]
+      },
+      "respuestaModelo": "La respuesta es correcta y completa. Con una `class`, `==` compara referencias; un `record` hace que el compilador genere `Equals`, `GetHashCode` y los operadores `==` y `!=` comparando propiedad a propiedad. Lo de la inmutabilidad (propiedades `init` y copias con `with`) también es cierto, y evitar los records como entidades de EF Core es justo lo que recomienda la documentación, porque EF sigue las entidades por referencia. Para sumar nivel: `record` a secas es un `record class` (tipo referencia con igualdad por valor), `record struct` es un tipo valor, y las propiedades que son arrays se comparan por referencia.",
+      "resumen": "Respuesta correcta: `class` compara por referencia, `record` por valor; es inmutable con `init` y `with`, y no conviene para entidades de EF Core.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: un `record` siempre es un tipo valor.",
+            "porque": "`record` a secas es un `record class`, tipo referencia; el tipo valor es `record struct`."
+          },
+          {
+            "texto": "Es correcta: distingue la igualdad por referencia y por valor, y acierta con EF Core.",
+            "porque": "Sí: `class` compara referencias, `record` propiedad a propiedad, y los records no encajan como entidades de EF Core."
+          },
+          {
+            "texto": "Falla: los records no se pueden copiar.",
+            "porque": "Se copian con `with`, que devuelve una copia con los cambios."
+          },
+          {
+            "texto": "Falla: el `==` de un `record` compara las referencias.",
+            "porque": "Compara las propiedades una a una; justo por eso daría `true`."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["record", "igualdad", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/records",
+          "fecha": "2026-10-13",
+          "tipo": "leida",
+          "nota": "Igualdad por valor, with, record class frente a record struct y el aviso sobre EF Core."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

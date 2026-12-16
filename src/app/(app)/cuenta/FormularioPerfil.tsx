@@ -64,6 +64,21 @@ export function FormularioPerfil({ perfil }: { perfil: Perfil }) {
         />
       </div>
 
+      <div className="mt-7 border-t border-linea pt-5">
+        <Selector
+          etiqueta="Cuántos repasos quieres"
+          nombre="retencion"
+          requerido
+          valorInicial={String(perfil.retencion)}
+          ayuda="Cuando repasas una pregunta, la app decide cuándo te la vuelve a poner. Con menos repasos olvidas algo más entre uno y otro; con más, recuerdas mejor pero repasas a menudo. Solo cambia los repasos que hagas a partir de ahora."
+          opciones={[
+            { id: '0.8', texto: 'Menos repasos', detalle: 'Te acuerdas de unas 8 de cada 10' },
+            { id: '0.85', texto: 'Equilibrado', detalle: 'Te acuerdas de unas 85 de cada 100' },
+            { id: '0.9', texto: 'Más repasos', detalle: 'Te acuerdas de unas 9 de cada 10' },
+          ]}
+        />
+      </div>
+
       <fieldset className="mt-7 border-t border-linea pt-5">
         <legend className="text-[0.9375rem] font-semibold text-tinta">Tu stack</legend>
         <p className="mt-1 text-[0.875rem] text-tinta-2">

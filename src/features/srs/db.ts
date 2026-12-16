@@ -1,23 +1,13 @@
 // Persistencia del estado FSRS y del log de repasos. La lógica está en scheduler.ts.
 import 'server-only';
-import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Card, RecordLogItem } from 'ts-fsrs';
 import { State } from 'ts-fsrs';
+import type { Db } from '@/lib/supabase/db';
 import { registrarErrorDb } from '@/lib/supabase/errores';
+import type { Tables } from '@/lib/supabase/tipos';
 
-export type FilaTarjeta = {
-  pregunta_id: string;
-  due: string;
-  stability: number;
-  difficulty: number;
-  elapsed_days: number;
-  scheduled_days: number;
-  learning_steps: number;
-  reps: number;
-  lapses: number;
-  state: number;
-  last_review: string | null;
-};
+// La fila tal como la genera la base: si cambia una columna, esto cambia con ella.
+export type FilaTarjeta = Tables<'tarjetas'>;
 
 export function filaATarjeta(f: FilaTarjeta): Card {
   return {
@@ -35,7 +25,7 @@ export function filaATarjeta(f: FilaTarjeta): Card {
 }
 
 export async function obtenerTarjeta(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   preguntaId: string,
 ): Promise<Card | null> {
@@ -48,21 +38,14 @@ export async function obtenerTarjeta(
   return data ? filaATarjeta(data as FilaTarjeta) : null;
 }
 
-export async function obtenerTarjetas(
-  db: SupabaseClient,
-  userId: string,
-): Promise<Map<string, Card>> {
+export async function obtenerTarjetas(db: Db, userId: string): Promise<Map<string, Card>> {
   const { data } = await db.from('tarjetas').select('*').eq('user_id', userId);
   const m = new Map<string, Card>();
   for (const f of (data ?? []) as FilaTarjeta[]) m.set(f.pregunta_id, filaATarjeta(f));
   return m;
 }
 
-export async function idsVencidas(
-  db: SupabaseClient,
-  userId: string,
-  ahora = new Date(),
-): Promise<string[]> {
+export async function idsVencidas(db: Db, userId: string, ahora = new Date()): Promise<string[]> {
   const { data } = await db
     .from('tarjetas')
     .select('pregunta_id')
@@ -73,7 +56,7 @@ export async function idsVencidas(
 }
 
 export async function guardarRepaso(
-  db: SupabaseClient,
+  db: Db,
   userId: string,
   preguntaId: string,
   resultado: RecordLogItem,

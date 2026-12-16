@@ -1,0 +1,185 @@
+{
+  "pista": "typescript",
+  "familia": "detecta-fallo",
+  "preguntas": [
+    {
+      "id": "ts-detecta-fallo-01",
+      "version": 1,
+      "pista": "typescript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué diferencia hay entre `unknown` y `any`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What's the difference between `unknown` and `any`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> `unknown` es lo mismo que `any`, pero más seguro porque lanza un error al ejecutar si el valor no es del tipo que esperabas. Con `any` ese error no salta.",
+      "rubrica": {
+        "junior": [
+          "Detecta que la comprobación de `unknown` es en compilación, no al ejecutar",
+          "Explica que `unknown` no deja operar con el valor hasta comprobar qué es"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Pone un ejemplo con `typeof` o `instanceof` para estrechar el tipo",
+          "Recomienda `unknown` para datos de fuera (API, `JSON.parse`) y `any` solo como último recurso"
+        ]
+      },
+      "respuestaModelo": "El candidato acierta en que `unknown` es más seguro, pero se equivoca en cómo. Los tipos de TypeScript solo existen al compilar: no hay ningún error nuevo al ejecutar. Lo que cambia es que `any` apaga las comprobaciones y `unknown` no te deja usar el valor (llamar a un método, leer una propiedad) hasta que compruebes qué es, con `typeof`, `instanceof` o una función de comprobación. Por ejemplo, `function f(x: unknown) { x.toUpperCase() }` no compila hasta poner antes `if (typeof x === 'string')`. Por eso `unknown` es lo recomendable para datos de fuera, como la respuesta de una API o un `JSON.parse`.",
+      "resumen": "`unknown` no lanza ningún error al ejecutar: es una comprobación de compilación que no te deja usar el valor hasta comprobar su tipo. `any` apaga esa comprobación.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: `unknown` no existe en TypeScript.",
+            "porque": "Existe desde hace años y es el tipo seguro para valores de origen desconocido."
+          },
+          {
+            "texto": "Es correcta: `unknown` avisa al ejecutar si el tipo no coincide.",
+            "porque": "No hay ningún aviso al ejecutar: los tipos desaparecen al compilar."
+          },
+          {
+            "texto": "Falla: la comprobación de `unknown` es al compilar, y obliga a estrechar el tipo antes de usarlo.",
+            "porque": "Eso es. Por eso `x.toUpperCase()` no compila hasta comprobar `typeof x === 'string'`."
+          },
+          {
+            "texto": "Falla: `unknown` solo se puede usar con números.",
+            "porque": "Acepta cualquier valor, igual que `any`."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["unknown", "any", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://dev.to/lucaspaganini/unknown-vs-any-in-typescript-1i31",
+          "fecha": "2026-09-14",
+          "tipo": "resumen"
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "ts-detecta-fallo-02",
+      "version": 1,
+      "pista": "typescript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Tu API devuelve un `string` donde en TypeScript declaraste un `number`. ¿Qué pasa al ejecutar?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'Your API returns a `string` where you declared a `number` in TypeScript. What happens at runtime?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> TypeScript lo detecta al ejecutar y lanza un error de tipos, así que el fallo salta enseguida y es fácil de encontrar.",
+      "rubrica": {
+        "junior": [
+          "Detecta que los tipos de TypeScript no existen al ejecutar: el compilador los quita",
+          "Explica que el dato incorrecto sigue su camino y puede romper más tarde"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Propone validar en el borde lo que llega de fuera (por ejemplo con un esquema) en vez de fiarse del tipo declarado",
+          "Recomienda tratar los datos de fuera como `unknown` hasta validarlos"
+        ]
+      },
+      "respuestaModelo": "El candidato se equivoca: los tipos de TypeScript solo se comprueban al compilar, y al transpilar a JavaScript desaparecen. Al ejecutar no hay ninguna comprobación, así que ese `string` entra como si fuera un `number` y puede romper mucho más tarde y mucho más lejos (por ejemplo, al sumar y salir `'51'`). Lo sensato es no fiarse del tipo declarado para datos de fuera: se validan en la entrada (con un esquema, por ejemplo) y, hasta entonces, se tratan como `unknown`.",
+      "resumen": "Los tipos de TypeScript desaparecen al compilar: nada comprueba el dato al ejecutar. Lo que llega de fuera hay que validarlo en la entrada.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: el tipo no se comprueba al ejecutar, así que el dato entra sin aviso.",
+            "porque": "Eso es. Por eso lo de fuera se valida en la entrada, no se confía en el tipo declarado."
+          },
+          {
+            "texto": "Falla: el error salta al ejecutar, pero solo en producción.",
+            "porque": "No salta en ningún entorno: no hay comprobación de tipos al ejecutar."
+          },
+          {
+            "texto": "Es correcta: TypeScript comprueba los tipos al ejecutar.",
+            "porque": "No: los tipos se borran al compilar, y al ejecutar solo hay JavaScript."
+          },
+          {
+            "texto": "Falla: TypeScript convierte el `string` a `number` solo.",
+            "porque": "No convierte nada: el valor sigue siendo un `string`."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["tipos", "ejecución", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/Devinterview-io/typescript-interview-questions",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "Licencia no confirmada; usado solo como señal de tema, no se copia texto."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "ts-detecta-fallo-03",
+      "version": 1,
+      "pista": "typescript",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué diferencia hay entre `type` e `interface`?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What's the difference between `type` and `interface`?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Se parecen mucho. La diferencia es que una `interface` no se puede ampliar: para extender algo hay que usar un `type` con `&`. En cambio, `type` es más flexible y también sirve para uniones.",
+      "rubrica": {
+        "junior": [
+          "Detecta que la `interface` sí se puede ampliar, con `extends`",
+          "Sabe que `type` sirve para uniones y la `interface` no"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Nombra el declaration merging: declarar la misma `interface` dos veces la junta, y con `type` no se puede",
+          "Da un criterio: `interface` para formas de objeto que se puedan ampliar, `type` para uniones y tipos más elaborados"
+        ]
+      },
+      "respuestaModelo": "El candidato acierta en lo de las uniones (`type Id = string | number` solo se puede con `type`), pero se equivoca con la `interface`: sí se puede ampliar, con `extends`, y además admite declaration merging, es decir, que si declaras la misma `interface` dos veces, TypeScript las junta (es lo que usan las librerías para que puedas añadir campos a sus tipos). Con `type` eso no se puede. Mi criterio: `interface` para formas de objeto o props que alguien pueda querer ampliar, y `type` para uniones, intersecciones y tipos más elaborados.",
+      "resumen": "La `interface` sí se amplía (`extends`) y admite declaration merging; `type` no se puede declarar dos veces pero sirve para uniones.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: la `interface` no se puede ampliar.",
+            "porque": "Sí se puede: con `extends`, y además admite declaration merging."
+          },
+          {
+            "texto": "Falla: la `interface` sí se amplía y admite declaration merging.",
+            "porque": "Eso es. Es lo que `type` no permite: declarar el mismo nombre dos veces."
+          },
+          {
+            "texto": "Falla: `type` no sirve para uniones.",
+            "porque": "Sirve, y es justo su ventaja: `type Id = string | number`."
+          },
+          {
+            "texto": "Falla: `interface` solo vale para clases.",
+            "porque": "Describe la forma de cualquier objeto, no solo de las clases."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["interface", "type", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/typescript-cheatsheets/react",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "MIT. Pregunta adaptada, no copiada literalmente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

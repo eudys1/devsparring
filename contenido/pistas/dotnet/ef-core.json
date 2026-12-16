@@ -164,6 +164,167 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "dotnet-ef-core-04",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "ef-core",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Dos personas abren a la vez la ficha del mismo producto, cada una cambia algo y guarda. La segunda pisa los cambios de la primera sin enterarse. ¿Cómo lo evitas con EF Core?",
+        "en": "Two people open the same product at the same time, each changes something and saves. The second one overwrites the first one's changes without noticing. How do you prevent that with EF Core?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica la concurrencia optimista: no bloquea nada y, al guardar, comprueba que la fila no ha cambiado desde que se leyó",
+          "Nombra el token de concurrencia (por ejemplo una columna `rowversion` con `[Timestamp]`) y la excepción `DbUpdateConcurrencyException`"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Describe que EF añade el valor del token al `WHERE` del `UPDATE` y que, si no toca ninguna fila, salta la excepción",
+          "Explica qué hacer al capturarla: avisar para que recargue, reintentar con los datos nuevos o fusionar los valores",
+          "Compara con subir el nivel de aislamiento de la transacción y por qué no sirve si el usuario tarda minutos en editar"
+        ]
+      },
+      "respuestaModelo": "Con concurrencia optimista, que es lo que usa EF Core. No bloquea nada al leer: asume que los choques son raros y, al guardar, comprueba que la fila no haya cambiado desde que la leíste. Para eso marcas una propiedad como token de concurrencia, normalmente una columna `rowversion` en SQL Server con `[Timestamp]`, que cambia sola cada vez que se modifica la fila. EF añade ese valor al `WHERE` del `UPDATE`: si otra persona se adelantó, el `UPDATE` no encuentra ninguna fila y `SaveChanges` lanza `DbUpdateConcurrencyException`. Ahí decides qué hacer: avisar a la persona para que recargue y vuelva a intentarlo, reintentar con los datos nuevos, o fusionar los dos cambios. Otra opción es subir el nivel de aislamiento de la transacción, pero sirve poco en una ficha que alguien tiene abierta varios minutos, porque la transacción tendría que seguir viva todo ese rato.",
+      "resumen": "Con un token de concurrencia (por ejemplo `rowversion`), EF añade su valor al `WHERE` del `UPDATE`. Si otra persona se adelantó, no toca ninguna fila y salta `DbUpdateConcurrencyException`.",
+      "test": {
+        "enunciado": "¿Qué pasa en EF Core cuando guardas un cambio y otra persona ya modificó esa fila?",
+        "opciones": [
+          {
+            "texto": "SaveChanges lanza DbUpdateConcurrencyException.",
+            "porque": "Si hay un token de concurrencia, el UPDATE no encuentra la fila y EF avisa con esa excepción."
+          },
+          {
+            "texto": "Gana siempre el último que guarda, sin avisar a nadie.",
+            "porque": "Eso pasa si no configuras ningún token de concurrencia. Con uno, EF detecta el choque."
+          },
+          {
+            "texto": "La base de datos bloquea la fila desde que la lees hasta que guardas.",
+            "porque": "Eso sería concurrencia pesimista. EF Core usa la optimista: no bloquea nada al leer."
+          },
+          {
+            "texto": "EF fusiona los dos cambios automáticamente.",
+            "porque": "EF no decide por ti qué valor gana: tu código tiene que resolver el conflicto."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["ef core", "concurrencia", "rowversion"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/ef/core/saving/concurrency",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Concurrencia optimista, [Timestamp] con rowversion, el token en el WHERE del UPDATE, DbUpdateConcurrencyException y las formas de resolver el conflicto. ms.date 2022-10-19."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-ef-core-05",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "ef-core",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Tu app tiene 'borrado lógico': en vez de borrar, marca `IsDeleted = true`. En cada consulta te toca acordarte del `Where(x => !x.IsDeleted)` y un día se te olvida en una. ¿Cómo lo resuelves con EF Core y qué trampa tiene?",
+        "en": "Your app has 'soft delete': instead of deleting, it sets `IsDeleted = true`. In every query you have to remember `Where(x => !x.IsDeleted)` and one day you forget it in one. How do you solve it with EF Core, and what is the catch?"
+      },
+      "rubrica": {
+        "junior": [
+          "Propone un filtro global de consulta (`HasQueryFilter`) en `OnModelCreating`, que añade ese `Where` a todas las consultas de la entidad",
+          "Sabe saltárselo en una consulta concreta con `IgnoreQueryFilters`"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Menciona otro uso típico: multi-tenancy, filtrando por el tenant actual",
+          "Avisa de la trampa de las navegaciones obligatorias: con `Include` puede usar un `INNER JOIN` y hacer desaparecer filas del padre si el hijo está filtrado; se arregla haciendo la navegación opcional o poniendo el mismo filtro en las dos entidades",
+          "Sabe que un segundo `HasQueryFilter` pisa el primero: antes de EF 10 hay que combinarlos con `&&`, y EF 10 permite filtros con nombre"
+        ]
+      },
+      "respuestaModelo": "Con un filtro global de consulta. En `OnModelCreating` escribes `modelBuilder.Entity<Blog>().HasQueryFilter(b => !b.IsDeleted)` y EF añade ese `Where` a todas las consultas de esa entidad, así que ya no tienes que acordarte en cada una. Cuando de verdad necesitas ver también lo borrado, por ejemplo en una pantalla de administración, usas `IgnoreQueryFilters()` en esa consulta. El mismo mecanismo sirve para multi-tenancy: filtrar siempre por el tenant actual. Las trampas: si la relación entre dos entidades es obligatoria y una está filtrada, un `Include` usa un `INNER JOIN` y puede hacer desaparecer filas de la otra sin que lo notes; se arregla haciendo la navegación opcional o poniendo filtros coherentes en las dos. Y un segundo `HasQueryFilter` sobre la misma entidad pisa el primero: antes de EF 10 hay que combinarlos con `&&`, y EF 10 permite ponerles nombre para desactivar uno solo.",
+      "resumen": "`HasQueryFilter` añade un `Where` a todas las consultas de una entidad (borrado lógico, multi-tenancy). Te lo saltas con `IgnoreQueryFilters`. Trampa: con navegaciones obligatorias un `Include` puede hacer desaparecer filas.",
+      "test": {
+        "enunciado": "¿Qué hace `HasQueryFilter(b => !b.IsDeleted)` en EF Core?",
+        "opciones": [
+          {
+            "texto": "Borra físicamente las filas marcadas al hacer SaveChanges.",
+            "porque": "No borra nada: solo añade un filtro a las consultas."
+          },
+          {
+            "texto": "Añade ese Where a todas las consultas de esa entidad.",
+            "porque": "Así no tienes que acordarte en cada consulta. Para saltártelo en una concreta usas IgnoreQueryFilters."
+          },
+          {
+            "texto": "Solo filtra las consultas que usan Include.",
+            "porque": "Se aplica a todas las consultas de la entidad, con o sin Include."
+          },
+          {
+            "texto": "Impide que SaveChanges modifique esas filas.",
+            "porque": "No toca el guardado: solo cambia lo que devuelven las consultas."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["ef core", "filtros globales", "borrado lógico"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/ef/core/querying/filters",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "HasQueryFilter para borrado lógico y multi-tenancy, IgnoreQueryFilters, filtros con nombre en EF 10 y el problema de las navegaciones obligatorias con INNER JOIN. ms.date 2017-11-03 (actualizada 2026-06-24)."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-ef-core-06",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "ef-core",
+      "tipo": "razonamiento",
+      "modos": ["verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Despliegas tu API con EF Core en producción, con tres instancias detrás de un balanceador. ¿Cómo aplicas las migraciones de la base de datos? ¿Es buena idea llamar a `Database.Migrate()` al arrancar?",
+        "en": "You deploy your EF Core API to production, with three instances behind a load balancer. How do you apply the database migrations? Is it a good idea to call `Database.Migrate()` at startup?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que lo recomendable es un paso de despliegue aparte (un script SQL o un bundle de migraciones) y no hacerlo desde el arranque de la app",
+          "Da el motivo: la app necesitaría permisos para cambiar el esquema y nadie revisa el SQL antes de que se ejecute"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Distingue el script SQL (se puede revisar, útil si lo aprueba un DBA) del bundle (un ejecutable que se genera en CI y se lanza sin SDK ni código fuente)",
+          "Menciona que desde EF Core 9 `Migrate` usa un bloqueo de la base de datos para que dos instancias no migren a la vez, pero que sigue sin dar revisión ni permisos mínimos",
+          "Dice que la identidad que migra no debe ser la misma que usa la app en ejecución, y que el bundle se lanza una vez como trabajo y no desde cada réplica"
+        ]
+      },
+      "respuestaModelo": "Lo recomendable es un paso de despliegue aparte, no hacerlo desde el arranque de la app. Hay dos formas. Un script SQL (`dotnet ef migrations script --idempotent`), que puedes revisar y que puede aprobar un DBA antes de ejecutarlo. O un bundle de migraciones (`dotnet ef migrations bundle`): un ejecutable que se genera en CI y se lanza sin SDK ni código fuente, ideal para automatizar. Llamar a `Database.Migrate()` al arrancar es tentador, pero tiene peros: la app necesitaría permisos para cambiar el esquema (en producción debería tener solo los de leer y escribir datos), nadie revisa el SQL antes de que se ejecute, y es más difícil volver atrás. Antes de EF Core 9, si dos instancias arrancaban a la vez podían migrar a la vez y romper cosas; desde EF Core 9 hay un bloqueo en la base de datos que lo evita, pero no arregla lo de la revisión ni los permisos. Con tres instancias, el bundle se lanza una vez como un trabajo del despliegue, no desde cada réplica, y con una identidad distinta a la de la app.",
+      "resumen": "Mejor un script SQL revisable o un bundle como paso de despliegue aparte, con credenciales propias. `Migrate()` al arrancar obliga a darle a la app permisos de esquema y nadie revisa el SQL.",
+      "etiquetas": ["ef core", "migraciones", "despliegue"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Script SQL frente a bundle, los inconvenientes de Migrate en runtime, el bloqueo de migraciones de EF Core 9 y \"don't make every application replica run migrations from its entrypoint\". ms.date 2026-08-05."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

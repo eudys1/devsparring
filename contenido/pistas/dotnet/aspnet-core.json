@@ -337,6 +337,189 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "dotnet-aspnet-core-07",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "aspnet-core",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tu API devuelve a veces una página con el stack trace entero cuando algo falla, y otras veces un 400 sin cuerpo. El frontend no sabe qué mostrar. ¿Cómo haces que todos los errores salgan con el mismo formato y sin filtrar detalles internos?",
+        "en": "Your API sometimes returns a page with the whole stack trace when something fails, and other times a 400 with no body. The frontend doesn't know what to show. How do you make every error come out in the same format without leaking internal details?"
+      },
+      "rubrica": {
+        "junior": [
+          "Propone devolver los errores como ProblemDetails (RFC 7807 o 9457): un JSON estándar con tipo, título, estado y detalle",
+          "Dice que se activa con `AddProblemDetails` y que `UseExceptionHandler` y `UseStatusCodePages` lo usan para los fallos y los códigos de error"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que la página de excepciones de desarrollo enseña stack trace, cabeceras y cookies, y que solo debe estar activa en Development",
+          "Menciona `CustomizeProblemDetails` para añadir campos propios, como un id de traza",
+          "Sabe que solo rellena las respuestas de error que todavía no tienen cuerpo"
+        ]
+      },
+      "respuestaModelo": "Usando ProblemDetails, que es un formato JSON estándar para errores de API (RFC 7807, ahora 9457) con tipo, título, estado y detalle. En ASP.NET Core se activa con `builder.Services.AddProblemDetails()`, y después `app.UseExceptionHandler()` y `app.UseStatusCodePages()` hacen que tanto las excepciones como los códigos de error sin cuerpo (400, 404...) salgan con ese formato. Así el frontend sabe siempre qué esperar. Lo otro que hay que cuidar: la Developer Exception Page, la que enseña el stack trace, las cabeceras y las cookies, solo debe estar activa en Development; en producción, nunca. Si quieres añadir campos tuyos, como un id de traza para poder buscar el error en los logs, está `CustomizeProblemDetails`. Un detalle: solo rellena las respuestas de error que todavía no tienen cuerpo.",
+      "resumen": "Con ProblemDetails: `AddProblemDetails` más `UseExceptionHandler` y `UseStatusCodePages` dan un JSON de error estándar. La página de excepciones con el stack trace solo en Development.",
+      "test": {
+        "enunciado": "¿Qué conviene en producción para que los errores de la API salgan con un formato común?",
+        "opciones": [
+          {
+            "texto": "Dejar activa la Developer Exception Page para ver todo el detalle.",
+            "porque": "Enseña stack trace, cabeceras y cookies: en producción no debe estar activa."
+          },
+          {
+            "texto": "Devolver siempre un 200 con el error dentro del cuerpo.",
+            "porque": "Rompe el significado de los códigos HTTP: el cliente ya no distingue un fallo de un éxito."
+          },
+          {
+            "texto": "Activar AddProblemDetails junto con UseExceptionHandler.",
+            "porque": "Así los fallos y los códigos 4xx y 5xx sin cuerpo salen como ProblemDetails, un JSON estándar y sin detalles internos."
+          },
+          {
+            "texto": "Escribir a mano un JSON distinto en cada endpoint.",
+            "porque": "Funciona, pero cada endpoint acabará con su propio formato y es fácil que alguno filtre detalles internos."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["errores", "problemdetails", "api"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/error-handling-api",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "Developer Exception Page solo en Development, AddProblemDetails, UseExceptionHandler, UseStatusCodePages y CustomizeProblemDetails. ms.date 2026-03-04."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-aspnet-core-08",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "aspnet-core",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Cambias un valor en `appsettings.json` con la app en marcha y tu servicio sigue usando el valor viejo. Usas `IOptions<T>`. ¿Qué diferencia hay entre `IOptions`, `IOptionsSnapshot` e `IOptionsMonitor`?",
+        "en": "You change a value in `appsettings.json` while the app is running and your service keeps using the old value. You use `IOptions<T>`. What is the difference between `IOptions`, `IOptionsSnapshot` and `IOptionsMonitor`?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que `IOptions` lee la configuración al arrancar y no se entera de los cambios posteriores",
+          "Dice que `IOptionsSnapshot` (por petición) e `IOptionsMonitor` (con avisos de cambio) sí ven los valores nuevos"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Sabe que `IOptions` e `IOptionsMonitor` son singleton y se pueden inyectar en cualquier sitio, mientras que `IOptionsSnapshot` es scoped y no se puede inyectar en un singleton",
+          "Menciona que `IOptionsSnapshot` se recalcula en cada petición y eso puede costar rendimiento",
+          "Explica `ValidateOnStart` para que una configuración mal puesta haga fallar el arranque y no la primera petición"
+        ]
+      },
+      "respuestaModelo": "`IOptions<T>` lee la configuración una vez, al arrancar, y no se entera de cambios posteriores: por eso tu servicio sigue con el valor viejo. Para ver cambios hay dos opciones. `IOptionsSnapshot<T>` da una foto de la configuración al empezar cada petición, así que ve los valores nuevos en la siguiente. Es scoped, lo que significa que no se puede inyectar en un singleton, y recalcular en cada petición puede costar rendimiento. `IOptionsMonitor<T>` es singleton, siempre te da el valor actual y además te puede avisar cuando cambia: es la que sirve para un servicio singleton que tiene que leer la configuración al día. Un extra que suma: `ValidateOnStart` comprueba la configuración al arrancar, para que un valor mal puesto haga fallar el arranque y no la primera petición de un usuario.",
+      "resumen": "`IOptions` lee al arrancar y no ve cambios. `IOptionsSnapshot` (scoped) ve los de cada petición. `IOptionsMonitor` (singleton) da siempre el valor actual y avisa de los cambios.",
+      "test": {
+        "enunciado": "Un servicio singleton necesita leer siempre la configuración actualizada. ¿Qué inyectas?",
+        "opciones": [
+          {
+            "texto": "IOptionsMonitor<T>, que es singleton y avisa de los cambios.",
+            "porque": "Al ser singleton se puede inyectar en un singleton, y siempre devuelve el valor actual."
+          },
+          {
+            "texto": "IOptionsSnapshot<T>, que se recalcula en cada petición.",
+            "porque": "Es scoped: no se puede inyectar en un servicio singleton."
+          },
+          {
+            "texto": "IOptions<T>, que se recarga solo al cambiar el fichero.",
+            "porque": "`IOptions` lee la configuración al arrancar y no se entera de los cambios posteriores."
+          },
+          {
+            "texto": "Leer el fichero a mano en cada llamada con File.ReadAllText.",
+            "porque": "Funciona, pero te saltas el sistema de configuración (variables de entorno, secretos, validación)."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["configuración", "options", "inyección de dependencias"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/configuration/options",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "IOptions (singleton, no ve cambios), IOptionsSnapshot (scoped) e IOptionsMonitor (singleton, con notificaciones), y ValidateOnStart. ms.date 2026-09-21."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-aspnet-core-09",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "aspnet-core",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tu frontend en `https://app.miempresa.com` llama a tu API en otro dominio y el navegador bloquea la respuesta con un error de CORS. Un compañero lo 'arregla' con `AllowAnyOrigin`. ¿Qué es CORS, qué protege y qué problema tiene esa solución?",
+        "en": "Your frontend at `https://app.miempresa.com` calls your API on another domain and the browser blocks the response with a CORS error. A teammate 'fixes' it with `AllowAnyOrigin`. What is CORS, what does it protect, and what is wrong with that fix?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que, por la política de mismo origen, el navegador no deja leer respuestas de otro origen salvo que el servidor lo permita",
+          "Dice que se configura en la API indicando los orígenes permitidos, por ejemplo con `WithOrigins`"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Aclara que CORS lo aplica el navegador y que relaja la seguridad: no protege la API de quien no usa un navegador",
+          "Explica que `AllowAnyOrigin` deja que cualquier web lea la API, y que junto con credenciales es una configuración insegura",
+          "Sabe que `UseCors` va después de `UseRouting` y antes de `UseAuthorization`, y que la URL de `WithOrigins` no lleva barra final"
+        ]
+      },
+      "respuestaModelo": "Por seguridad, el navegador no deja que una web lea las respuestas de otro dominio (la política de mismo origen). CORS es la forma de abrir esa puerta: el servidor manda cabeceras diciendo qué orígenes pueden leer su respuesta. Lo importante: lo hace cumplir el navegador, no el servidor. La API ejecuta la petición igualmente y es el navegador el que bloquea la respuesta. Por eso CORS no protege tu API: quien use curl o un script ni lo nota. Más bien relaja la seguridad. Y por eso `AllowAnyOrigin` es mala idea: cualquier web del mundo podría leer tu API desde el navegador de tus usuarios, y combinado con credenciales es directamente inseguro. Lo correcto es `WithOrigins(\"https://app.miempresa.com\")`, sin barra final. En el pipeline, `UseCors` va después de `UseRouting` y antes de `UseAuthorization`, para que las cabeceras salgan también en las respuestas rechazadas.",
+      "resumen": "CORS lo aplica el navegador, no el servidor: relaja la política de mismo origen y no protege tu API. `AllowAnyOrigin` deja leerla a cualquier web; lo correcto es `WithOrigins` con tus orígenes.",
+      "test": {
+        "enunciado": "¿Qué es cierto sobre CORS en ASP.NET Core?",
+        "opciones": [
+          {
+            "texto": "Protege tu API de peticiones hechas desde cualquier otro sitio.",
+            "porque": "No: relaja la seguridad. Quien no usa un navegador (curl, otro servidor) no está sujeto a CORS."
+          },
+          {
+            "texto": "Lo aplica el servidor: rechaza las peticiones de orígenes no permitidos.",
+            "porque": "Lo aplica el navegador: el servidor ejecuta la petición y es el navegador quien bloquea la respuesta."
+          },
+          {
+            "texto": "Se pone al final, después de UseAuthorization.",
+            "porque": "Debe ir después de UseRouting y antes de UseAuthorization, para que las cabeceras salgan también en las respuestas rechazadas."
+          },
+          {
+            "texto": "El navegador lo hace cumplir y relaja el mismo origen.",
+            "porque": "El servidor solo manda cabeceras que dicen qué orígenes pueden leer la respuesta; el bloqueo lo hace el navegador."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["cors", "seguridad", "navegador"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/security/cors",
+          "fecha": "2026-10-16",
+          "tipo": "leida",
+          "nota": "\"CORS is not a security feature, CORS relaxes security\"; lo aplica el navegador; AllowAnyOrigin con AllowCredentials es inseguro; orden de UseCors; WithOrigins sin barra final. ms.date 2026-05-12."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

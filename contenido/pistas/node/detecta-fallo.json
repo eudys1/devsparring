@@ -1,0 +1,186 @@
+{
+  "pista": "node",
+  "familia": "detecta-fallo",
+  "preguntas": [
+    {
+      "id": "node-detecta-fallo-01",
+      "version": 1,
+      "pista": "node",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Un handler de tu servidor Node tiene un `while (true)`. ¿Qué pasa con las demás peticiones?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'A handler in your Node server has a `while (true)`. What happens to the other requests?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> No les pasa nada: Node es no bloqueante y atiende cada petición en su propio hilo, así que las demás siguen funcionando con normalidad.",
+      "rubrica": {
+        "junior": [
+          "Detecta que el JavaScript de Node corre en un único hilo y el `while (true)` lo bloquea",
+          "Aclara que 'no bloqueante' se refiere a la entrada y salida, no al trabajo de CPU en JavaScript"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Propone sacar el trabajo pesado a un `worker_thread`, un proceso hijo o una cola",
+          "Explica que mientras el bucle no acabe, el event loop no puede atender ningún otro callback"
+        ]
+      },
+      "respuestaModelo": "El candidato se equivoca: Node ejecuta tu JavaScript en un solo hilo. Lo de 'no bloqueante' se refiere a la entrada y salida (leer un fichero, una petición de red, una consulta), que Node delega y mientras tanto atiende otras cosas. Pero el trabajo de CPU que haces tú en JavaScript no se delega: un `while (true)` ocupa ese único hilo y, mientras no acabe, el event loop no puede atender ninguna otra petición. Para trabajo pesado, se saca a un `worker_thread`, a un proceso hijo o a una cola.",
+      "resumen": "Node ejecuta tu JavaScript en un solo hilo: un `while (true)` lo bloquea y no se atiende ninguna otra petición. 'No bloqueante' vale solo para la entrada y salida.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: cada petición va en su propio hilo.",
+            "porque": "No: tu JavaScript corre en un solo hilo; las demás peticiones esperan."
+          },
+          {
+            "texto": "Falla: Node es de un solo hilo, así que el bucle bloquea las demás peticiones.",
+            "porque": "Eso es. 'No bloqueante' vale para la entrada y salida, no para el trabajo de CPU en JavaScript."
+          },
+          {
+            "texto": "Falla: Node reinicia el proceso solo cuando detecta un bucle infinito.",
+            "porque": "Node no detecta bucles infinitos: el proceso se queda ocupado."
+          },
+          {
+            "texto": "Falla: solo se bloquean las peticiones que lleguen del mismo usuario.",
+            "porque": "Se bloquean todas: el hilo es uno solo para todos los usuarios."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["event loop", "bloqueo", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/learning-zone/nodejs-basics",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "Sin licencia declarada; solo se cita y enlaza, no se copia texto literal."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-detecta-fallo-02",
+      "version": 1,
+      "pista": "node",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Dónde validas el body de un POST?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'Where do you validate the body of a POST?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Lo valido en el formulario del frontend, con mensajes claros para el usuario. Así el servidor ya recibe siempre datos buenos y no hace falta repetir la validación allí.",
+      "rubrica": {
+        "junior": [
+          "Detecta que el servidor no puede fiarse del frontend: cualquiera puede mandar la petición con curl o Postman",
+          "Dice que el servidor tiene que validar por su cuenta"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Propone validar en el borde del servidor (middleware o inicio del handler) con un esquema como Zod, antes de tocar la base de datos",
+          "Resume el reparto: el frontend valida para que sea cómodo, el backend valida porque es la única barrera real"
+        ]
+      },
+      "respuestaModelo": "Validar en el frontend está bien para el usuario, que ve el error al momento. Pero el candidato se equivoca al dejar el servidor sin validar: el frontend no es una barrera, porque cualquiera puede saltarse tu formulario y mandar la petición directamente con curl o Postman con lo que quiera. La validación tiene que estar también en la puerta de entrada del servidor (un middleware o el inicio del handler), con una librería de esquemas como Zod, y siempre antes de tocar la base de datos. El frontend valida para que sea cómodo; el backend valida porque es el único que de verdad protege.",
+      "resumen": "El frontend valida por comodidad, pero cualquiera se lo salta con curl: el servidor tiene que validar siempre por su cuenta, en la entrada y antes de tocar la base de datos.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: el frontend no es una barrera; el servidor debe validar por su cuenta.",
+            "porque": "Eso es. Cualquiera puede mandar la petición directa con curl y saltarse el formulario."
+          },
+          {
+            "texto": "Es correcta: si el frontend valida, el servidor no necesita hacerlo.",
+            "porque": "No: el servidor no controla qué cliente le habla; no puede dar por buena la validación del frontend."
+          },
+          {
+            "texto": "Falla: validar en el frontend está prohibido.",
+            "porque": "No está prohibido y es útil para el usuario; lo que no basta es hacerlo solo ahí."
+          },
+          {
+            "texto": "Falla: el servidor debe validar, pero solo después de guardar en la base de datos.",
+            "porque": "Al revés: se valida antes de tocar la base de datos, para no guardar datos malos."
+          }
+        ],
+        "correcta": 0
+      },
+      "etiquetas": ["validación", "seguridad", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/goldbergyoni/nodebestpractices",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "CC-BY-SA-4.0. Contenido citado como referencia, no copiado literalmente; sección de validación de input."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-detecta-fallo-03",
+      "version": 1,
+      "pista": "node",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "media",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Tu API corre en varios contenedores detrás de un balanceador. ¿Dónde guardas la sesión del usuario?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'Your API runs in several containers behind a load balancer. Where do you store the user's session?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> No en la memoria del proceso: si la siguiente petición la atiende otro contenedor, no tendría ni idea de esa sesión y el usuario aparecería sin sesión aunque acabe de entrar. La guardaría en Redis, que ven todos los contenedores por igual, y así no dependo de sticky sessions.",
+      "rubrica": {
+        "junior": [
+          "Confirma que la respuesta es correcta: la sesión en memoria ata al usuario a un contenedor",
+          "No inventa un fallo donde no lo hay"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Añade que las sticky sessions complican el reparto de carga y se pierden si el contenedor se reinicia",
+          "Menciona alternativas, como un token firmado (JWT) que no guarda estado en el servidor"
+        ]
+      },
+      "respuestaModelo": "La respuesta es correcta. La sesión en la memoria del proceso ata al usuario a ese contenedor: en cuanto otro atiende su siguiente petición (algo normal con un balanceador que reparte, o porque el primero se reinició o se quitó al escalar), no sabe nada de la sesión. Con Redis, o cualquier almacén compartido, todos los contenedores la pueden leer y escribir, y puedes escalar sin sticky sessions, que además complican el reparto. Para sumar nivel: otra opción es un token firmado (JWT) que no guarda estado en el servidor, con el compromiso de que es más difícil de anular antes de que caduque.",
+      "resumen": "Respuesta correcta: la sesión en memoria ata al usuario a un contenedor; en Redis (o un almacén compartido) la ven todos y no hacen falta sticky sessions.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Falla: Redis no puede guardar sesiones.",
+            "porque": "Es de los almacenes más usados para sesiones compartidas."
+          },
+          {
+            "texto": "Falla: las sticky sessions son siempre mejores que Redis.",
+            "porque": "Complican el reparto de carga y se pierden si el contenedor se reinicia."
+          },
+          {
+            "texto": "Es correcta: explica el problema de la memoria y da una solución habitual.",
+            "porque": "Sí: la sesión en memoria ata al contenedor; en Redis la ven todos sin depender de sticky sessions."
+          },
+          {
+            "texto": "Falla: la sesión en memoria funciona igual con varios contenedores.",
+            "porque": "No: cada contenedor tiene su propia memoria y no ve la sesión de los demás."
+          }
+        ],
+        "correcta": 2
+      },
+      "etiquetas": ["sesiones", "escalado", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://github.com/goldbergyoni/nodebestpractices",
+          "fecha": "2026-09-14",
+          "tipo": "leida",
+          "nota": "CC-BY-SA-4.0. Contenido citado como referencia, no copiado literalmente; sección de estado y escalabilidad."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

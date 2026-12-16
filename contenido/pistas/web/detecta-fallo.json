@@ -1,0 +1,126 @@
+{
+  "pista": "web",
+  "familia": "detecta-fallo",
+  "preguntas": [
+    {
+      "id": "web-detecta-fallo-01",
+      "version": 1,
+      "pista": "web",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"Un usuario con sesión válida intenta entrar al panel de administración sin ser admin. ¿Qué código devuelves?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'A user with a valid session tries to open the admin panel without being an admin. Which status code do you return?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> Devolvería un 401, porque no está autorizado a entrar ahí. El 403 lo reservo para cuando el usuario ni siquiera ha iniciado sesión.",
+      "rubrica": {
+        "junior": [
+          "Detecta que lo tiene al revés: 401 es 'no sé quién eres' y 403 es 'sé quién eres, pero no puedes'",
+          "Dice que, en este caso, el código correcto es 403"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica la consecuencia práctica: con un 401, el cliente puede ponerse a pedir login una y otra vez sin conseguir nada",
+          "Nombra casos típicos: 401 por falta de token o token caducado, 403 por rol insuficiente"
+        ]
+      },
+      "respuestaModelo": "El candidato tiene los dos códigos al revés. 401 quiere decir 'no sé quién eres': falta el token, no es válido o ha caducado, y el cliente tiene que identificarse. 403 quiere decir 'sé quién eres, pero no puedes': la sesión está bien, pero el rol no da acceso a ese recurso, como un usuario normal abriendo el panel de administración. Así que, en este caso, 403. Confundirlos tiene consecuencias reales: si devuelves 401 cuando es un tema de permisos, el cliente puede ponerse a pedir login una y otra vez sin conseguir nada.",
+      "resumen": "401: no sé quién eres (falta o caducó el token). 403: sé quién eres, pero no tienes permiso. Un usuario con sesión sin rol de admin recibe 403.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: 401 es para quien no tiene permisos.",
+            "porque": "No: 401 es para quien no está identificado. Sin permisos pero identificado es 403."
+          },
+          {
+            "texto": "Falla: lo tiene al revés; con sesión válida y sin permisos es 403.",
+            "porque": "Eso es. 401 es 'no sé quién eres', 403 es 'sé quién eres, pero no puedes'."
+          },
+          {
+            "texto": "Falla: debería ser un 404, para no revelar que existe.",
+            "porque": "A veces se usa para ocultar una ruta, pero aquí la respuesta esperada es 403."
+          },
+          {
+            "texto": "Falla: debería ser un 500, porque es un error del sistema.",
+            "porque": "No es un error del servidor, sino una petición que no se permite."
+          }
+        ],
+        "correcta": 1
+      },
+      "etiquetas": ["http", "códigos de estado", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+          "fecha": "2026-09-14",
+          "tipo": "resumen",
+          "nota": "Patrón estándar de entrevistas backend/fullstack; especificación HTTP tratada como conocimiento consolidado en el informe fuente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-detecta-fallo-02",
+      "version": 1,
+      "pista": "web",
+      "familia": "detecta-fallo",
+      "tipo": "fundamento",
+      "modos": ["fallo"],
+      "nivelMinimo": "mid",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Te preguntan en una entrevista: \"¿Qué es CORS y qué protege?\". Un candidato responde lo de abajo. ¿Qué le dirías?",
+        "en": "In an interview you're asked: 'What is CORS and what does it protect?'. A candidate answers as shown below. What would you tell them?"
+      },
+      "contexto": "**Responde el candidato:**\n\n> CORS es una protección del servidor: si no pones tu dominio en la lista de orígenes permitidos, nadie más puede hacerle peticiones a tu API, así que queda protegida frente a cualquier otra web o script.",
+      "rubrica": {
+        "junior": [
+          "Detecta que CORS lo aplica el navegador, no el servidor",
+          "Sabe que quien no usa un navegador (curl, otro servidor) no está sujeto a CORS"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Aclara que CORS relaja la política de mismo origen: no protege la API, solo decide qué webs pueden leer sus respuestas desde JavaScript",
+          "Recuerda que la protección real es la autenticación y los permisos en el servidor"
+        ]
+      },
+      "respuestaModelo": "El candidato confunde para qué sirve CORS. Es una regla que aplica el navegador, no el servidor: impide que el JavaScript de una página lea la respuesta de otro origen salvo que el servidor lo permita con cabeceras como `Access-Control-Allow-Origin`. La API ejecuta la petición igualmente y es el navegador el que bloquea la respuesta. Por eso no protege tu API: quien use curl, un script o su propio servidor ni lo nota. En realidad relaja la seguridad. Quién puede hacer qué lo sigue decidiendo tu servidor con autenticación y permisos.",
+      "resumen": "CORS lo aplica el navegador y relaja la política de mismo origen: no protege la API. Quien usa curl o su propio servidor no está sujeto a CORS.",
+      "test": {
+        "opciones": [
+          {
+            "texto": "Es correcta: CORS bloquea las peticiones de otros orígenes en el servidor.",
+            "porque": "No: el servidor ejecuta la petición; es el navegador quien bloquea la respuesta."
+          },
+          {
+            "texto": "Falla: CORS sirve para cifrar la comunicación con la API.",
+            "porque": "Eso lo hace HTTPS. CORS solo decide qué orígenes pueden leer la respuesta."
+          },
+          {
+            "texto": "Falla: CORS solo afecta a las peticiones POST.",
+            "porque": "Afecta a las peticiones de otro origen, sean del tipo que sean."
+          },
+          {
+            "texto": "Falla: lo aplica el navegador y no protege la API de quien no lo usa.",
+            "porque": "Eso es. Con curl o desde otro servidor, CORS ni se nota."
+          }
+        ],
+        "correcta": 3
+      },
+      "etiquetas": ["cors", "seguridad", "detecta el fallo"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS",
+          "fecha": "2026-09-14",
+          "tipo": "resumen",
+          "nota": "Patrón muy común de confusión en entrevistas junior/mid; documentación MDN sobre CORS tratada como conocimiento consolidado en el informe fuente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

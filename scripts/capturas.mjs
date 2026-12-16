@@ -122,15 +122,11 @@ try {
             await foto('entrar');
 
             await page.goto(`http://localhost:${puerto}/demo`);
-            await page
-              .getByLabel('Tu respuesta')
-              .fill(
-                'Una función que recuerda el ámbito léxico donde se creó, aunque se ejecute fuera de él. La uso para estado privado y callbacks.',
-              );
+            // La demo es un Tipo test: se enseña la pregunta y, tras elegir, el porqué.
+            await page.getByTestId('opcion-0').waitFor();
             await foto('demo-respondiendo');
-            await page.getByTestId('autoevaluar').click();
-            await page.getByRole('heading', { name: 'La respuesta que aprueba' }).waitFor();
-            await page.keyboard.press('3');
+            await page.keyboard.press('b');
+            await page.getByTestId('opcion-0').and(page.locator('[data-estado]')).waitFor();
             await foto('demo-evaluando');
           } catch (err) {
             avisar(`flujo por defecto (${vista.nombre}/${tema})`, err);

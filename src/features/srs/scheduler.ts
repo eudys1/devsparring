@@ -12,19 +12,35 @@ import {
   type RecordLogItem,
 } from 'ts-fsrs';
 
-export const PARAMETROS = generatorParameters({
-  // Para entrevistas conviene un 85 %: menos repasos, y el coste de olvidar un
-  // 15 % lo cubre la práctica en otros modos.
-  request_retention: 0.85,
-  // Nadie prepara una entrevista a más de seis meses vista.
-  maximum_interval: 180,
-  // Sin pasos de aprendizaje: cada pregunta ya se responde "en serio" con corrección.
-  learning_steps: [],
-  relearning_steps: [],
-  enable_fuzz: true,
-});
+// Las tres retenciones que se pueden elegir en Cuenta. 0,85 es la de serie: para
+// entrevistas conviene menos repasos, y el coste de olvidar un 15 % lo cubre la
+// práctica en otros modos. Quien va justo de tiempo baja a 0,80; quien se juega
+// una entrevista cercana sube a 0,90.
+export const RETENCIONES = [0.8, 0.85, 0.9] as const;
+export type Retencion = (typeof RETENCIONES)[number];
+export const RETENCION_POR_DEFECTO: Retencion = 0.85;
 
-const planificador = fsrs(PARAMETROS);
+function parametros(retencion: Retencion) {
+  return generatorParameters({
+    request_retention: retencion,
+    // Nadie prepara una entrevista a más de seis meses vista.
+    maximum_interval: 180,
+    // Sin pasos de aprendizaje: cada pregunta ya se responde "en serio" con corrección.
+    learning_steps: [],
+    relearning_steps: [],
+    enable_fuzz: true,
+  });
+}
+
+export const PARAMETROS = parametros(RETENCION_POR_DEFECTO);
+
+// Tres planificadores como mucho: se crean una vez y se reutilizan.
+const planificadores = new Map<Retencion, ReturnType<typeof fsrs>>();
+function planificador(retencion: Retencion) {
+  let p = planificadores.get(retencion);
+  if (!p) planificadores.set(retencion, (p = fsrs(parametros(retencion))));
+  return p;
+}
 
 export type Nota = 'again' | 'hard' | 'good' | 'easy';
 
@@ -39,8 +55,13 @@ export function tarjetaNueva(ahora: Date = new Date()): Card {
   return createEmptyCard(ahora);
 }
 
-export function repasar(tarjeta: Card, nota: Nota, ahora: Date = new Date()): RecordLogItem {
-  return planificador.next(tarjeta, ahora, GRADO[nota]);
+export function repasar(
+  tarjeta: Card,
+  nota: Nota,
+  ahora: Date = new Date(),
+  retencion: Retencion = RETENCION_POR_DEFECTO,
+): RecordLogItem {
+  return planificador(retencion).next(tarjeta, ahora, GRADO[nota]);
 }
 
 export function estaVencida(tarjeta: Card, ahora: Date = new Date()): boolean {
