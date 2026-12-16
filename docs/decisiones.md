@@ -136,7 +136,7 @@ se refuerza a partir de esta ronda:
 | Historial        | Pantalla `/historial` con cada sesión terminada: fecha, modo, nivel, la barra partida del informe y el acierto. El informe no se guarda aparte: se rehace con las respuestas | Eudys quería poder volver a los informes. Rehacerlo con lo guardado evita una tabla más y que se desfase  |
 | Lenguaje llano   | Regla en `contenido/esquema.md` y en el prompt de corrección: segunda persona, frases cortas, el término técnico solo si hace falta y explicado. La rúbrica sigue precisa    | Las explicaciones sonaban a manual. Se empieza por las katas para validar el tono antes de tocar el resto |
 | Borrar la cuenta | Botón en Cuenta que confirma con tu correo y llama a `borrar_mi_cuenta()` (security definer, solo `auth.uid()`)                                                              | La privacidad lo prometía y se hacía a mano. Así no hace falta la clave de servicio en el servidor        |
-| Tipos generados  | El workflow de migraciones regenera `tipos.ts` y abre una PR si cambian                                                                                                      | Los commits a main los hace Eudys: el workflow propone, no empuja                                         |
+| Tipos generados  | El workflow de migraciones regenera `tipos.ts` y lo commitea a main si cambia (sin PR, 16-12-2026)                                                                           | Los commits a main los hace Eudys: el workflow propone, no empuja                                         |
 
 ## 16-10-2026: el banco en lenguaje llano
 

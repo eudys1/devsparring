@@ -24,9 +24,9 @@
 # algo se aplicó a mano antes, volver a aplicarlo no rompe.
 #
 # Después regenera los tipos de TypeScript de la base (src/lib/supabase/tipos.ts)
-# y, si han cambiado, abre una PR con ellos: los commits a main los hace Eudys,
-# así que el workflow propone y no empuja. Las PR que abre GITHUB_TOKEN no lanzan
-# el CI por sí solas (límite de GitHub); se comprueba al fusionarla.
+# y, si han cambiado, los commitea directo a main (16-12-2026: sin PR, regla de
+# el CLAUDE.md compartido de C:/dev; es un fichero generado y no hay nada que
+# revisar). Un push de GITHUB_TOKEN no relanza este workflow, así que no hay bucle.
 #
 # A mano: pestaña Actions > Migraciones de Supabase > Run workflow.
 name: Migraciones de Supabase
@@ -39,8 +39,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # la rama de la PR de tipos
-  pull-requests: write
+  contents: write # el commit de los tipos a main
 
 # Dos pushes seguidos no aplican migraciones a la vez: el segundo espera.
 concurrency:
@@ -80,22 +79,16 @@ jobs:
       - name: Regenerar los tipos de la base
         run: supabase gen types typescript --remote --schema public > src/lib/supabase/tipos.ts
 
-      - name: Proponer los tipos si han cambiado
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Guardar los tipos si han cambiado
         run: |
           if [ -z "$(git status --porcelain -- src/lib/supabase/tipos.ts)" ]; then
             echo "Los tipos ya estaban al día."
             exit 0
           fi
-          rama="tipos-supabase-${GITHUB_SHA::7}"
-          git switch -c "$rama"
           git add src/lib/supabase/tipos.ts
           git -c user.name="github-actions[bot]" \
             -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit -m "chore: tipos de Supabase al día tras las migraciones"
-          git push origin "$rama"
-          gh pr create --base main --head "$rama" \
-            --title "Tipos de Supabase al día" \
-            --body "Generados con supabase gen types después de aplicar las migraciones de ${GITHUB_SHA::7}. Revísalos y fusiona." \
-            || echo "::warning::No se pudo abrir la PR (Settings > Actions > General > Allow GitHub Actions to create pull requests). Los tipos están en la rama $rama."
+          # Si Eudys empujó mientras tanto, se pone el commit encima del suyo.
+          git pull --rebase origin main
+          git push origin HEAD:main

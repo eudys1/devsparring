@@ -59,7 +59,7 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
 - **Publicadas** las 8 preguntas de "Programar con agentes".
 - **Borrar la cuenta** desde Cuenta, con la función `borrar_mi_cuenta()`
   (migración `20261015090000`, sale con el push).
-- **Tipos de Supabase:** el workflow de migraciones los regenera y abre una PR
+- **Tipos de Supabase:** el workflow de migraciones los regenera y, desde el 16-12-2026, los commitea directo a main (antes abría una PR)
   si cambian.
 - Palpa: icono para la pantalla de inicio, texto de 14 px en móvil, canonical
   en `/entrar`.
@@ -111,6 +111,7 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
   con `latest` instaló la 3.x, que apunta por defecto a la base local
   (`ECONNREFUSED 127.0.0.1:54322`). Ahora el workflow fija la 3.6.0 y pasa
   `--remote` y la contraseña a `repair`, `db push` y `gen types`.
+- **Tipos sin PR:** el paso de tipos del workflow commitea a main; la PR #3 salió de la versión anterior y ya está fusionada.
 - **Normas nuevas** (`C:\dev\CLAUDE.md`): cambios directo a `main` sin PR, y
   mensajes de commit sin firma.
 
