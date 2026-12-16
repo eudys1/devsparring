@@ -216,7 +216,9 @@ export default async function Landing() {
               <h1 className="cartel mt-2 text-[clamp(2.6rem,6.2vw,4.75rem)] text-tinta">
                 <span className="barrido block">Que la primera</span>
                 <span className="barrido barrido-2 block">entrevista dura</span>
-                <span className="barrido barrido-3 block">no sea la de verdad</span>
+                <span className="barrido barrido-3 block">
+                  <span className="pegatina">no sea</span> la de verdad
+                </span>
               </h1>
 
               <p className="mt-7 max-w-[50ch] text-[1.0625rem] leading-relaxed text-tinta-2">
@@ -267,7 +269,7 @@ export default async function Landing() {
           </div>
 
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li className="tarjeta flex flex-col gap-2.5 p-5">
+            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
               <Paso n={1} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Eliges modo y nivel</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -281,7 +283,7 @@ export default async function Landing() {
                 ))}
               </p>
             </li>
-            <li className="tarjeta flex flex-col gap-2.5 p-5">
+            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
               <Paso n={2} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Respondes a tu manera</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -289,7 +291,7 @@ export default async function Landing() {
                 se ejecutan o buscas lo que falla en código ajeno.
               </p>
             </li>
-            <li className="tarjeta flex flex-col gap-2.5 p-5">
+            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
               <Paso n={3} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Te corrigen con tu vara</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -313,7 +315,7 @@ export default async function Landing() {
                 ))}
               </dl>
             </li>
-            <li className="tarjeta flex flex-col gap-2.5 p-5">
+            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
               <Paso n={4} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Vuelve cuando toca</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -383,13 +385,15 @@ export default async function Landing() {
                     </span>
                   </div>
                   <p className="mt-1 text-[0.875rem] text-tinta-2">{b.consejo}</p>
-                  <ol className="mt-3 flex flex-wrap gap-2">
+                  <ol className="mt-3 grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
                     {b.tramos.map((t) => (
                       <li
                         key={t.id}
-                        className="inline-flex items-center gap-2 rounded-[8px] border-2 border-linea-fuerte bg-papel-2 px-2.5 py-1 text-[0.8125rem] text-tinta"
+                        className="flex items-baseline gap-2.5 text-[0.9375rem] text-tinta"
                       >
-                        <span className="tabular font-semibold text-punto">{t.numero}</span>
+                        <span className="tabular w-5 shrink-0 text-right font-semibold text-punto">
+                          {t.numero}
+                        </span>
                         {t.titulo}
                       </li>
                     ))}
@@ -493,7 +497,7 @@ export default async function Landing() {
                   <dt className="sr-only">{t}</dt>
                   <dd>
                     <span className="tabular display block text-[2.5rem] text-punto">{n}</span>
-                    <span className="mt-1 block text-[0.75rem] text-tinta-2">{t}</span>
+                    <span className="mt-1 block text-[0.875rem] text-tinta-2">{t}</span>
                   </dd>
                 </div>
               ))}
@@ -540,8 +544,8 @@ export default async function Landing() {
           <div className="bloque py-10 pl-10 pr-6 sm:py-14 sm:pl-14 sm:pr-10">
             <div className="flex flex-wrap items-end justify-between gap-8">
               <h2 className="cartel text-[clamp(2.1rem,5.5vw,3.75rem)] text-tinta">
-                Cinco minutos
-                <br />y sabes por dónde andas
+                Tres asaltos sin cuenta
+                <br />y ves dónde fallas
               </h2>
               <Link
                 href="/demo"

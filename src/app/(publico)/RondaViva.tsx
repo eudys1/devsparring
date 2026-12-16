@@ -45,28 +45,28 @@ export function RondaViva({ guiones }: { guiones: Guion[] }) {
   const g = guiones[n]!;
 
   return (
-    <div className="relative pb-4">
+    <div className="mazo relative pb-4">
       {/* Las dos de detrás son del mazo: solo asoman, con la franja de su modo */}
       <div
         aria-hidden
         className="tarjeta franja-modo m-kata mazo-carta absolute inset-x-2 bottom-0 top-3"
-        style={{ '--r': '-5deg', '--y': '12px' } as React.CSSProperties}
+        style={
+          { '--r': '-5deg', '--y': '12px', '--dx': '-14px', '--ex': '-26px' } as React.CSSProperties
+        }
       />
       <div
         aria-hidden
         className="tarjeta franja-modo m-verbal mazo-carta absolute inset-x-1 bottom-1 top-1.5"
-        style={{ '--r': '3deg', '--y': '6px' } as React.CSSProperties}
+        style={
+          { '--r': '3deg', '--y': '6px', '--dx': '12px', '--ex': '22px' } as React.CSSProperties
+        }
       />
       <div className="tarjeta franja-modo m-flash relative flex flex-col px-5 pb-5 pt-5 sm:px-7 sm:pb-6 sm:pt-6">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
             <p className="rotulo">Simulación con una pregunta real de {g.pista}</p>
-            <p className="mt-1.5 flex items-center gap-2 font-mono text-[0.75rem] text-tinta-2">
-              <span className="relative flex h-2 w-2" aria-hidden>
-                <span className="absolute inset-0 animate-ping rounded-full bg-punto/60" />
-                <span className="relative h-2 w-2 rounded-full bg-punto" />
-              </span>
-              En directo: asalto {n + 1} de {guiones.length}
+            <p className="mt-1.5 text-[0.8125rem] text-tinta-2">
+              Asalto <span className="tabular">{n + 1}</span> de {guiones.length}
             </p>
           </div>
           <ConmutadorVara />

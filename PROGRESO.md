@@ -125,10 +125,12 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
   para que Desde cero funcione: **revisarlas en el diff antes del commit** (o
   usándolas, como las de .NET). Tres preguntas bajan de mid a junior.
 - **Quinta vuelta de diseño, sin rebranding:** fuera los tics de IA (versalitas
-  monoespaciadas, cadenas con punto medio, "Asalto 0N", palabra resaltada en el
-  titular, flechas en cada CTA, hover en tarjetas que no se pulsan) y portada con
-  la sección Desde cero. Detector sin P1, palpa sin HIGH. Detalle y fuentes en
-  `docs/diseno.md`, "Quinta vuelta".
+  monoespaciadas, cadenas con punto medio, "Asalto 0N",
+  flechas en cada CTA, "en directo" ficticio, tramos que parecían botones) y
+  portada con la sección Desde cero. El movimiento decorativo se queda (hover sin
+  cursor de mano) y se suma el despiece del mazo ligado al scroll. Detector sin
+  P1, palpa sin HIGH ni MEDIUM. Detalle y fuentes (con los vídeos de Dave
+  Parrado) en `docs/diseno.md`, "Quinta vuelta".
 
 ## Siguiente paso
 

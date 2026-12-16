@@ -642,9 +642,59 @@ select:not(:disabled) {
    =========================================================================== */
 
 @layer components {
-  /* El mazo: tarjetas apiladas y algo giradas, con la franja de su modo */
+  /* El "no sea" del titular: una pegatina con borde, sombra dura y algo torcida.
+     Resalta la palabra que manda en la frase, no una secundaria. */
+  .pegatina {
+    display: inline-block;
+    padding: 0 0.14em 0.06em;
+    border: 3px solid var(--ink);
+    border-radius: 12px;
+    background: var(--celeste);
+    color: var(--sobre-modo);
+    box-shadow: 5px 5px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+  /* El mazo: tarjetas apiladas y algo giradas, con la franja de su modo. Al
+     pasar el ratón se abre en abanico y al bajar por la página se despieza: las
+     cartas de detrás son otros modos, y así se ve que hay más de uno. Se usan
+     translate y rotate sueltos para que el abanico se sume al despiece. */
   .mazo-carta {
     transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+    transition:
+      translate 420ms var(--salida),
+      rotate 420ms var(--salida);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .mazo:hover .mazo-carta {
+      translate: var(--dx, 0) 6px;
+      rotate: var(--r, 0deg);
+    }
+  }
+  @keyframes despiece {
+    to {
+      transform: translate(var(--ex, 0), calc(var(--y, 0) + 28px))
+        rotate(calc(var(--r, 0deg) * 2.4));
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mazo-carta {
+        animation: despiece linear both;
+        animation-timeline: view();
+        animation-range: exit 0% exit 70%;
+      }
+    }
+  }
+  /* Tarjetas que se levantan un poco al pasar: movimiento, no promesa. El cursor
+     no cambia a mano, así que nadie espera que se abran. */
+  .tarjeta-viva {
+    cursor: default;
+    transition: transform 220ms var(--salida);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tarjeta-viva:hover {
+      transform: translateY(-4px);
+    }
   }
   .franja-modo {
     border-top: 12px solid var(--c);
@@ -832,8 +882,12 @@ select:not(:disabled) {
   .con-flecha .flecha {
     transition: none;
   }
-  .con-flecha:hover .flecha {
+  .con-flecha:hover .flecha,
+  .tarjeta-viva:hover {
     transform: none;
+  }
+  .mazo:hover .mazo-carta {
+    translate: none;
   }
   .cursor {
     animation: none;

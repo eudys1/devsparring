@@ -244,14 +244,52 @@ delataba la plantilla eran detalles repetidos, y esos salen:
 - **Numeración solo donde hay secuencia.** Fuera los "Asalto 01-05" de la
   portada, que numeraban secciones sueltas; se quedan los cuatro pasos de la
   sesión y los trece tramos de Desde cero, que sí se recorren en orden.
-- **Nada de palabra resaltada en el titular** (la pegatina de "no sea") ni de
-  chip de cifras encima: las cifras pasan a una línea bajo los botones.
-- **Sin flecha en cada CTA y sin elevación al pasar en lo que no se pulsa.**
-  Las tarjetas de "Cómo funciona" se levantaban al hover sin ser clicables
-  (palpa lo marcaba como fallo); solo se mueve lo que hace algo.
+- **Sin chip de cifras encima del titular:** las cifras pasan a una línea bajo
+  los botones. La pegatina de "no sea" se queda: resalta la palabra que manda
+  en la frase, y el tic es resaltar una secundaria.
+- **Sin flecha en cada CTA.**
+- **El movimiento decorativo se queda** (decisión de Eudys, 16-12-2026): una
+  tarjeta que se levanta al pasar el ratón sin cursor de mano no promete un
+  clic, solo hace que la web no sea plana. Lo que no vale es lo que confunde:
+  cursor de mano sin acción, o algo que parece un botón y no lo es. Palpa lo
+  marcaba como fallo por error y se ha corregido en palpa.
 - **Menos tarjetas iguales en rejilla.** "Qué hay dentro" (cinco tarjetas con
   icono) se sustituye por la sección de Desde cero, con las cifras vivas del
   plan; "Lo que no hace" pasa de tres tarjetas a filas título/texto.
+
+### Las pistas de Dave Parrado (vídeos del 11 y 14-12-2026)
+
+Dos vídeos de TikTok ([parte 1](https://www.tiktok.com/@dave.parrado/video/7718116127976475926),
+[parte 2](https://www.tiktok.com/@dave.parrado/video/7719229597694381334),
+leídos por sus subtítulos el 16-12-2026) dan veinte pistas de web hecha con IA,
+todas en condicional: el recurso no es el problema, lo es cuando estorba. Lo que
+aplicaba aquí:
+
+- **"Actividad ficticia":** la ronda de la portada decía "En directo" con un
+  punto que latía, siendo una simulación. Ahora dice "Asalto 1 de 3" a secas.
+- **"Redondeado repetido":** los tramos de la sección Desde cero iban en cajas
+  con borde, iguales que un botón, y no se pulsan. Ahora son una lista numerada.
+- **"Cifras gigantes":** las etiquetas de 480 / 23 / 76 subían de 12 a 14 px; una
+  cifra cuya etiqueta no se lee pierde su significado.
+- **"Iconos genéricos":** Inicio llevaba una llama (sugiere racha) y Practicar un
+  libro (sugiere leer, que es el Temario). Ahora casa y mancuerna.
+- **"Marketing genérico":** "Cinco minutos y sabes por dónde andas" valía para
+  cualquier producto; ahora "Tres asaltos sin cuenta y ves dónde fallas", que es
+  lo que hace la demo.
+- Lo que ya cumplía: sin degradados, sin neón, sin crema y terracota, sin
+  Inter/Geist, sin cristal; las franjas de color codifican el modo y la
+  numeración solo está en secuencias reales.
+
+Un tercer vídeo ([efectos](https://www.tiktok.com/@dave.parrado/video/7719971583913250070),
+descripción leída el 16-12-2026) repasa diez efectos (parallax, tipografía
+cinética, vistas de despiece, scrollytelling...) con un criterio: antes del
+efecto, qué necesita quien mira en ese momento, y decir a la IA qué efecto,
+dónde y para qué. Aquí entra uno: **el despiece del mazo**. Las cartas de detrás
+de la ronda son otros modos; al pasar el ratón se abren en abanico y al bajar la
+página se separan (animación ligada al scroll, solo donde el navegador la
+soporta y sin reducir movimiento). Sirve para ver que hay más de un modo sin
+leerlo. La entrada de titulares por líneas (`.barrido`) ya era tipografía
+cinética.
 
 Fuentes de la revisión: la skill frontend-design de Anthropic (arriba), el
 changelog de Impeccable (v3.5.0, 28-05-2026) y los artículos de Rottoways

@@ -5,9 +5,9 @@
 // concha es un componente de servidor. Los iconos son funciones y por eso las
 // entradas se definen aquí, no en la concha.
 import {
-  BookOpen,
+  Dumbbell,
   ClipboardList,
-  Flame,
+  House,
   History,
   LibraryBig,
   Route,
@@ -20,9 +20,9 @@ const GRUPOS = [
   {
     titulo: 'Entrenar',
     entradas: [
-      { href: '/inicio', texto: 'Inicio', Icono: Flame },
+      { href: '/inicio', texto: 'Inicio', Icono: House },
       { href: '/desde-cero', texto: 'Desde cero', Icono: Route },
-      { href: '/practicar', texto: 'Practicar', Icono: BookOpen },
+      { href: '/practicar', texto: 'Practicar', Icono: Dumbbell },
       { href: '/pistas', texto: 'Temario', Icono: LibraryBig },
     ],
   },
