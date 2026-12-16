@@ -15,6 +15,8 @@ export type Sesion = {
   pista: Pista | null;
   // Las pistas de tu stack con las que se eligieron sus preguntas (null = todas).
   pistas: Pista[] | null;
+  // Las familias de un tramo de ruta ("pista/familia"); null = sesión normal.
+  familias: string[] | null;
   semilla: number;
   iniciada_en: string;
   terminada_en: string | null;
@@ -36,7 +38,14 @@ export type NuevaRespuesta = {
 export async function crearSesion(
   db: Db,
   userId: string,
-  datos: { modo: Modo; nivel: Nivel; idioma: 'es' | 'en'; pista?: Pista; pistas?: Pista[] },
+  datos: {
+    modo: Modo;
+    nivel: Nivel;
+    idioma: 'es' | 'en';
+    pista?: Pista;
+    pistas?: Pista[];
+    familias?: string[];
+  },
 ): Promise<{ ok: true; id: string } | { ok: false; code: 'db' }> {
   const { data, error } = await db
     .from('sesiones')
@@ -48,6 +57,7 @@ export async function crearSesion(
       pista: datos.pista ?? null,
       // Solo si hay stack: así no se escribe la columna mientras no haga falta.
       ...(datos.pistas?.length ? { pistas: datos.pistas } : {}),
+      ...(datos.familias?.length ? { familias: datos.familias } : {}),
       semilla: Math.floor(Math.random() * 2 ** 31),
     })
     .select('id')

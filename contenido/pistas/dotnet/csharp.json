@@ -382,6 +382,180 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "dotnet-csharp-08",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "csharp",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay en C# entre un tipo valor (como `int` o un `struct`) y un tipo referencia (como una `class`)?",
+        "en": "In C#, what is the difference between a value type (int or a struct) and a reference type (a class)?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que al asignar un tipo valor se copia el valor",
+          "Dice que al asignar una clase se copia la referencia y los dos apuntan al mismo objeto"
+        ],
+        "senior": ["Lo anterior", "Da un ejemplo del fallo típico al confundirlos"]
+      },
+      "respuestaModelo": "Una variable de tipo valor guarda el dato en sí. Si haces `var b = a` con un `int` o un `struct`, `b` es una copia: cambiar `b` no toca `a`. Una variable de tipo referencia, como una instancia de una `class`, guarda una referencia al objeto. Si haces `var b = a` con una clase, las dos variables apuntan al mismo objeto, y cambiar `b.Nombre` cambia también lo que ves en `a.Nombre`. Pasa lo mismo al pasarlos a un método: un struct llega copiado y una clase llega compartida.",
+      "resumen": "Tipo valor (int, struct): asignar copia el dato. Tipo referencia (class): asignar copia la referencia y las dos variables apuntan al mismo objeto.",
+      "test": {
+        "enunciado": "`Persona` es una `class`. Haces `var b = a; b.Nombre = \"Luis\";`. ¿Qué vale `a.Nombre`?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "El nombre que tuviera antes, porque `var b = a` crea una copia independiente del objeto entero",
+            "porque": "Eso pasaría con un struct; con una clase se comparte el objeto."
+          },
+          {
+            "texto": "\"Luis\": `a` y `b` apuntan al mismo objeto",
+            "porque": "Con una clase se copia la referencia, no el objeto."
+          },
+          {
+            "texto": "null",
+            "porque": "Asignar a otra variable no borra nada del objeto original."
+          },
+          {
+            "texto": "Da error de compilación",
+            "porque": "Es código válido; simplemente comparten el objeto."
+          }
+        ]
+      },
+      "etiquetas": ["csharp", "tipos", "memoria"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-types",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: una variable de tipo valor contiene la instancia y asignarla copia el valor; struct es tipo valor."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-csharp-09",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "csharp",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Por qué se dice que en C# los `string` son inmutables? ¿Cuándo usarías `StringBuilder`?",
+        "en": "Why are strings immutable in C#, and when would you use StringBuilder?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que cada operación sobre un string crea uno nuevo en memoria",
+          "Usa StringBuilder al concatenar muchas veces, por ejemplo en un bucle"
+        ],
+        "senior": ["Lo anterior", "Dice que para pocas concatenaciones no merece la pena"]
+      },
+      "respuestaModelo": "Un `string` no se puede cambiar una vez creado: cada vez que concatenas, reemplazas o recortas, .NET crea un string nuevo en memoria y el viejo se queda para el recolector de basura. Para dos o tres concatenaciones da igual. El problema llega al concatenar en un bucle, por ejemplo construyendo un CSV de miles de líneas con `+=`: creas miles de strings intermedios. Ahí uso `StringBuilder`, que va añadiendo sobre el mismo búfer, y al final llamo a `ToString()` una vez.",
+      "resumen": "Cada operación sobre un string crea uno nuevo. Para concatenar mucho en bucle, `StringBuilder` y un solo `ToString()` al final; para dos o tres, da igual.",
+      "test": {
+        "enunciado": "Construyes un fichero de 50.000 líneas con `texto += linea` dentro de un bucle. ¿Qué mejorarías?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "Nada: el compilador convierte cualquier `+=` dentro de un bucle en un `StringBuilder` por su cuenta",
+            "porque": "No puedes contar con eso en un bucle; hay que usarlo tú."
+          },
+          {
+            "texto": "Declarar `texto` como `const`",
+            "porque": "Una constante no se puede ir modificando en un bucle."
+          },
+          {
+            "texto": "Usar `StringBuilder` con `Append` en el bucle y un `ToString()` al final",
+            "porque": "Con += se crea un string nuevo en cada vuelta; StringBuilder evita esas copias."
+          },
+          {
+            "texto": "Usar `string.Empty` en vez de comillas vacías",
+            "porque": "Cambia cómo empieza, pero sigues creando 50.000 strings."
+          }
+        ]
+      },
+      "etiquetas": ["csharp", "strings", "rendimiento"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/standard/base-types/stringbuilder",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: cada operación sobre String crea un objeto nuevo; StringBuilder ayuda al concatenar mucho en bucle."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "dotnet-csharp-10",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "csharp",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "En LINQ, ¿qué diferencia hay entre `Single()` y `SingleOrDefault()`? ¿Cuándo lanzan una excepción?",
+        "en": "In LINQ, what is the difference between Single() and SingleOrDefault(), and when do they throw?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que Single lanza si no hay exactamente un elemento",
+          "Dice que SingleOrDefault devuelve el valor por defecto si no hay ninguno, pero lanza si hay más de uno"
+        ],
+        "senior": ["Lo anterior", "Explica cuándo usar cada uno según lo que garantizan los datos"]
+      },
+      "respuestaModelo": "`Single()` espera exactamente un elemento: si no hay ninguno, o hay más de uno, lanza una `InvalidOperationException`. `SingleOrDefault()` acepta que no haya ninguno y entonces devuelve el valor por defecto, `null` en una clase, pero si hay más de uno también lanza. Los uso cuando los datos garantizan que hay como mucho uno, como buscar por una clave única: si alguna vez salen dos, prefiero que falle a quedarme con uno cualquiera sin darme cuenta.",
+      "resumen": "`Single`: exactamente uno o lanza excepción. `SingleOrDefault`: si no hay ninguno devuelve default (null), pero si hay más de uno también lanza.",
+      "test": {
+        "enunciado": "Buscas un usuario por email con `SingleOrDefault()` y en la base hay dos con el mismo email. ¿Qué pasa?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Devuelve el primero de los dos y sigue sin avisar, igual que si hubieras usado `FirstOrDefault()`",
+            "porque": "Eso no lo hace SingleOrDefault: con más de uno lanza excepción."
+          },
+          {
+            "texto": "Devuelve null",
+            "porque": "Devuelve null solo cuando no hay ninguno."
+          },
+          {
+            "texto": "Devuelve una lista con los dos",
+            "porque": "Single y SingleOrDefault devuelven un elemento, no una lista."
+          },
+          {
+            "texto": "Lanza una `InvalidOperationException`, porque hay más de un elemento",
+            "porque": "SingleOrDefault solo perdona que no haya ninguno; con dos, lanza."
+          }
+        ]
+      },
+      "etiquetas": ["csharp", "linq"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.single",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: Single lanza InvalidOperationException si no hay exactamente un elemento."
+        },
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.singleordefault",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: SingleOrDefault devuelve default si está vacía y lanza si hay más de uno."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

@@ -245,7 +245,7 @@
       "familia": "tipos-interfaces",
       "tipo": "fundamento",
       "modos": ["flash", "verbal"],
-      "nivelMinimo": "mid",
+      "nivelMinimo": "junior",
       "frecuencia": "alta",
       "texto": {
         "es": "¿Qué diferencia hay entre `unknown` y `any`? ¿Por qué se recomienda `unknown`?",
@@ -438,9 +438,21 @@
         "codigoInicial": "export function coloresValidos() {\n  return ['rojo', 'verde', 'azul'] as const;\n}\n\ntype Color = (ReturnType<typeof coloresValidos>)[number];\n\nexport function esColorValido(valor: string): valor is Color {\n  // tu código\n}\n",
         "solucion": "export function coloresValidos() {\n  return ['rojo', 'verde', 'azul'] as const;\n}\n\ntype Color = (ReturnType<typeof coloresValidos>)[number];\n\nexport function esColorValido(valor: string): valor is Color {\n  // El cast a readonly string[] deja usar includes con un string cualquiera.\n  return (coloresValidos() as readonly string[]).includes(valor);\n}\n",
         "casos": [
-          { "nombre": "rojo es válido", "entrada": ["rojo"], "esperado": true },
-          { "nombre": "verde es válido", "entrada": ["verde"], "esperado": true },
-          { "nombre": "amarillo no es válido", "entrada": ["amarillo"], "esperado": false }
+          {
+            "nombre": "rojo es válido",
+            "entrada": ["rojo"],
+            "esperado": true
+          },
+          {
+            "nombre": "verde es válido",
+            "entrada": ["verde"],
+            "esperado": true
+          },
+          {
+            "nombre": "amarillo no es válido",
+            "entrada": ["amarillo"],
+            "esperado": false
+          }
         ],
         "tiempoMin": 15,
         "congelarAleatorio": false

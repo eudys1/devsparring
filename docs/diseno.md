@@ -50,8 +50,8 @@ forma, tres segmentos de los que se llenan uno, dos o tres.
   completa.
 - **Texto: IBM Plex Sans.** Técnica y legible en párrafos largos, que es lo que
   son las preguntas y las respuestas modelo.
-- **Datos: IBM Plex Mono.** Etiquetas en versalitas, número de asalto, reloj,
-  puntuaciones. Hermana de la anterior, así que el conjunto es una familia y no
+- **Datos: IBM Plex Mono.** Reloj, puntuaciones, código y contadores de
+  cifras. Las etiquetas ya no van en versalitas (ver la quinta vuelta). Hermana de la anterior, así que el conjunto es una familia y no
   una mezcla.
 
 Ninguna de las tres está en la lista de fuentes vetadas. Medida de ~65
@@ -211,7 +211,7 @@ Reglas que salen de ahí:
   (`--sobre-modo`).
 - **Dos azules con papel distinto.** `--esquina` es lo principal (marino de día,
   celeste de noche, con su tinta). `--punto` es el azul que marca lo importante
-  en texto, barras y foco. `--celeste` es el de la pegatina y el canto de los
+  en texto, barras y foco. `--celeste` es el canto de los
   botones principales.
 - **De noche las tarjetas son papel.** El fondo tiene color (no grafito) y
   dentro de `.tarjeta`, `.panel` y `.bloque` se remapean los tokens a los del
@@ -226,3 +226,35 @@ Reglas que salen de ahí:
   clave). Desaparecen la noche fija, el foco, la retícula, el grano y el brillo.
 
 Croquis de referencia: https://claude.ai/artifact/2caqYfs5vvq3p6J3hah74Q.
+
+## Quinta vuelta (16-12-2026): fuera los tics de IA
+
+Revisión contra las listas de tics que circulan en 2026. No hace falta un
+rebranding: la identidad (la tarjeta del juez, el azul Cielo, la display
+condensada, la sombra dura solo en lo que se pulsa) sigue siendo propia. Lo que
+delataba la plantilla eran detalles repetidos, y esos salen:
+
+- **Rótulos en frase, no en versalitas monoespaciadas.** `.rotulo` pasa a texto
+  normal en seminegrita; `Ficha` y las etiquetas de `Dato` igual. Las etiquetas
+  en mayúsculas con tracking encabezan la lista de la skill frontend-design de
+  Anthropic ([SKILL.md](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md),
+  leída el 16-12-2026) y Impeccable 3.5 las veta (changelog del 28-05-2026).
+- **Sin cadenas con punto medio.** "13 preguntas · 0 respondidas" se escribe
+  como frase ("13 preguntas, 0 ya respondidas"). Mismo origen.
+- **Numeración solo donde hay secuencia.** Fuera los "Asalto 01-05" de la
+  portada, que numeraban secciones sueltas; se quedan los cuatro pasos de la
+  sesión y los trece tramos de Desde cero, que sí se recorren en orden.
+- **Nada de palabra resaltada en el titular** (la pegatina de "no sea") ni de
+  chip de cifras encima: las cifras pasan a una línea bajo los botones.
+- **Sin flecha en cada CTA y sin elevación al pasar en lo que no se pulsa.**
+  Las tarjetas de "Cómo funciona" se levantaban al hover sin ser clicables
+  (palpa lo marcaba como fallo); solo se mueve lo que hace algo.
+- **Menos tarjetas iguales en rejilla.** "Qué hay dentro" (cinco tarjetas con
+  icono) se sustituye por la sección de Desde cero, con las cifras vivas del
+  plan; "Lo que no hace" pasa de tres tarjetas a filas título/texto.
+
+Fuentes de la revisión: la skill frontend-design de Anthropic (arriba), el
+changelog de Impeccable (v3.5.0, 28-05-2026) y los artículos de Rottoways
+(06-11-2026), Dixi (17-11-2026) y Computan (07-12-2026) sobre el aspecto de las
+webs hechas con IA. Coinciden en lo mismo: el tic no es una pieza, es la pieza
+puesta por inercia.

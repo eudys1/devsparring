@@ -133,6 +133,124 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "react-estado-04",
+      "version": 1,
+      "pista": "react",
+      "familia": "estado",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Dos componentes hermanos necesitan el mismo dato: uno lo cambia y el otro lo muestra. ¿Dónde pones ese estado?",
+        "en": "Two sibling components need the same data: one changes it and the other shows it. Where does that state live?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que se sube al padre común más cercano",
+          "Explica que baja por props, junto con una función para cambiarlo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica cuándo pasaría a Context u otra herramienta (muchos niveles o muchos componentes)"
+        ]
+      },
+      "respuestaModelo": "Lo subo al padre común más cercano de los dos. El padre tiene el `useState`; a uno de los hijos le pasa el valor para mostrarlo y al otro le pasa una función para cambiarlo, por ejemplo `onCambiar`. A esto se le llama subir el estado. Así hay una sola fuente de verdad y los dos están siempre de acuerdo. Si el dato tiene que bajar muchos niveles o lo usan muchos componentes, entonces miraría Context o una librería de estado, pero lo primero es subirlo.",
+      "resumen": "Se sube al padre común más cercano: el padre tiene el estado y lo baja por props, con una función para cambiarlo.",
+      "test": {
+        "enunciado": "Un `<Buscador>` cambia el texto de búsqueda y una `<Lista>` hermana tiene que filtrar con él. ¿Dónde va el estado?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "En `<Buscador>`, y la `<Lista>` lo lee directamente del componente hermano con una ref compartida",
+            "porque": "Un componente no lee el estado de un hermano; los datos bajan desde el padre."
+          },
+          {
+            "texto": "Un `useState` en cada uno, sincronizados con un `useEffect`",
+            "porque": "Dos copias del mismo dato acaban desincronizadas; con una basta."
+          },
+          {
+            "texto": "En el padre de los dos: baja el texto a `<Lista>` y una función para cambiarlo a `<Buscador>`",
+            "porque": "El padre común es el único sitio desde el que los dos pueden verlo."
+          },
+          {
+            "texto": "En `localStorage`",
+            "porque": "Es persistencia, no la forma de compartir estado entre componentes."
+          }
+        ]
+      },
+      "etiquetas": ["react", "estado"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/sharing-state-between-components",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: el estado compartido se sube al padre común más cercano y baja por props."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-estado-05",
+      "version": 1,
+      "pista": "react",
+      "familia": "estado",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tienes `nombre` y `apellido` en el estado. ¿Guardarías también `nombreCompleto` en otro `useState`?",
+        "en": "You have firstName and lastName in state. Would you also store fullName in another useState?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que no: se calcula durante el render",
+          "Explica el riesgo de guardarlo: que se desincronice"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Sabe cuándo sí tiene sentido memorizar un cálculo caro (useMemo)"
+        ]
+      },
+      "respuestaModelo": "No. Si un valor se puede calcular a partir de lo que ya tienes, se calcula en el render: `const nombreCompleto = nombre + \" \" + apellido`. Guardarlo aparte es duplicar información y obliga a acordarse de actualizarlo cada vez que cambie el nombre o el apellido; el día que se te olvide en un sitio, la pantalla mostrará datos que no cuadran. Cuanto menos estado, menos cosas pueden ir mal. Solo si el cálculo fuera caro de verdad pensaría en `useMemo`, y sigue sin ser estado.",
+      "resumen": "No: lo que se puede calcular a partir del estado se calcula en el render. Guardarlo duplica datos y acaba desincronizado.",
+      "test": {
+        "enunciado": "Tienes `items` en el estado y necesitas mostrar cuántos hay. ¿Qué haces?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Un `useState` para el total y un `useEffect` que lo actualiza cada vez que cambia `items`",
+            "porque": "Funciona, pero añade un render de más y un estado que puede desincronizarse."
+          },
+          {
+            "texto": "Un `useRef` con el total, que no provoca renders",
+            "porque": "Una ref no se pinta al cambiar; el número se quedaría viejo."
+          },
+          {
+            "texto": "Lo guardo en Context",
+            "porque": "Context no cambia el problema: sigue siendo un dato duplicado."
+          },
+          {
+            "texto": "Calculo `items.length` durante el render, sin guardarlo en ningún estado",
+            "porque": "Es un dato derivado: se calcula, no se guarda."
+          }
+        ]
+      },
+      "etiquetas": ["react", "estado", "estado-derivado"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/choosing-the-state-structure",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: no guardes en el estado lo que puedes calcular durante el render, como fullName."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

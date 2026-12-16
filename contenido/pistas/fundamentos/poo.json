@@ -61,6 +61,124 @@
       ],
       "origen": "curada",
       "estado": "publicada"
+    },
+    {
+      "id": "fund-poo-02",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "poo",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué quiere decir \"composición mejor que herencia\"? Pon un ejemplo.",
+        "en": "What does composition over inheritance mean? Give an example."
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que en vez de heredar se construye la clase con otras piezas que tiene dentro",
+          "Da un ejemplo sencillo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice que es una recomendación, no una regla: la herencia sigue teniendo su sitio"
+        ]
+      },
+      "respuestaModelo": "Es preferir que una clase tenga otras piezas dentro antes que heredar de una clase padre para reutilizar código. Por ejemplo, un `Pedido` que tiene un `CalculadoraDeEnvio` en vez de heredar de una clase `ConEnvio`. Con herencia te atas a toda la jerarquía: si el padre cambia, cambian todos los hijos, y las combinaciones acaban en clases como `PedidoConEnvioYDescuento`. Con composición cambias una pieza por otra sin tocar el resto. No es una ley: cuando algo de verdad \"es un\" tipo de otra cosa, heredar puede estar bien.",
+      "resumen": "Construir la clase con piezas que tiene dentro en vez de heredar para reutilizar. Da más flexibilidad, aunque es una recomendación, no una ley.",
+      "test": {
+        "enunciado": "Tienes `Notificador` y necesitas avisar por email, por SMS o por los dos. ¿Qué diseño es más flexible?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "Las clases `NotificadorEmail`, `NotificadorSms` y `NotificadorEmailYSms`, todas heredando del mismo padre",
+            "porque": "Cada combinación nueva obliga a crear otra clase hija."
+          },
+          {
+            "texto": "Un solo método con un `if` por cada canal posible",
+            "porque": "Funciona hasta que hay más canales; cada uno nuevo toca el mismo método."
+          },
+          {
+            "texto": "Un `Notificador` que recibe una lista de canales (email, SMS) y los usa",
+            "porque": "Con composición combinas canales sin crear una clase por cada combinación."
+          },
+          {
+            "texto": "Copiar el código de envío en cada sitio donde se notifica",
+            "porque": "Duplicar el código es lo contrario de reutilizarlo."
+          }
+        ]
+      },
+      "etiquetas": ["poo", "diseno", "composicion"],
+      "fuentes": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Composition_over_inheritance",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Wikipedia: preferir composición a herencia da más flexibilidad; es una recomendación, no una ley."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-poo-03",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "poo",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué ganas haciendo privado un campo de una clase en vez de dejarlo público?",
+        "en": "What do you gain by making a class field private instead of public?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que nadie de fuera puede cambiarlo sin pasar por los métodos de la clase",
+          "Explica que así la clase protege sus reglas (por ejemplo, un saldo que no baja de cero)"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice que puedes cambiar cómo se guarda por dentro sin romper a quien la usa"
+        ]
+      },
+      "respuestaModelo": "Que la clase controla sus propias reglas. Si el `saldo` de una `Cuenta` es público, cualquier parte del código puede poner `cuenta.saldo = -500` y nadie se entera. Si es privado, solo se cambia con métodos como `retirar(cantidad)`, que comprueban que hay saldo suficiente. Eso es el encapsulamiento. Además puedes cambiar cómo se guarda por dentro sin romper a quien la usa. En JavaScript los campos con `#`, como `#saldo`, son privados de verdad: el propio lenguaje impide usarlos fuera de la clase.",
+      "resumen": "Que nadie lo cambie sin pasar por los métodos de la clase, que protegen sus reglas (un saldo que no baja de cero). En JavaScript, `#saldo` es privado de verdad.",
+      "test": {
+        "enunciado": "En JavaScript, una clase `Cuenta` tiene `#saldo`. Desde fuera haces `cuenta.#saldo = 1000`. ¿Qué pasa?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Funciona: el `#` es solo una convención para avisar al equipo, igual que poner un guion bajo delante",
+            "porque": "El guion bajo es convención; el # es privado de verdad."
+          },
+          {
+            "texto": "Se crea un campo nuevo público con ese nombre",
+            "porque": "No crea nada: el código ni siquiera es válido fuera de la clase."
+          },
+          {
+            "texto": "Cambia el saldo, pero lanza un aviso en la consola",
+            "porque": "No llega a cambiarlo: es un error."
+          },
+          {
+            "texto": "Error: los campos con `#` no se pueden usar fuera de la clase",
+            "porque": "La privacidad de # la impone el propio lenguaje."
+          }
+        ]
+      },
+      "etiquetas": ["poo", "encapsulamiento", "javascript"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes/Private_elements",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: los campos #privados no se pueden usar fuera de la clase y lo impone el propio lenguaje."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

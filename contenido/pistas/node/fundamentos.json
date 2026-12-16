@@ -1,0 +1,413 @@
+{
+  "pista": "node",
+  "familia": "fundamentos",
+  "preguntas": [
+    {
+      "id": "node-fundamentos-01",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre `dependencies` y `devDependencies` en el `package.json`?",
+        "en": "What is the difference between dependencies and devDependencies in package.json?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que dependencies es lo que el código necesita para funcionar",
+          "Dice que devDependencies es solo para desarrollar: tests, compilador, linter"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que quien instala tu paquete no recibe tus devDependencies"
+        ]
+      },
+      "respuestaModelo": "En `dependencies` va lo que tu código necesita para funcionar: Express, una librería de fechas, el cliente de la base de datos. En `devDependencies` va lo que solo usas mientras desarrollas: el framework de tests, TypeScript, ESLint, Prettier. La diferencia importa sobre todo cuando publicas un paquete: quien lo instala recibe tus dependencias, pero no tus herramientas de desarrollo. En una app, separarlas también deja instalar solo lo de producción en el servidor.",
+      "resumen": "`dependencies`: lo que el código necesita para funcionar. `devDependencies`: herramientas de desarrollo (tests, TypeScript, linter), que no recibe quien instala tu paquete.",
+      "test": {
+        "enunciado": "Añades Vitest a tu proyecto para escribir tests. ¿Dónde va?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "En `dependencies`, porque todo lo que se importa en algún fichero del proyecto tiene que estar ahí",
+            "porque": "Los ficheros de test no forman parte del código que corre en producción."
+          },
+          {
+            "texto": "En ninguno: se instala de forma global con `npm install -g`",
+            "porque": "Global no queda apuntado en el proyecto y otro desarrollador no lo tendría."
+          },
+          {
+            "texto": "En `devDependencies`, con `npm install -D vitest`, porque solo se usa mientras desarrollas",
+            "porque": "Los tests no se ejecutan en producción; es una herramienta de desarrollo."
+          },
+          {
+            "texto": "En `peerDependencies`",
+            "porque": "peerDependencies es para lo que debe aportar quien usa tu paquete, como React en una librería de componentes."
+          }
+        ]
+      },
+      "etiquetas": ["node", "npm", "package-json"],
+      "fuentes": [
+        {
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "npm docs: las herramientas de desarrollo (tests, transpiladores) van en devDependencies, no en dependencies."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-fundamentos-02",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Para qué sirve el `package-lock.json`? ¿Se sube al repositorio?",
+        "en": "What is package-lock.json for, and do you commit it?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que fija las versiones exactas de todo lo instalado",
+          "Dice que sí se sube al repositorio"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica el problema que evita: que cada máquina instale versiones distintas"
+        ]
+      },
+      "respuestaModelo": "El `package.json` suele decir rangos, como \"Express 5 o cualquier 5.x\", y el `package-lock.json` apunta la versión exacta que se instaló de cada paquete, incluidas las dependencias de tus dependencias. Sí se sube al repositorio, está pensado para eso. Así tu compañero, el CI y el servidor instalan exactamente el mismo árbol que tú, y te ahorras el típico \"en mi máquina funciona\" porque a otro le bajó una versión nueva con un cambio.",
+      "resumen": "Apunta la versión exacta de cada paquete instalado, también los indirectos. Se sube al repositorio para que todos instalen lo mismo.",
+      "test": {
+        "enunciado": "Un compañero propone meter `package-lock.json` en el `.gitignore` porque \"da conflictos\". ¿Qué le dices?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Que vale, porque el `package.json` ya tiene toda la información necesaria para reproducir la instalación",
+            "porque": "El package.json tiene rangos, no versiones exactas, y no lista las dependencias indirectas."
+          },
+          {
+            "texto": "Que vale, pero entonces hay que borrar también `node_modules` del repositorio",
+            "porque": "node_modules no se sube nunca; el lock sí."
+          },
+          {
+            "texto": "Que solo se sube en proyectos que se publican en npm",
+            "porque": "En una app es donde más importa reproducir la instalación exacta."
+          },
+          {
+            "texto": "Que no: se sube al repo para que todas las máquinas instalen las mismas versiones exactas",
+            "porque": "Sin él, cada instalación puede resolver versiones distintas dentro de los rangos."
+          }
+        ]
+      },
+      "etiquetas": ["node", "npm", "dependencias"],
+      "fuentes": [
+        {
+          "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "npm docs: package-lock describe el árbol exacto y está pensado para subirse al repositorio."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-fundamentos-03",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre `npm install` y `npm ci`? ¿Cuál usarías en el pipeline de integración continua?",
+        "en": "What is the difference between npm install and npm ci, and which would you use in CI?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que npm ci instala exactamente lo del lockfile y falla si no cuadra",
+          "Elige npm ci para el CI"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Sabe que npm ci borra node_modules y no modifica package.json ni el lock"
+        ]
+      },
+      "respuestaModelo": "En el CI uso `npm ci`. Instala exactamente lo que dice el `package-lock.json`, borra antes `node_modules` para empezar de limpio, y si el lock no cuadra con el `package.json` falla en vez de arreglarlo por su cuenta. Además nunca modifica ninguno de los dos ficheros. `npm install` es para el día a día: puede actualizar el lock al añadir o cambiar paquetes. En el CI lo que quiero es repetir la instalación exacta, y si algo no cuadra, enterarme.",
+      "resumen": "`npm ci`: instala exacto lo del lock, borra node_modules, falla si no cuadra con package.json y no toca ninguno de los dos. Es el del CI.",
+      "test": {
+        "enunciado": "En el CI, el `package-lock.json` no coincide con el `package.json`. ¿Qué hace `npm ci`?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "Falla y para la instalación, sin tocar ninguno de los dos ficheros",
+            "porque": "npm ci exige que el lock y el package.json cuadren."
+          },
+          {
+            "texto": "Actualiza el lock para que cuadre con el `package.json` y sigue con la instalación sin avisar de nada",
+            "porque": "Eso se parece más a lo que puede hacer npm install; npm ci nunca escribe en el lock."
+          },
+          {
+            "texto": "Ignora el lock e instala las últimas versiones de cada rango",
+            "porque": "npm ci existe precisamente para no hacer eso."
+          },
+          {
+            "texto": "Instala solo lo que coincide y se salta el resto",
+            "porque": "No hace instalaciones a medias: falla."
+          }
+        ]
+      },
+      "etiquetas": ["node", "npm", "ci"],
+      "fuentes": [
+        {
+          "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "npm docs: npm ci exige lockfile, falla si no casa con package.json, borra node_modules y no escribe en ninguno de los dos."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-fundamentos-04",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "En el `package.json` ves `\"express\": \"^5.1.0\"` y `\"dotenv\": \"~16.4.5\"`. ¿Qué quieren decir el `^` y el `~`?",
+        "en": "In package.json you see \"^5.1.0\" and \"~16.4.5\". What do the caret and the tilde mean?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que ^ acepta versiones menores y parches de la misma mayor",
+          "Dice que ~ acepta solo parches"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica qué significa cada número en semver (mayor, menor, parche)"
+        ]
+      },
+      "respuestaModelo": "Las versiones siguen el formato mayor.menor.parche: la mayor cambia cuando se rompe algo, la menor cuando se añade algo compatible y el parche cuando se corrige un fallo. El `^` acepta versiones menores y parches nuevos dentro de la misma mayor: `^5.1.0` puede instalar 5.2.0 o 5.1.3, pero nunca 6.0.0. El `~` es más estricto y solo acepta parches: `~16.4.5` puede instalar 16.4.9, pero no 16.5.0.",
+      "resumen": "Formato mayor.menor.parche. `^5.1.0` acepta menores y parches de la 5 (5.2.0 sí, 6.0.0 no). `~16.4.5` solo parches (16.4.9 sí, 16.5.0 no).",
+      "test": {
+        "enunciado": "Con `\"libreria\": \"^2.3.0\"`, ¿cuál de estas versiones puede instalar npm?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "3.0.0, porque el `^` acepta cualquier versión más nueva que la indicada sin importar el número",
+            "porque": "Cambiar la mayor puede romper cosas, y el ^ no la acepta."
+          },
+          {
+            "texto": "2.9.1",
+            "porque": "El ^ acepta menores y parches nuevos mientras la versión mayor siga siendo la 2."
+          },
+          {
+            "texto": "Solo la 2.3.0 exacta",
+            "porque": "Para fijar la versión exacta no se pone ningún símbolo delante."
+          },
+          {
+            "texto": "2.2.0",
+            "porque": "Es más antigua que la mínima indicada, 2.3.0."
+          }
+        ]
+      },
+      "etiquetas": ["node", "npm", "semver"],
+      "fuentes": [
+        {
+          "url": "https://docs.npmjs.com/about-semantic-versioning",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "npm docs: ^ acepta versiones menores y parches; ~ solo parches."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-fundamentos-05",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "En Express, ¿qué diferencia hay entre `req.params`, `req.query` y `req.body`?",
+        "en": "In Express, what is the difference between req.params, req.query and req.body?"
+      },
+      "rubrica": {
+        "junior": [
+          "Asocia cada uno con su parte de la petición: ruta, query string y cuerpo",
+          "Sabe que req.body necesita un middleware como express.json()"
+        ],
+        "senior": ["Lo anterior", "Dice que los tres llegan del cliente y hay que validarlos"]
+      },
+      "respuestaModelo": "Cada uno sale de una parte distinta de la petición. `req.params` son los trozos variables de la ruta: en `/usuarios/:id`, una petición a `/usuarios/42` te da `req.params.id` igual a \"42\". `req.query` es lo que va después del `?`, como `?pagina=2&orden=fecha`. `req.body` es el cuerpo, lo típico en un POST con JSON, pero solo se rellena si has puesto un middleware que lo lea, como `app.use(express.json())`. Los tres vienen del cliente, así que hay que validarlos antes de usarlos.",
+      "resumen": "`params`: trozos de la ruta (`/usuarios/:id`). `query`: lo que va tras el `?`. `body`: el cuerpo, que solo llega con un middleware como `express.json()`.",
+      "test": {
+        "enunciado": "Tu `POST /usuarios` recibe JSON, pero `req.body` siempre llega `undefined`. ¿Qué falta?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "Leerlo de `req.params`, que es donde Express deja los datos que llegan en las peticiones POST",
+            "porque": "params son los trozos de la ruta, no el cuerpo."
+          },
+          {
+            "texto": "Cambiar la ruta a GET, porque Express solo procesa el cuerpo en GET",
+            "porque": "Es al revés: los datos en el cuerpo son lo típico de POST."
+          },
+          {
+            "texto": "El middleware que lee el cuerpo: `app.use(express.json())` antes de las rutas",
+            "porque": "Express no lee el cuerpo por sí solo; lo hace ese middleware."
+          },
+          {
+            "texto": "Hacer `JSON.parse(req)`",
+            "porque": "req no es el texto del cuerpo; es el objeto de la petición."
+          }
+        ]
+      },
+      "etiquetas": ["node", "express", "http"],
+      "fuentes": [
+        {
+          "url": "https://expressjs.com/en/5x/api/request",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Express 5: req.params (parámetros de la ruta), req.query (query string), req.body (lo rellena un middleware como express.json())."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-fundamentos-06",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Por qué no deberías usar `fs.readFileSync` dentro de una ruta de tu servidor de Node?",
+        "en": "Why should you not use fs.readFileSync inside a route of your Node server?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que bloquea la ejecución hasta que termina la lectura",
+          "Explica que mientras tanto el servidor no atiende otras peticiones"
+        ],
+        "senior": ["Lo anterior", "Sabe cuándo sí vale (al arrancar, en un script)"]
+      },
+      "respuestaModelo": "Porque `readFileSync` bloquea: hasta que termina de leer el fichero, Node no ejecuta nada más de JavaScript. Node atiende todas las peticiones con un solo hilo de JavaScript, así que mientras ese hilo espera al disco, el resto de usuarios esperan también. Dentro de una ruta uso la versión asíncrona, `await fs.promises.readFile(...)`, que deja al servidor atender otras peticiones mientras llega el fichero. La síncrona sí vale al arrancar, por ejemplo para leer una configuración una vez, o en un script.",
+      "resumen": "Bloquea: mientras lee, Node no ejecuta nada más y el resto de peticiones esperan. En una ruta, `await fs.promises.readFile`; la síncrona, solo al arrancar o en scripts.",
+      "test": {
+        "enunciado": "Cada petición a `/informe` lee un fichero grande con `readFileSync`. ¿Qué notan los demás usuarios?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Nada, porque Node crea un hilo nuevo para cada petición y la lectura solo frena la de ese usuario",
+            "porque": "Tu JavaScript corre en un solo hilo; lo que bloquea, bloquea a todos."
+          },
+          {
+            "texto": "Que la petición falla con un error de timeout",
+            "porque": "No falla: simplemente tarda, y hace esperar a los demás."
+          },
+          {
+            "texto": "Solo ocurre en Windows",
+            "porque": "Pasa en cualquier sistema; es cómo funciona Node."
+          },
+          {
+            "texto": "Que todo el servidor va lento: mientras se lee el fichero no se atiende ninguna otra petición",
+            "porque": "La lectura síncrona bloquea el único hilo que ejecuta tu JavaScript."
+          }
+        ]
+      },
+      "etiquetas": ["node", "event-loop", "rendimiento"],
+      "fuentes": [
+        {
+          "url": "https://nodejs.org/en/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Node: fs.readFileSync bloquea la ejecución de JavaScript hasta que termina la lectura."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "node-fundamentos-07",
+      "version": 1,
+      "pista": "node",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "En una API de Express 5, una ruta `async` lanza un error dentro de un `await`. ¿Qué pasa con ese error?",
+        "en": "In an Express 5 API, an async route throws inside an await. What happens to that error?"
+      },
+      "rubrica": {
+        "junior": [
+          "Sabe que en Express 5 el error llega solo al middleware de errores",
+          "Sabe qué forma tiene un middleware de errores (cuatro parámetros)"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica por qué en código antiguo verás try/catch con next(err) en cada ruta"
+        ]
+      },
+      "respuestaModelo": "A partir de Express 5, si una ruta o un middleware devuelve una promesa que falla, o lanza dentro de una función `async`, Express llama solo a `next(err)`. El error llega a tu middleware de errores, el que tiene cuatro parámetros, `(err, req, res, next)`, y ahí decides qué responder, por ejemplo un 500 con un mensaje genérico, sin enseñar el stack. En código escrito para versiones anteriores verás un `try/catch` en cada ruta que llama a `next(err)` a mano, porque entonces eso no ocurría solo.",
+      "resumen": "En Express 5, un error en una ruta async llega solo al middleware de errores `(err, req, res, next)`. En código antiguo verás try/catch con `next(err)` a mano.",
+      "test": {
+        "enunciado": "¿Cómo reconoce Express que un middleware es el de manejar errores?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "Porque recibe cuatro parámetros: `(err, req, res, next)`",
+            "porque": "Express distingue el middleware de errores por tener cuatro argumentos."
+          },
+          {
+            "texto": "Porque se llama `errorHandler` y Express busca un middleware con ese nombre exacto al arrancar",
+            "porque": "El nombre da igual; lo que cuenta es el número de parámetros."
+          },
+          {
+            "texto": "Porque se registra con `app.error()`",
+            "porque": "Ese método no existe; se registra con app.use como los demás."
+          },
+          {
+            "texto": "Porque está en un fichero llamado errors.js",
+            "porque": "Express no mira los nombres de ficheros."
+          }
+        ]
+      },
+      "etiquetas": ["node", "express", "errores"],
+      "fuentes": [
+        {
+          "url": "https://expressjs.com/en/guide/error-handling.html",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Express: a partir de Express 5, los handlers que devuelven una promesa rechazada llaman a next(err) solos."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

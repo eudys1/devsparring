@@ -127,7 +127,8 @@ Eje `user_id` directo, sin `accounts`: Devsparring no tiene equipos. Si aparecen
 tablas con `user_id = auth.uid()`.
 
 - `perfiles`: rol objetivo, nivel por defecto, idioma, usuario dueño (flag).
-- `sesiones`: modo, nivel, idioma, pista, inicio, fin.
+- `sesiones`: modo, nivel, idioma, pista, inicio, fin y `familias` ("pista/familia";
+  solo en las sesiones de un tramo de Desde cero).
 - `respuestas`: sesión, pregunta (`id` + `version`), texto o código, resultado de
   tests, corrección completa (JSON del schema), puntuación, modelo, versión de
   rúbrica, duración.
@@ -148,6 +149,24 @@ link` y `npx supabase db push`. `supabase/config.toml` guarda la configuración
 como código. Un SQL roto en `main` rompe producción sin pasar por nadie: las
 migraciones se prueban antes en una rama y se revisan en la PR. No hay Docker
 en la máquina, así que no hay Supabase local.
+
+## Desde cero (16-12-2026)
+
+`src/features/desde-cero/plan.ts`, funciones puras con test contra el banco real.
+Un solo plan, sin ruta que elegir: cuatro bloques (la base, frontend, backend,
+la entrevista) con trece tramos en el orden recomendado. La recomendación es el
+primer tramo con algo sin ver; cualquiera se puede abrir. Un tramo es una lista
+de familias "pista/familia" y un modo. Las preguntas de un tramo son las publicadas de nivel junior que encajan
+en su modo, en el orden de sus familias: así la página Aprende y la sesión
+siguen el mismo orden. Un tramo está hecho cuando todas sus preguntas tienen
+tarjeta; dominado sigue siendo repaso a 21 días o más, como en Inicio.
+
+La sesión de un tramo guarda `familias` y la página de la sesión pone primero
+las que aún no tienen tarjeta. Lo respondido en la propia sesión cuenta como no
+visto para que la lista no cambie a mitad (el Motor descarta lo ya respondido
+por posición). `plan.test.ts` exige que cada familia exista, que cada tramo
+tenga ocho preguntas como mínimo (cuatro en STAR) y que ninguna salga en dos
+tramos: añadir un tramo sin contenido rompe el test, no la pantalla.
 
 ## Editor y ejecución de código
 
@@ -294,11 +313,10 @@ auto-merge. Excluidos LinkedIn y Glassdoor por sus condiciones.
 4. Sin datos agregados de cómo son las entrevistas en España; hipótesis de
    formato clásico con retraso frente a EE. UU.
 5. Voz depende del navegador; Firefox sin soporte.
-6. Tipos de Supabase escritos a mano en cada `db.ts`. El comando está listo
-   (`pnpm tipos:supabase` escribe `src/lib/supabase/tipos.ts`), pero necesita
-   `npx supabase login` con la cuenta dueña del proyecto: la CLI de esta máquina
-   no tiene acceso (29-09-2026). Tras generarlo, pasar `<Database>` a los clientes
-   y borrar los tipos a mano.
+6. **Resuelto el 16-12-2026: tipos de Supabase generados.** Los clientes usan
+   `Database` (`src/lib/supabase/db.ts`) y el workflow de migraciones regenera
+   `tipos.ts` y lo commitea a main si cambia. Las uniones de dominio (modo, nivel,
+   pista) siguen a mano porque la base solo sabe que son texto.
 7. **Resuelto el 29-09-2026: la corrección llega en streaming.** La ruta responde
    NDJSON (un evento por trozo de texto y uno final con la corrección validada);
    los errores de antes de empezar siguen siendo JSON. Como el JSON sale en el

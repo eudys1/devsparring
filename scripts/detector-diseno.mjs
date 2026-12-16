@@ -375,7 +375,13 @@ function checkActiveBoton(fichero, contenido) {
   const esComponenteBoton = /\b(Boton|Button)\b/.test(path.basename(fichero));
   const tieneButton = /<button\b/i.test(contenido);
   if (!esComponenteBoton && !tieneButton) return;
-  const tieneActive = /:active\b/.test(contenido) || /\bactive:/.test(contenido);
+  // También cuentan las clases globales de botón (su :active vive en globals.css,
+  // .boton-pri:active y compañía) y el estado de pulsado de React Aria.
+  const tieneActive =
+    /:active\b/.test(contenido) ||
+    /\bactive:/.test(contenido) ||
+    /\bestilosBoton\(|\bboton-(pri|sec|luz|borde)\b/.test(contenido) ||
+    /data-\[pressed\]/.test(contenido);
   if (!tieneActive) {
     registrar(
       fichero,
@@ -441,7 +447,10 @@ function checkGradientText(fichero, contenido) {
 
 function checkOutlineNone(fichero, contenido) {
   const tieneFocusVisible =
-    /:focus-visible\b/.test(contenido) || /\bfocus-visible:/.test(contenido);
+    /:focus-visible\b/.test(contenido) ||
+    /\bfocus-visible:/.test(contenido) ||
+    // React Aria marca el foco con atributos: data-[focus-visible]: y data-[focused]:.
+    /data-\[(focus-visible|focused|focus-within)\]/.test(contenido);
   if (tieneFocusVisible) return;
   for (const m of coincidencias(/outline\s*:\s*none\b|\boutline-none\b/, contenido)) {
     registrarEnIndice(

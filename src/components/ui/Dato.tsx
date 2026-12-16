@@ -12,7 +12,7 @@ const TONOS = {
 
 export type Tono = keyof typeof TONOS;
 
-/** Etiqueta de dato. Píldora pequeña en versalita monoespaciada. */
+/** Etiqueta de dato: caja pequeña con el texto tal cual, sin versalitas. */
 export function Ficha({
   tono = 'neutro',
   children,
@@ -24,7 +24,7 @@ export function Ficha({
 }) {
   return (
     <span
-      className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 font-mono text-[0.6875rem] uppercase leading-[1.4] tracking-[0.07em] ${TONOS[tono]} ${className}`}
+      className={`inline-flex items-center rounded-[6px] border px-2 py-0.5 text-[0.75rem] font-medium leading-[1.4] ${TONOS[tono]} ${className}`}
     >
       {children}
     </span>
@@ -63,9 +63,7 @@ export function Peso({ nivel, conNombre = true }: { nivel: Nivel; conNombre?: bo
         ))}
       </span>
       {conNombre ? (
-        <span className="font-mono text-[0.6875rem] uppercase tracking-[0.07em] text-tinta-2">
-          {nombre}
-        </span>
+        <span className="text-[0.75rem] font-medium text-tinta-2">{nombre}</span>
       ) : (
         <span className="sr-only">{nombre}</span>
       )}

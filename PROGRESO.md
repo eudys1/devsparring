@@ -114,6 +114,30 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
 - **Tipos sin PR:** el paso de tipos del workflow commitea a main; la PR #3 salió de la versión anterior y ya está fusionada.
 - **Normas nuevas** (`C:\dev\CLAUDE.md`): cambios directo a `main` sin PR, y
   mensajes de commit sin firma.
+- **Research de entrevistas con IA** (`docs/research/entrevistas-con-ia-2026.md`):
+  qué ha cambiado en 2025-2026, el mercado junior en España y qué implica para la app.
+- **Desde cero:** un plan general en cuatro bloques y trece tramos (Aprende y
+  Ponte a prueba) con el tramo recomendado abierto, bloque en Inicio y entrada en
+  la navegación. Sustituye a las cuatro rutas por perfil, descartadas el mismo día.
+  Migración `20261216090000_desde_cero.sql` (`sesiones.familias`): hasta que el
+  workflow la aplique tras el push, "Ponte a prueba" falla en producción. Porqués en `docs/decisiones.md`, sección "16-12-2026".
+- **44 preguntas junior nuevas** con fuentes oficiales leídas hoy, publicadas
+  para que Desde cero funcione: **revisarlas en el diff antes del commit** (o
+  usándolas, como las de .NET). Tres preguntas bajan de mid a junior.
+- **Quinta vuelta de diseño, sin rebranding:** fuera los tics de IA (versalitas
+  monoespaciadas, cadenas con punto medio, "Asalto 0N", palabra resaltada en el
+  titular, flechas en cada CTA, hover en tarjetas que no se pulsan) y portada con
+  la sección Desde cero. Detector sin P1, palpa sin HIGH. Detalle y fuentes en
+  `docs/diseno.md`, "Quinta vuelta".
+
+## Siguiente paso
+
+- Tras el push: comprobar que el workflow aplicó la migración y hacer el primer
+  tramo de punta a punta.
+- Ampliar el e2e de Desde cero a ponerse a prueba cuando la migración esté
+  en producción (ahora solo lee).
+- Más preguntas de base donde los tramos van justos: JavaScript datos y
+  asincronía (8), TypeScript (8), React sigue (8).
 
 ## Bloqueos (dependen de Eudys)
 

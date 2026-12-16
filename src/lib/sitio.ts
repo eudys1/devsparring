@@ -26,6 +26,7 @@ export const TITULAR = {
 // otra ruta desconocida llega a not-found con su 404, no a una redirección.
 export const RUTAS_PRIVADAS = [
   '/inicio',
+  '/desde-cero',
   '/practicar',
   '/pistas',
   '/cuenta',

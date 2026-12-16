@@ -68,7 +68,7 @@ export default async function Pistas() {
                     {NOMBRE_PISTA[pista]}
                   </span>
                   <span className="tabular block font-mono text-[0.75rem] text-tinta-3">
-                    {preguntas.length} preg. · {familias} familias
+                    {preguntas.length} preguntas en {familias} familias
                   </span>
                 </span>
                 <span className="text-[0.875rem] text-tinta-2">{DESCRIPCION[pista]}</span>
@@ -82,7 +82,7 @@ export default async function Pistas() {
                   <span className="tabular mt-1 block font-mono text-[0.75rem] text-tinta-3">
                     {vistas} vistas
                     {porRepasar ? (
-                      <span className="text-punto"> · {porRepasar} por repasar</span>
+                      <span className="text-punto">, {porRepasar} por repasar</span>
                     ) : null}
                   </span>
                 </span>

@@ -231,7 +231,11 @@
             "entrada": [[1, 2, 2, 3, 1]],
             "esperado": [1, 2, 3]
           },
-          { "nombre": "array vacío devuelve array vacío", "entrada": [[]], "esperado": [] },
+          {
+            "nombre": "array vacío devuelve array vacío",
+            "entrada": [[]],
+            "esperado": []
+          },
           {
             "nombre": "sin duplicados devuelve el mismo array",
             "entrada": [[5, 4, 3]],
@@ -290,7 +294,16 @@
         "casos": [
           {
             "nombre": "una palabra en negrita",
-            "entrada": ["hola mundo", [{ "inicio": 0, "fin": 4, "tipo": "negrita" }]],
+            "entrada": [
+              "hola mundo",
+              [
+                {
+                  "inicio": 0,
+                  "fin": 4,
+                  "tipo": "negrita"
+                }
+              ]
+            ],
             "esperado": "<b>hola</b> mundo"
           },
           {
@@ -303,8 +316,16 @@
             "entrada": [
               "hola mundo feliz",
               [
-                { "inicio": 0, "fin": 4, "tipo": "negrita" },
-                { "inicio": 11, "fin": 16, "tipo": "cursiva" }
+                {
+                  "inicio": 0,
+                  "fin": 4,
+                  "tipo": "negrita"
+                },
+                {
+                  "inicio": 11,
+                  "fin": 16,
+                  "tipo": "cursiva"
+                }
               ]
             ],
             "esperado": "<b>hola</b> mundo <i>feliz</i>"
@@ -320,6 +341,62 @@
           "fecha": "2026-09-14",
           "tipo": "resumen",
           "nota": "Bloqueo HTTP 403 en WebFetch directo; citada como challenge práctico de frontend en resumen de búsqueda."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-algoritmos-05",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "algoritmos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Cómo funciona la búsqueda binaria? ¿Qué necesita la lista para poder usarla?",
+        "en": "How does binary search work, and what does the list need for it to work?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que mira el elemento del medio y descarta la mitad en cada paso",
+          "Dice que la lista tiene que estar ordenada"
+        ],
+        "senior": ["Lo anterior", "Da la complejidad, O(log n), y la compara con recorrer la lista"]
+      },
+      "respuestaModelo": "Con la lista ordenada, miras el elemento del medio. Si es el que buscas, ya está. Si el que buscas es menor, sigues solo por la mitad de la izquierda; si es mayor, por la de la derecha. En cada paso descartas la mitad de lo que queda. Por eso es O(log n): en un millón de elementos encuentras cualquiera en unos 20 pasos, frente al millón que tendrías que mirar recorriéndola entera. La condición es que la lista esté ordenada; si no lo está, descartar una mitad no tiene sentido.",
+      "resumen": "Con la lista ordenada, mira el del medio y descarta la mitad en cada paso: O(log n), unos 20 pasos en un millón. Sin orden no funciona.",
+      "test": {
+        "enunciado": "¿Cuántos pasos necesita, como mucho y más o menos, una búsqueda binaria en una lista ordenada de 1.000.000 de elementos?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "Unos 20",
+            "porque": "Cada paso parte lo que queda por la mitad: 2 elevado a 20 ya pasa del millón."
+          },
+          {
+            "texto": "Unos 500.000, porque de media hay que llegar hasta la mitad de la lista para encontrar el elemento",
+            "porque": "Eso es la media de recorrerla entera, no de la búsqueda binaria."
+          },
+          {
+            "texto": "1.000.000",
+            "porque": "Ese es el peor caso de mirar uno a uno."
+          },
+          {
+            "texto": "Siempre 1",
+            "porque": "Solo si justo está en el medio; en general hacen falta más pasos."
+          }
+        ]
+      },
+      "etiquetas": ["algoritmos", "busqueda", "big-o"],
+      "fuentes": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Binary_search",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Wikipedia: la búsqueda binaria descarta la mitad en cada paso, O(log n), y exige el array ordenado."
         }
       ],
       "origen": "generada-revisada",

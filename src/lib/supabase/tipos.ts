@@ -79,14 +79,14 @@ isOneToOne: false
                   ]
                 },"sesiones": {
                   Row: {
-                    "id": string,"idioma": string,"iniciada_en": string,"modo": string,"nivel": string,"pista": string | null,"pistas": (string)[] | null,"semilla": number,"terminada_en": string | null,"user_id": string
+                    "familias": (string)[] | null,"id": string,"idioma": string,"iniciada_en": string,"modo": string,"nivel": string,"pista": string | null,"pistas": (string)[] | null,"semilla": number,"terminada_en": string | null,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "id"?: string,"idioma"?: string,"iniciada_en"?: string,"modo": string,"nivel": string,"pista"?: string | null,"pistas"?: (string)[] | null,"semilla": number,"terminada_en"?: string | null,"user_id": string
+                    "familias"?: (string)[] | null,"id"?: string,"idioma"?: string,"iniciada_en"?: string,"modo": string,"nivel": string,"pista"?: string | null,"pistas"?: (string)[] | null,"semilla": number,"terminada_en"?: string | null,"user_id": string
                   }
                   Update: {
-                    "id"?: string,"idioma"?: string,"iniciada_en"?: string,"modo"?: string,"nivel"?: string,"pista"?: string | null,"pistas"?: (string)[] | null,"semilla"?: number,"terminada_en"?: string | null,"user_id"?: string
+                    "familias"?: (string)[] | null,"id"?: string,"idioma"?: string,"iniciada_en"?: string,"modo"?: string,"nivel"?: string,"pista"?: string | null,"pistas"?: (string)[] | null,"semilla"?: number,"terminada_en"?: string | null,"user_id"?: string
                   }
                   Relationships: [
                     

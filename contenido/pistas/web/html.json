@@ -1,0 +1,239 @@
+{
+  "pista": "web",
+  "familia": "html",
+  "preguntas": [
+    {
+      "id": "web-html-01",
+      "version": 1,
+      "pista": "web",
+      "familia": "html",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué es el HTML semántico? ¿Qué ganas usando `<nav>`, `<main>` o `<button>` en vez de `<div>` para todo?",
+        "en": "What is semantic HTML and what do you gain from using nav, main or button instead of div everywhere?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que cada etiqueta indica qué es el contenido, no solo cómo se ve",
+          "Da al menos una ventaja concreta: teclado, lector de pantalla o estructura"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica qué tendrías que añadir a mano a un div para que se comporte como un botón"
+        ]
+      },
+      "respuestaModelo": "HTML semántico es usar la etiqueta que dice qué es cada cosa: `<nav>` para la navegación, `<main>` para el contenido principal, `<button>` para una acción. El navegador y los lectores de pantalla entienden esa estructura sin que hagas nada más. El caso más claro es el botón: un `<button>` recibe el foco con Tab y se pulsa con Enter o Espacio de serie. Un `<div>` con estilos de botón no hace nada de eso; tendrías que añadirle `tabindex`, un `role` y JavaScript para el teclado, y aun así es fácil dejarte algo.",
+      "resumen": "Usar la etiqueta que dice qué es cada cosa. Un `<button>` trae foco y teclado de serie; un `<div>` que hace de botón necesita tabindex, role y JavaScript.",
+      "test": {
+        "enunciado": "Haces un botón de enviar con un `<div onclick>` y estilos. ¿Qué pierdes frente a un `<button>`?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "El foco con Tab y la pulsación con Enter o Espacio; además el lector de pantalla no sabe que es un botón",
+            "porque": "Un `<button>` trae todo eso de serie; con un `<div>` hay que añadir tabindex, role y JavaScript."
+          },
+          {
+            "texto": "Nada importante: un div con estilos y onclick se comporta igual que un botón para todo el mundo",
+            "porque": "Se comporta igual con el ratón, pero no con el teclado ni con un lector de pantalla."
+          },
+          {
+            "texto": "Solo el estilo por defecto del navegador, que de todas formas ibas a cambiar con CSS",
+            "porque": "Lo que se pierde no es el aspecto, es el comportamiento: foco, teclado y significado."
+          },
+          {
+            "texto": "El posicionamiento en Google, porque los buscadores penalizan las páginas que usan muchos div",
+            "porque": "No es un tema de buscadores; el problema real es de accesibilidad y teclado."
+          }
+        ]
+      },
+      "etiquetas": ["html", "accesibilidad", "semantica"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: un button trae foco y teclado; un div que hace de botón necesita tabindex, role y JavaScript."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-html-02",
+      "version": 1,
+      "pista": "web",
+      "familia": "html",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Para qué sirve la etiqueta `<label>` en un formulario? ¿Por qué no basta con poner un `placeholder`?",
+        "en": "What is the label element for in a form, and why is a placeholder not enough?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que asocia un texto a su campo (for/id o envolviéndolo)",
+          "Dice que el lector de pantalla la anuncia y que el clic en la etiqueta enfoca el campo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que el placeholder desaparece al escribir y no hace de nombre del campo"
+        ]
+      },
+      "respuestaModelo": "El `<label>` le pone nombre a un campo. Lo asocias con `for` apuntando al `id` del input, o metiendo el input dentro del label. Con eso pasan dos cosas: al hacer clic en el texto se enfoca el campo, que en un checkbox pequeño se agradece mucho, y el lector de pantalla dice el nombre del campo al llegar a él. El `placeholder` no sustituye a eso: desaparece en cuanto escribes, así que a mitad de formulario ya no sabes qué era cada campo, y no está pensado para hacer de nombre.",
+      "resumen": "Le pone nombre al campo: el clic en el texto enfoca el input y el lector de pantalla lo anuncia. El placeholder se borra al escribir y no hace de nombre.",
+      "test": {
+        "enunciado": "Tu formulario de registro solo tiene `placeholder` en cada input, sin `<label>`. ¿Cuál es el problema principal?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "Ninguno: el placeholder hace exactamente lo mismo que un label y además ocupa menos espacio",
+            "porque": "No hace lo mismo: ni se anuncia como nombre del campo ni se queda visible al escribir."
+          },
+          {
+            "texto": "El campo no tiene nombre para el lector de pantalla y, al escribir, el texto de ayuda desaparece",
+            "porque": "El label asociado es lo que da nombre al campo; el placeholder se va en cuanto escribes."
+          },
+          {
+            "texto": "Que el formulario no se envía, porque el navegador exige un label para cada input con name",
+            "porque": "El formulario se envía igual; el problema es de uso y de accesibilidad, no de envío."
+          },
+          {
+            "texto": "Que el valor del campo no llega al servidor",
+            "porque": "Lo que llega al servidor depende del atributo name, no del label."
+          }
+        ]
+      },
+      "etiquetas": ["html", "formularios", "accesibilidad"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/label",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: asociar label e input hace que el clic en la etiqueta enfoque el campo y que el lector la anuncie."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-html-03",
+      "version": 1,
+      "pista": "web",
+      "familia": "html",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Para qué sirve el atributo `alt` de una imagen? ¿Qué pones en una imagen que es solo decoración?",
+        "en": "What is the alt attribute of an image for, and what do you put on a purely decorative image?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que alt es el texto que sustituye a la imagen cuando no se ve",
+          "Sabe que una imagen decorativa lleva alt vacío"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que el alt describe la función de la imagen en esa página, no el fichero"
+        ]
+      },
+      "respuestaModelo": "El `alt` es el texto que sustituye a la imagen cuando no se puede ver: lo lee el lector de pantalla, sale si la imagen no carga y lo usan los buscadores. Tiene que decir lo que la imagen aporta en esa página; en el logo que enlaza a la home, por ejemplo, algo como \"Inicio de Tienda X\", no \"logo.png\". Si la imagen es pura decoración, se pone `alt=\"\"`, vacío: así el lector de pantalla se la salta en vez de leer el nombre del fichero.",
+      "resumen": "Es el texto que sustituye a la imagen cuando no se ve y lo lee el lector de pantalla. Si es solo decoración, `alt=\"\"` para que se la salte.",
+      "test": {
+        "enunciado": "Tienes una imagen de fondo con unas ondas que solo adornan. ¿Qué `alt` le pones?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "`alt=\"imagen\"`, porque toda imagen tiene que llevar un texto, aunque sea genérico",
+            "porque": "Un texto genérico solo añade ruido: el lector dirá \"imagen\" sin aportar nada."
+          },
+          {
+            "texto": "No pongo el atributo, porque si no hay alt el lector de pantalla ya entiende que es decorativa",
+            "porque": "Sin alt, muchos lectores leen el nombre del fichero; vacío y ausente no son lo mismo."
+          },
+          {
+            "texto": "`alt=\"\"`, vacío, para que el lector de pantalla se la salte",
+            "porque": "Un alt vacío marca la imagen como decorativa y no se anuncia."
+          },
+          {
+            "texto": "`alt=\"ondas-fondo-v2.png\"`, el nombre del fichero, para que se sepa qué imagen es",
+            "porque": "El nombre del fichero no le dice nada a quien escucha la página."
+          }
+        ]
+      },
+      "etiquetas": ["html", "accesibilidad", "imagenes"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: alt es el texto que sustituye a la imagen; alt vacío marca una imagen decorativa."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-html-04",
+      "version": 1,
+      "pista": "web",
+      "familia": "html",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre un `<script>` normal, uno con `defer` y uno con `async`?",
+        "en": "What is the difference between a plain script, a defer script and an async script?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que un script normal para el parseo del HTML mientras se descarga y ejecuta",
+          "Distingue defer (tras el parseo, en orden) de async (al descargar, sin orden)"
+        ],
+        "senior": ["Lo anterior", "Pone un caso de uso de cada uno"]
+      },
+      "respuestaModelo": "Un `<script>` normal para el parseo del HTML: el navegador lo descarga, lo ejecuta y solo entonces sigue leyendo la página. Con `defer` se descarga en paralelo mientras se lee el HTML y se ejecuta al terminar, respetando el orden en que aparecen los scripts; es lo que quieres para el código de tu app que toca el DOM. Con `async` también se descarga en paralelo, pero se ejecuta en cuanto llega, sin orden garantizado; encaja con cosas independientes, como un script de analítica.",
+      "resumen": "Normal: para el parseo. `defer`: se descarga en paralelo y se ejecuta al acabar el HTML, en orden. `async`: se ejecuta en cuanto llega, sin orden.",
+      "test": {
+        "enunciado": "Tienes `app.js`, que depende de `libreria.js` y toca el DOM. ¿Cómo cargas los dos?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Los dos con `async`, que es lo más rápido y además el navegador respeta el orden en que los escribes",
+            "porque": "async no garantiza el orden: app.js podría ejecutarse antes que la librería."
+          },
+          {
+            "texto": "Sin atributos al principio del `<head>`, que así se ejecutan antes y no falla nada",
+            "porque": "Así paran el parseo y app.js se ejecuta antes de que exista el DOM que busca."
+          },
+          {
+            "texto": "La librería con `async` y app.js con `defer`",
+            "porque": "La librería con async puede llegar después de que app.js ya se haya ejecutado."
+          },
+          {
+            "texto": "Los dos con `defer`, librería primero: se ejecutan al acabar el HTML y en ese orden",
+            "porque": "defer respeta el orden del documento y espera a que el HTML esté leído."
+          }
+        ]
+      },
+      "etiquetas": ["html", "rendimiento", "javascript"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: defer ejecuta tras el parseo y en orden; async al descargar, sin orden; un script normal para el parseo."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

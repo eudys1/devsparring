@@ -1,9 +1,9 @@
-import { ArrowRight, BookOpen, ClipboardList, Flame, Route, UserRound } from 'lucide-react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Marca } from '@/components/Marca';
 import { Revelar } from '@/components/Revelar';
 import { Casillas } from '@/components/ui/Dato';
+import { PLAN, numeroDe, preguntasDeTramo } from '@/features/desde-cero/plan';
 import { cargarBanco } from '@/features/preguntas/cargar';
 import { MODOS, PISTAS, type Modo, type Pregunta } from '@/features/preguntas/esquema';
 import { paraModo, publicadas } from '@/features/preguntas/filtrar';
@@ -154,6 +154,15 @@ export default async function Landing() {
 
   const enlaceEntrar = usuario ? '/inicio' : '/entrar';
 
+  // El plan Desde cero con sus cifras de hoy: cuántas preguntas tiene cada bloque.
+  const desdeCero = PLAN.map((b) => ({
+    id: b.id,
+    titulo: b.titulo,
+    consejo: b.consejo,
+    preguntas: b.tramos.reduce((n, t) => n + preguntasDeTramo(lista, t).length, 0),
+    tramos: b.tramos.map((t) => ({ id: t.id, titulo: t.titulo, numero: numeroDe(t) })),
+  }));
+
   const titulo2 = 'cartel mt-2 text-[clamp(1.9rem,4.2vw,3rem)] text-tinta';
   const cabecera = 'flex flex-wrap items-end justify-between gap-4 border-b border-linea pb-6';
 
@@ -176,6 +185,9 @@ export default async function Landing() {
             >
               <a href="#como" className="hidden hover:text-tinta md:inline">
                 Cómo funciona
+              </a>
+              <a href="#desde-cero" className="hidden hover:text-tinta md:inline">
+                Desde cero
               </a>
               <a href="#modos" className="hidden hover:text-tinta md:inline">
                 Modos
@@ -201,17 +213,10 @@ export default async function Landing() {
             aria-label="Presentación"
           >
             <div>
-              <span className="inline-flex w-max items-center gap-2 rounded-[6px] border-2 border-ink bg-papel px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-tinta shadow-[var(--dura)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-punto" />
-                {lista.length} preguntas · {porPista.length} pistas · español
-              </span>
-
-              <h1 className="cartel mt-7 text-[clamp(2.6rem,6.2vw,4.75rem)] text-tinta">
+              <h1 className="cartel mt-2 text-[clamp(2.6rem,6.2vw,4.75rem)] text-tinta">
                 <span className="barrido block">Que la primera</span>
                 <span className="barrido barrido-2 block">entrevista dura</span>
-                <span className="barrido barrido-3 block">
-                  <span className="pegatina">no sea</span> la de verdad
-                </span>
+                <span className="barrido barrido-3 block">no sea la de verdad</span>
               </h1>
 
               <p className="mt-7 max-w-[50ch] text-[1.0625rem] leading-relaxed text-tinta-2">
@@ -223,14 +228,9 @@ export default async function Landing() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/demo"
-                  className="boton boton-pri group inline-flex min-h-12 items-center gap-2.5 px-5 text-[1rem] font-semibold"
+                  className="boton boton-pri inline-flex min-h-12 items-center gap-2.5 px-5 text-[1rem] font-semibold"
                 >
                   Probar sin cuenta
-                  <ArrowRight
-                    className="h-4 w-4 transition-transform duration-[160ms] ease-salida group-hover:translate-x-0.5"
-                    strokeWidth={2.25}
-                    aria-hidden
-                  />
                 </Link>
                 <Link
                   href="/entrar?modo=registro"
@@ -239,6 +239,11 @@ export default async function Landing() {
                   Crear cuenta
                 </Link>
               </div>
+              <p className="mt-5 text-[0.875rem] text-tinta-2">
+                <span className="tabular font-semibold text-tinta">{lista.length}</span> preguntas
+                en <span className="tabular">{porPista.length}</span> temas, en español y con sus
+                fuentes.
+              </p>
             </div>
 
             <RondaViva guiones={guiones} />
@@ -247,14 +252,13 @@ export default async function Landing() {
 
         <Cinta textos={cinta} />
 
-        {/* ── Asalto 01: cómo funciona, el recorrido y lo que hay dentro ──── */}
+        {/* ── Cómo funciona una sesión ─────────────────────────────────── */}
         <Revelar
           as="section"
           className="mx-auto max-w-[82rem] scroll-mt-6 px-4 py-16 sm:px-6 sm:py-20"
         >
           <div id="como" className={cabecera}>
             <div>
-              <span className="rotulo">Asalto 01</span>
               <h2 className={titulo2}>Cómo funciona una sesión</h2>
             </div>
             <p className="max-w-[44ch] text-[0.9375rem] text-tinta-2">
@@ -263,7 +267,7 @@ export default async function Landing() {
           </div>
 
           <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
+            <li className="tarjeta flex flex-col gap-2.5 p-5">
               <Paso n={1} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Eliges modo y nivel</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -277,7 +281,7 @@ export default async function Landing() {
                 ))}
               </p>
             </li>
-            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
+            <li className="tarjeta flex flex-col gap-2.5 p-5">
               <Paso n={2} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Respondes a tu manera</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -285,7 +289,7 @@ export default async function Landing() {
                 se ejecutan o buscas lo que falla en código ajeno.
               </p>
             </li>
-            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
+            <li className="tarjeta flex flex-col gap-2.5 p-5">
               <Paso n={3} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Te corrigen con tu vara</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -309,7 +313,7 @@ export default async function Landing() {
                 ))}
               </dl>
             </li>
-            <li className="tarjeta tarjeta-viva flex flex-col gap-2.5 p-5">
+            <li className="tarjeta flex flex-col gap-2.5 p-5">
               <Paso n={4} />
               <h3 className="text-[1.0625rem] font-bold text-tinta">Vuelve cuando toca</h3>
               <p className="text-[0.9375rem] leading-snug text-tinta-2">
@@ -330,61 +334,79 @@ export default async function Landing() {
             </li>
           </ol>
 
-          <h3 className="display mt-12 text-[1.5rem] text-tinta">Qué hay dentro</h3>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              {
-                Icono: Flame,
-                t: 'Inicio',
-                d: 'Lo que toca repasar, tu racha y cómo vas por pista.',
-              },
-              {
-                Icono: BookOpen,
-                t: 'Practicar',
-                d: 'Eliges modo, nivel y pista, y empiezas una sesión.',
-              },
-              {
-                Icono: Route,
-                t: 'Temario',
-                d: 'Todas las preguntas por tema, con su respuesta y lo que se exige a cada nivel.',
-              },
-              {
-                Icono: ClipboardList,
-                t: 'Entrevistas',
-                d: 'Apuntas lo que te preguntaron en entrevistas reales.',
-              },
-              {
-                Icono: UserRound,
-                t: 'Cuenta',
-                d: 'Tu clave de API, el modelo que corrige y tu perfil.',
-              },
-            ].map(({ Icono, t, d }) => (
-              <li key={t} className="tarjeta tarjeta-viva flex flex-col gap-2 p-4">
-                <span
-                  className="grid h-9 w-9 place-items-center rounded-[8px] border-2 border-ink bg-papel-2 text-tinta"
-                  aria-hidden
-                >
-                  <Icono className="h-4 w-4" strokeWidth={2} />
-                </span>
-                <span className="text-[1rem] font-bold text-tinta">{t}</span>
-                <span className="text-[0.875rem] leading-snug text-tinta-2">{d}</span>
-              </li>
-            ))}
-          </ul>
           <p className="mt-6 border-t border-linea pt-4 text-[0.9375rem] text-tinta-2">
             <span className="font-semibold text-tinta">¿Sin clave de API?</span> También funciona:
             ves la respuesta que aprueba y marcas tú lo que cubriste.
           </p>
         </Revelar>
 
-        {/* ── Asalto 02: los modos ──────────────────────────────────────── */}
+        {/* ── Desde cero: por dónde empezar si estás verde ─────────────── */}
+        <Revelar
+          as="section"
+          className="mx-auto max-w-[82rem] scroll-mt-6 px-4 py-16 sm:px-6 sm:py-20"
+        >
+          <div
+            id="desde-cero"
+            className="grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-14"
+          >
+            <div>
+              <h2 className={titulo2}>
+                ¿Hace tiempo que
+                <br />
+                no preparas una?
+              </h2>
+              <p className="mt-5 max-w-[46ch] text-[1.0625rem] leading-relaxed text-tinta-2">
+                Si llevas tiempo sin preparar entrevistas, o programas siempre con IA y se te ha
+                oxidado la base, no empieces por el nivel que tienes en el trabajo. Empieza desde
+                cero y toca un poco de todo: la oferta que te interese puede pedir algo que no
+                esperabas.
+              </p>
+              <p className="mt-4 max-w-[46ch] text-[0.9375rem] text-tinta-2">
+                En cada tramo primero lees las respuestas explicadas y después te pones a prueba. Lo
+                que falles vuelve solo los días siguientes.
+              </p>
+              <Link
+                href={usuario ? '/desde-cero' : '/entrar?modo=registro'}
+                className="boton boton-pri mt-7 inline-flex min-h-12 items-center px-5 text-[1rem] font-semibold"
+              >
+                Empezar desde cero
+              </Link>
+            </div>
+
+            <ol className="panel divide-y divide-linea px-5 py-2 sm:px-7">
+              {desdeCero.map((b) => (
+                <li key={b.id} className="py-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+                    <h3 className="text-[1.125rem] font-bold text-tinta">{b.titulo}</h3>
+                    <span className="tabular text-[0.8125rem] text-tinta-3">
+                      {b.preguntas} preguntas
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[0.875rem] text-tinta-2">{b.consejo}</p>
+                  <ol className="mt-3 flex flex-wrap gap-2">
+                    {b.tramos.map((t) => (
+                      <li
+                        key={t.id}
+                        className="inline-flex items-center gap-2 rounded-[8px] border-2 border-linea-fuerte bg-papel-2 px-2.5 py-1 text-[0.8125rem] text-tinta"
+                      >
+                        <span className="tabular font-semibold text-punto">{t.numero}</span>
+                        {t.titulo}
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </Revelar>
+
+        {/* ── Los modos ──────────────────────────────────────────────────── */}
         <Revelar
           as="section"
           className="mx-auto max-w-[82rem] scroll-mt-6 px-4 py-16 sm:px-6 sm:py-20"
         >
           <div id="modos" className={cabecera}>
             <div>
-              <span className="rotulo">Asalto 02</span>
               <h2 className={titulo2}>
                 Siete modos,
                 <br />
@@ -401,11 +423,10 @@ export default async function Landing() {
           </div>
         </Revelar>
 
-        {/* ── Asalto 03: la vara ────────────────────────────────────────── */}
+        {/* ── La vara ────────────────────────────────────────────────────── */}
         <Revelar as="section" className="mx-auto max-w-[82rem] px-4 py-16 sm:px-6 sm:py-20">
           <div id="vara" className={`${cabecera} gap-x-8 gap-y-5`}>
             <div>
-              <span className="rotulo">Asalto 03</span>
               <h2 className={titulo2}>
                 La misma pregunta,
                 <br />
@@ -456,11 +477,10 @@ export default async function Landing() {
           </p>
         </Revelar>
 
-        {/* ── Asalto 04: el banco, una muestra y las cifras ─────────────── */}
+        {/* ── El banco, una muestra y las cifras ────────────────────────── */}
         <Revelar as="section" className="mx-auto max-w-[82rem] px-4 py-16 sm:px-6 sm:py-20">
           <div id="banco" className={cabecera}>
             <div>
-              <span className="rotulo">Asalto 04</span>
               <h2 className={titulo2}>El banco entero</h2>
             </div>
             <dl className="flex flex-wrap gap-x-8 gap-y-3">
@@ -484,13 +504,12 @@ export default async function Landing() {
           </div>
         </Revelar>
 
-        {/* ── Asalto 05: lo que no hace ─────────────────────────────────── */}
+        {/* ── Lo que no hace ─────────────────────────────────────────────── */}
         <Revelar as="section" className="mx-auto max-w-[82rem] px-4 py-16 sm:px-6 sm:py-20">
           <div className="border-b border-linea pb-6">
-            <span className="rotulo">Asalto 05</span>
             <h2 className={titulo2}>Lo que no hace</h2>
           </div>
-          <div className="mt-8 grid gap-4 md:grid-cols-3">
+          <dl className="mt-2 divide-y divide-linea">
             {[
               {
                 t: 'No te sopla en la entrevista',
@@ -505,12 +524,15 @@ export default async function Landing() {
                 d: 'Se puntúa contra una rúbrica visible y se nombra lo que faltó. Si los tests no pasan, no hay nota alta por mucho que suene bien.',
               },
             ].map(({ t, d }) => (
-              <div key={t} className="panel px-5 py-6">
-                <h3 className="text-[1.125rem] font-bold text-tinta">{t}</h3>
-                <p className="mt-2 text-[0.9375rem] leading-snug text-tinta-2">{d}</p>
+              <div
+                key={t}
+                className="grid gap-2 py-6 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] md:gap-10"
+              >
+                <dt className="text-[1.25rem] font-bold text-tinta">{t}</dt>
+                <dd className="max-w-[60ch] text-[1rem] leading-relaxed text-tinta-2">{d}</dd>
               </div>
             ))}
-          </div>
+          </dl>
         </Revelar>
 
         {/* ── Cierre: el bloque, a lo grande ────────────────────────────── */}
@@ -523,19 +545,14 @@ export default async function Landing() {
               </h2>
               <Link
                 href="/demo"
-                className="boton boton-pri group inline-flex min-h-14 items-center gap-2.5 px-6 text-[1.0625rem] font-semibold"
+                className="boton boton-pri inline-flex min-h-14 items-center gap-2.5 px-6 text-[1.0625rem] font-semibold"
               >
                 Probar sin cuenta
-                <ArrowRight
-                  className="h-4 w-4 transition-transform duration-[160ms] ease-salida group-hover:translate-x-0.5"
-                  strokeWidth={2.25}
-                  aria-hidden
-                />
               </Link>
             </div>
           </div>
 
-          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-linea pt-6 font-mono text-[0.6875rem] uppercase tracking-[0.1em] text-tinta-2">
+          <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-linea pt-6 text-[0.875rem] text-tinta-2">
             <Marca />
             <nav aria-label="Legal" className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link
@@ -550,7 +567,7 @@ export default async function Landing() {
               >
                 Aviso legal
               </Link>
-              <span>Proyecto personal de Eudys · Licencia MIT</span>
+              <span>Un proyecto personal de Eudys, con licencia MIT</span>
             </nav>
           </footer>
         </Revelar>

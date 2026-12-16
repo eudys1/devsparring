@@ -185,7 +185,7 @@ export function Modos({
               {NOMBRE_MODO[modo].nombre}
             </h3>
             <span className="tabular shrink-0 font-mono text-[0.6875rem] text-[var(--tinta-2)]">
-              {conteo[modo]} preg · {NOMBRE_MODO[modo].minutos}
+              {conteo[modo]} preguntas, {NOMBRE_MODO[modo].minutos}
             </span>
           </header>
           <p className="mt-1.5 text-[0.875rem] leading-snug text-[var(--tinta-2)]">{explica}</p>

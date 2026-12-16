@@ -520,6 +520,65 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "dotnet-aspnet-core-10",
+      "version": 1,
+      "pista": "dotnet",
+      "familia": "aspnet-core",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "En ASP.NET Core puedes hacer una API con controladores o con Minimal APIs. ¿Qué diferencia hay y cuál elegirías para un proyecto nuevo?",
+        "en": "In ASP.NET Core you can build an API with controllers or with Minimal APIs. What is the difference, and which would you pick for a new project?"
+      },
+      "rubrica": {
+        "junior": [
+          "Describe los controladores (clases con acciones y atributos) y Minimal APIs (rutas mapeadas con MapGet, MapPost)",
+          "Sabe que Microsoft recomienda Minimal APIs para APIs nuevas"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Da algún motivo para seguir con controladores en un proyecto existente"
+        ]
+      },
+      "respuestaModelo": "Con controladores, cada grupo de rutas es una clase que hereda de `ControllerBase`, con métodos marcados con atributos como `[HttpGet]`. Con Minimal APIs, las rutas se declaran directamente, como `app.MapGet(\"/productos\", ...)`, con menos código alrededor. Microsoft recomienda hoy Minimal APIs para APIs HTTP nuevas y deja los controladores para necesidades concretas. En un proyecto que ya tiene muchos controladores, seguiría con ellos por coherencia; mezclar los dos estilos sin motivo confunde al equipo.",
+      "resumen": "Controladores: clases con acciones y atributos (`[HttpGet]`). Minimal APIs: rutas con `app.MapGet(...)` y menos código. Microsoft recomienda Minimal APIs para APIs nuevas.",
+      "test": {
+        "enunciado": "¿Cuál de estas líneas declara un endpoint con Minimal APIs?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "`app.MapGet(\"/productos\", () => servicio.Listar());`",
+            "porque": "MapGet registra la ruta directamente sobre la aplicación, sin clase controlador."
+          },
+          {
+            "texto": "`[HttpGet(\"/productos\")] public IActionResult Listar() => Ok(servicio.Listar());`",
+            "porque": "Esa es la forma con controladores: un método con atributo dentro de una clase."
+          },
+          {
+            "texto": "`services.AddProductos();`",
+            "porque": "Eso registra servicios en la inyección de dependencias, no una ruta."
+          },
+          {
+            "texto": "`app.UseRouting(\"/productos\");`",
+            "porque": "UseRouting activa el enrutado; no declara ningún endpoint."
+          }
+        ]
+      },
+      "etiquetas": ["aspnet-core", "minimal-apis", "controladores"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/apis",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: Minimal APIs es el enfoque recomendado para APIs HTTP; los controladores, para necesidades concretas."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

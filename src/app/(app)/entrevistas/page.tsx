@@ -28,7 +28,7 @@ export default async function Entrevistas() {
           <div className="flex items-baseline justify-between border-b border-linea pb-2">
             <h2 className="rotulo">Registradas</h2>
             <p className="tabular font-mono text-[0.75rem] text-tinta-3">
-              {lista.length} entrevistas · {preguntas} preguntas
+              {lista.length} entrevistas y {preguntas} preguntas apuntadas
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export default async function Entrevistas() {
                       <div>
                         <p className="text-[1.0625rem] font-medium text-tinta">
                           {e.empresa}
-                          {e.rol ? <span className="text-tinta-2"> · {e.rol}</span> : null}
+                          {e.rol ? <span className="text-tinta-2">, {e.rol}</span> : null}
                         </p>
                         <p className="mt-1 flex flex-wrap items-center gap-2 text-[0.8125rem] text-tinta-3">
                           <span className="tabular font-mono">{e.fecha}</span>

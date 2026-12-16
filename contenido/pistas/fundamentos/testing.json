@@ -9,7 +9,7 @@
       "familia": "testing",
       "tipo": "fundamento",
       "modos": ["flash", "verbal"],
-      "nivelMinimo": "mid",
+      "nivelMinimo": "junior",
       "frecuencia": "alta",
       "texto": {
         "es": "Explica la pirámide de tests (unitarios, de integración y e2e). ¿Por qué se recomiendan más unitarios que e2e?",
@@ -251,6 +251,183 @@
           "fecha": "2026-09-14",
           "tipo": "resumen",
           "nota": "Variante práctica del tema de testing citado de forma genérica; bloqueo HTTP 403 en WebFetch directo."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-testing-06",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "testing",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué es el patrón Arrange, Act, Assert en un test?",
+        "en": "What is the Arrange, Act, Assert pattern in a test?"
+      },
+      "rubrica": {
+        "junior": [
+          "Nombra las tres partes: preparar, ejecutar, comprobar",
+          "Da un ejemplo sencillo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice que un test sin lógica (ifs, bucles) es más fácil de leer y de fiar"
+        ]
+      },
+      "respuestaModelo": "Es ordenar cada test en tres partes. Arrange: preparas lo que hace falta, los datos y el objeto que vas a probar. Act: ejecutas la única acción que estás probando. Assert: compruebas el resultado. Por ejemplo: creo un carrito con dos productos de 10 euros, llamo a `total()` y compruebo que da 20. Separarlo así hace que cualquiera vea de un vistazo qué se prueba. Y conviene que el test no tenga lógica, ni ifs ni bucles: si el test tiene su propio fallo, ya no te fías de él.",
+      "resumen": "Tres partes en cada test: preparar los datos (Arrange), ejecutar la acción (Act) y comprobar el resultado (Assert). Sin ifs ni bucles dentro.",
+      "test": {
+        "enunciado": "En un test, `const total = carrito.total();` es la parte...",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "Act: es la acción que estás probando",
+            "porque": "Arrange prepara el carrito, Act llama a total() y Assert comprueba el número."
+          },
+          {
+            "texto": "Arrange, porque estás preparando la variable `total` que vas a usar después en la comprobación",
+            "porque": "Preparar es crear el carrito; llamar a total() es ejecutar la acción."
+          },
+          {
+            "texto": "Assert",
+            "porque": "Assert es la comprobación, como expect(total).toBe(20)."
+          },
+          {
+            "texto": "No forma parte del patrón",
+            "porque": "Sí forma parte: es justo el paso central."
+          }
+        ]
+      },
+      "etiquetas": ["testing", "unitarios"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: Arrange-Act-Assert, tests rápidos, aislados y repetibles, sin lógica, nombre con método, escenario y resultado; DateTime.Now detrás de una interfaz."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-testing-07",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "testing",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Una función decide si una oferta está activa mirando la fecha de hoy. ¿Cómo la pruebas para que el test no dependa del día en que lo ejecutas?",
+        "en": "A function checks whether an offer is active using today's date. How do you test it so the test does not depend on the day it runs?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que la fecha se pasa desde fuera (parámetro o un servicio de reloj) en vez de leerla dentro",
+          "Explica que así el test usa una fecha fija"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Menciona los relojes falsos de los frameworks de test como alternativa"
+        ]
+      },
+      "respuestaModelo": "El problema es que la función lee la hora por su cuenta, con `new Date()` o `DateTime.Now`, y entonces el resultado cambia según el día en que corre el test: hoy pasa y dentro de un mes falla. La solución es que la fecha entre desde fuera: como parámetro, `estaActiva(oferta, ahora)`, o con un pequeño servicio de reloj que en producción da la hora real y en el test da una fecha fija. Así el test es repetible: da lo mismo hoy que dentro de un año. Muchos frameworks de test también traen relojes falsos para esto.",
+      "resumen": "Que la fecha entre desde fuera (un parámetro o un servicio de reloj) en vez de leer `new Date()` dentro. En el test se pasa una fecha fija.",
+      "test": {
+        "enunciado": "Un test de `estaActiva()` pasaba en noviembre y falla en diciembre sin tocar el código. ¿Qué pasa?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "Es un fallo intermitente de la máquina del CI, y basta con relanzar el test hasta que vuelva a pasar",
+            "porque": "No es intermitente: fallará siempre a partir de esa fecha."
+          },
+          {
+            "texto": "La función lee la fecha actual por dentro, así que el test depende del día en que se ejecuta",
+            "porque": "Si la fecha llegara desde fuera, el test usaría siempre la misma."
+          },
+          {
+            "texto": "Falta un `await` en el test",
+            "porque": "Nada indica que sea asíncrono; lo que cambió fue la fecha."
+          },
+          {
+            "texto": "Hay que borrar el test",
+            "porque": "El test ha encontrado un problema real de diseño; se arregla, no se borra."
+          }
+        ]
+      },
+      "etiquetas": ["testing", "fechas", "dependencias"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: Arrange-Act-Assert, tests rápidos, aislados y repetibles, sin lógica, nombre con método, escenario y resultado; DateTime.Now detrás de una interfaz."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-testing-08",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "testing",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué hace que un test unitario sea bueno? Dime tres características.",
+        "en": "What makes a good unit test? Name three characteristics."
+      },
+      "rubrica": {
+        "junior": [
+          "Nombra al menos tres: rápido, aislado, repetible, sin lógica, nombre claro",
+          "Explica al menos una con un ejemplo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica qué cuenta el nombre: el método, el escenario y lo que se espera"
+        ]
+      },
+      "respuestaModelo": "Que sea rápido, para poder correr cientos en segundos y hacerlo a menudo. Que esté aislado: no depende de la base de datos, de la red ni del orden en que corran los demás tests. Que sea repetible: da lo mismo hoy que mañana y en tu máquina que en el CI. Y que el nombre cuente qué se prueba, el método, el escenario y lo que se espera, como `total_conCuponCaducado_noAplicaDescuento`. Cuando falla, el nombre ya te dice qué se ha roto sin abrir el test.",
+      "resumen": "Rápido, aislado (sin base de datos, red ni orden entre tests), repetible y con un nombre que dice método, escenario y resultado esperado.",
+      "test": {
+        "enunciado": "¿Cuál de estos nombres de test es el más útil cuando falla?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "`testTotalFuncionaCorrectamenteEnTodosLosCasos`, porque deja claro que se comprueban todos los casos posibles",
+            "porque": "No dice qué caso concreto falló."
+          },
+          {
+            "texto": "`test1`",
+            "porque": "No cuenta nada de lo que prueba."
+          },
+          {
+            "texto": "`total_conCuponCaducado_noAplicaDescuento`",
+            "porque": "Dice el método, el escenario y lo que se espera."
+          },
+          {
+            "texto": "`totalTest`",
+            "porque": "Dice el método, pero no el escenario ni lo esperado."
+          }
+        ]
+      },
+      "etiquetas": ["testing", "unitarios", "nombres"],
+      "fuentes": [
+        {
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Microsoft Learn: Arrange-Act-Assert, tests rápidos, aislados y repetibles, sin lógica, nombre con método, escenario y resultado; DateTime.Now detrás de una interfaz."
         }
       ],
       "origen": "generada-revisada",

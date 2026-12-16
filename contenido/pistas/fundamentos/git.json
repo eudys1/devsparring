@@ -131,6 +131,174 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "fund-git-04",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "git",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Has subido a `main` un commit que rompe algo. ¿Lo deshaces con `git revert` o con `git reset`? ¿Por qué?",
+        "en": "You pushed a breaking commit to main. Do you undo it with git revert or git reset, and why?"
+      },
+      "rubrica": {
+        "junior": [
+          "Elige revert para una rama compartida",
+          "Explica que revert crea un commit nuevo que deshace el anterior, sin reescribir la historia"
+        ],
+        "senior": ["Lo anterior", "Explica qué rompe reset más un force push a los demás"]
+      },
+      "respuestaModelo": "Con `git revert`. Revert crea un commit nuevo que deshace los cambios del commit malo; la historia sigue tal cual, solo se añade algo al final, así que tus compañeros hacen pull y ya está. `git reset` mueve la rama hacia atrás como si el commit no hubiera existido; en tu rama local, antes de subir nada, está bien. Pero en una rama compartida tendrías que forzar el push, y cualquiera que ya tuviera ese commit se encuentra con una historia que no cuadra con la suya.",
+      "resumen": "`git revert`: crea un commit nuevo que deshace el malo, sin tocar la historia; lo seguro en una rama compartida. `reset` es para lo local que aún no has subido.",
+      "test": {
+        "enunciado": "El commit malo ya está en `main` y tus compañeros lo tienen. ¿Qué haces?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "`git reset --hard HEAD~1` y `git push --force`, que deja `main` limpio como si nada hubiera pasado",
+            "porque": "Reescribe la historia compartida y descoloca a todos los que ya tenían ese commit."
+          },
+          {
+            "texto": "`git revert <commit>` y push: un commit nuevo que deshace el malo sin reescribir la historia",
+            "porque": "revert añade un commit; nadie tiene que rehacer su historia."
+          },
+          {
+            "texto": "Borrar `main` y crearla otra vez",
+            "porque": "Es mucho más destructivo y tampoco deshace nada en las copias de los demás."
+          },
+          {
+            "texto": "`git stash`",
+            "porque": "stash guarda cambios sin commitear; no deshace commits."
+          }
+        ]
+      },
+      "etiquetas": ["git", "revert", "historia"],
+      "fuentes": [
+        {
+          "url": "https://git-scm.com/docs/git-revert",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "git docs: revert registra commits nuevos que deshacen el efecto de otros anteriores."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-git-05",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "git",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre `git fetch` y `git pull`?",
+        "en": "What is the difference between git fetch and git pull?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que fetch descarga los cambios del remoto sin tocar tu rama",
+          "Dice que pull hace fetch y luego los integra (merge o rebase)"
+        ],
+        "senior": ["Lo anterior", "Explica cuándo prefieres fetch: para mirar antes de integrar"]
+      },
+      "respuestaModelo": "`git fetch` descarga lo nuevo del remoto y actualiza tus referencias, como `origin/main`, pero no toca tu rama ni tus ficheros. `git pull` hace ese mismo fetch y después integra los cambios en tu rama actual, con un merge o un rebase según cómo lo tengas configurado. Uso fetch cuando quiero ver qué ha cambiado antes de mezclarlo, por ejemplo con `git log main..origin/main`, y pull cuando ya sé que quiero traerlo.",
+      "resumen": "`fetch`: descarga lo del remoto sin tocar tu rama. `pull`: fetch y además lo integra en tu rama con merge o rebase.",
+      "test": {
+        "enunciado": "Quieres ver qué ha subido tu equipo a `main` sin tocar tu rama todavía. ¿Qué usas?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "`git pull`, que descarga los cambios y te los enseña sin aplicarlos hasta que tú lo confirmes",
+            "porque": "pull los integra en tu rama directamente."
+          },
+          {
+            "texto": "`git push`",
+            "porque": "push sube lo tuyo; no descarga nada."
+          },
+          {
+            "texto": "`git fetch` y luego mirar `origin/main`",
+            "porque": "fetch descarga sin integrar nada en tu rama."
+          },
+          {
+            "texto": "`git clone` otra vez",
+            "porque": "Clonar crea una copia nueva entera; no hace falta."
+          }
+        ]
+      },
+      "etiquetas": ["git", "remoto"],
+      "fuentes": [
+        {
+          "url": "https://git-scm.com/docs/git-pull",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "git docs: pull ejecuta git fetch y después integra la rama remota con merge o rebase."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "fund-git-06",
+      "version": 1,
+      "pista": "fundamentos",
+      "familia": "git",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué es una pull request y para qué la usa un equipo?",
+        "en": "What is a pull request and what does a team use it for?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que propone fusionar los cambios de una rama en otra",
+          "Dice que sirve para que otros revisen y comenten antes del merge"
+        ],
+        "senior": ["Lo anterior", "Menciona que ahí corren los checks automáticos (tests, lint)"]
+      },
+      "respuestaModelo": "Una pull request es una propuesta para fusionar los cambios de tu rama en otra, normalmente en `main`. Antes de fusionar, el equipo ve el diff, lo comenta línea a línea y pide cambios si hace falta; también suelen correr ahí los tests y el lint automáticos. Sirve para que el código que llega a main lo haya visto al menos otra persona, y para dejar escrito por qué se hizo cada cambio. En una entrevista suelen preguntarte también cómo revisas tú una PR ajena.",
+      "resumen": "Una propuesta para fusionar tu rama en otra (normalmente main). El equipo revisa y comenta el diff, y corren los checks, antes del merge.",
+      "test": {
+        "enunciado": "¿Para qué sirve, sobre todo, abrir una pull request en vez de hacer push directo a `main`?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Para hacer una copia de seguridad de tu rama en GitHub por si se te estropea el ordenador",
+            "porque": "Para eso basta con hacer push de la rama; la PR es para revisar."
+          },
+          {
+            "texto": "Para descargar los cambios de los demás",
+            "porque": "Eso es pull o fetch, no una pull request."
+          },
+          {
+            "texto": "Para borrar la rama al terminar",
+            "porque": "Borrar la rama es opcional y va después del merge."
+          },
+          {
+            "texto": "Para que el equipo revise y comente los cambios antes de fusionarlos",
+            "porque": "Es el punto de revisión antes de que el código llegue a main."
+          }
+        ]
+      },
+      "etiquetas": ["git", "github", "revision-de-codigo"],
+      "fuentes": [
+        {
+          "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "GitHub Docs: una pull request propone fusionar cambios y permite revisarlos y comentarlos antes del merge."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

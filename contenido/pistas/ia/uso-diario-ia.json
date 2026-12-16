@@ -248,6 +248,65 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "ia-uso-diario-ia-08",
+      "version": 1,
+      "pista": "ia",
+      "familia": "uso-diario-ia",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tienes que aprender una librería nueva y tienes un asistente de IA. ¿Cómo lo usas para aprender de verdad y no solo para salir del paso?",
+        "en": "You need to learn a new library and you have an AI assistant. How do you use it to actually learn, not just get by?"
+      },
+      "rubrica": {
+        "junior": [
+          "Distingue pedir explicaciones o conceptos de pedir que lo escriba todo",
+          "Da una forma concreta: preguntar por qué, escribirlo uno mismo, pedir que te corrija"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Cita evidencia o experiencia de que delegarlo todo deja menos aprendizaje"
+        ]
+      },
+      "respuestaModelo": "La uso como profesor, no como quien me hace el trabajo. Le pregunto por los conceptos y el porqué, intento escribir el código yo y le pido que me lo revise, o le pido que me explique el código que me da. Hay un estudio de Anthropic de enero de 2026 con desarrolladores aprendiendo una librería: los que pedían explicaciones y hacían preguntas de concepto sacaron un 65 % o más en el examen posterior, y los que se lo delegaban todo, menos del 40 %. Era una muestra pequeña, pero encaja con lo que se ve: si lo escribe la IA entero, al día siguiente no te acuerdas.",
+      "resumen": "Como profesor, no como quien hace el trabajo: preguntar el porqué, escribirlo tú y pedir revisión. En un estudio de Anthropic (2026), quien delegaba todo aprendió bastante menos.",
+      "test": {
+        "enunciado": "Según el estudio de Anthropic de 2026, ¿qué forma de usar la IA dejó más aprendizaje de una librería nueva?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Pedirle que escriba todo el código y luego leerlo por encima para entender cómo funcionaba",
+            "porque": "Delegar la escritura fue lo que peor resultado dio en el examen."
+          },
+          {
+            "texto": "No usar IA en absoluto",
+            "porque": "El estudio no concluye que haya que dejarla; importa cómo se usa."
+          },
+          {
+            "texto": "Usar varias IAs a la vez",
+            "porque": "El estudio no comparó herramientas, sino formas de usarlas."
+          },
+          {
+            "texto": "Hacer preguntas de concepto y pedir explicaciones",
+            "porque": "Ese grupo sacó un 65 % o más; el que delegaba todo, menos del 40 %."
+          }
+        ]
+      },
+      "etiquetas": ["ia", "aprendizaje"],
+      "fuentes": [
+        {
+          "url": "https://www.anthropic.com/research/AI-assistance-coding-skills",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "Anthropic, 29-01-2026: quien preguntaba conceptos o pedía explicaciones sacó 65 % o más; quien delegaba todo, menos del 40 %. Muestra pequeña y sin causalidad."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

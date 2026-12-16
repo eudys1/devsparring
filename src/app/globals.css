@@ -286,12 +286,14 @@ h3 {
   }
 
   /* Etiqueta de dato: versalita monoespaciada. Encabeza bloques de información */
+  /* Rótulo: texto en frase, no versalitas monoespaciadas. Las etiquetas en
+     mayúsculas con tracking son el tic más señalado de las webs hechas con IA
+     (skill frontend-design de Anthropic; Impeccable 3.5, 28-05-2026). */
   .rotulo {
-    font-family: var(--fuente-mono), ui-monospace, monospace;
-    font-size: 0.6875rem;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
-    color: var(--tinta-3);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--tinta-2);
   }
 }
 
@@ -640,18 +642,6 @@ select:not(:disabled) {
    =========================================================================== */
 
 @layer components {
-  /* El "no sea" del titular: una pegatina con borde, sombra dura y algo torcida */
-  .pegatina {
-    display: inline-block;
-    padding: 0 0.14em 0.06em;
-    border: 3px solid var(--ink);
-    border-radius: 12px;
-    background: var(--celeste);
-    color: var(--sobre-modo);
-    box-shadow: 5px 5px 0 var(--ink);
-    transform: rotate(-2deg);
-  }
-
   /* El mazo: tarjetas apiladas y algo giradas, con la franja de su modo */
   .mazo-carta {
     transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
@@ -710,15 +700,6 @@ select:not(:disabled) {
   /* Tarjeta que solo informa: se levanta al pasar el ratón para dar vida, pero
      no cambia el cursor ni se hunde al pulsar, porque no lleva a ningún sitio
      (13-10-2026). La sombra dura se reserva para lo que se pulsa. */
-  .tarjeta-viva {
-    cursor: default;
-    transition: transform 220ms var(--salida);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .tarjeta-viva:hover {
-      transform: translateY(-4px);
-    }
-  }
 }
 
 /* Entrada de cada pantalla de la app: los bloques de primer nivel de .pagina
@@ -848,11 +829,9 @@ select:not(:disabled) {
   .estampa {
     animation: none;
   }
-  .tarjeta-viva,
   .con-flecha .flecha {
     transition: none;
   }
-  .tarjeta-viva:hover,
   .con-flecha:hover .flecha {
     transform: none;
   }

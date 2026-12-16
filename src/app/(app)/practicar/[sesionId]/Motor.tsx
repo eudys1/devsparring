@@ -403,7 +403,7 @@ export function Motor({
             <span className="flex items-center gap-3">
               <span className="rounded-[8px] border-2 border-sobre-modo bg-white px-2 py-0.5 text-[0.8125rem] font-semibold">
                 {NOMBRE_MODO[sesion.modo].nombre}
-                {esRelampago ? ' · relámpago' : ''}
+                {esRelampago ? ', relámpago' : ''}
               </span>
               <span className="[--tinta-2:var(--sobre-modo)] [--linea:color-mix(in_oklab,var(--sobre-modo)_25%,transparent)]">
                 <Peso nivel={sesion.nivel} />
@@ -669,7 +669,7 @@ export function Motor({
                 >
                   {avance?.puntuacion !== undefined ? (
                     <strong className="tabular-nums text-tinta">
-                      Nota provisional {avance.puntuacion}/10 ·{' '}
+                      Nota provisional {avance.puntuacion}/10.{' '}
                     </strong>
                   ) : null}
                   {ETIQUETA_TRAMO[avance?.tramo ?? 'empezando']}…
@@ -823,7 +823,7 @@ export function Motor({
                   >
                     {new URL(f.url).hostname}
                   </a>{' '}
-                  · {f.fecha} · {f.tipo === 'leida' ? 'leída' : 'resumen'}
+                  ({f.tipo === 'leida' ? 'leída' : 'resumida'} el {f.fecha})
                 </li>
               ))}
             </ul>

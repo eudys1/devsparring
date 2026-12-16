@@ -151,7 +151,7 @@ export function ConfigurarSesion({
                     {NOMBRE_MODO[m].frase}
                   </span>
                   <span className="tabular mt-auto pt-3 font-mono text-[0.75rem] text-tinta-3">
-                    {NOMBRE_MODO[m].minutos} · {vacio ? 'sin preguntas' : `${n} preg.`}
+                    {NOMBRE_MODO[m].minutos}, {vacio ? 'sin preguntas' : `${n} preguntas`}
                   </span>
                 </button>
               </li>
@@ -242,8 +242,7 @@ export function ConfigurarSesion({
               disponibles
               {totalVencidas > 0 ? (
                 <>
-                  {' '}
-                  · <span className="tabular">{totalVencidas}</span> pendientes de repaso van
+                  ; las <span className="tabular">{totalVencidas}</span> pendientes de repaso van
                   primero
                 </>
               ) : null}

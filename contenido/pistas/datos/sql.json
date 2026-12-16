@@ -239,6 +239,295 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "datos-sql-06",
+      "version": 1,
+      "pista": "datos",
+      "familia": "sql",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué es una clave primaria y qué es una clave foránea?",
+        "en": "What is a primary key and what is a foreign key?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que la primaria identifica cada fila: única y no nula",
+          "Dice que la foránea apunta a la primaria de otra tabla y la base impide valores que no existan"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Menciona qué pasa al borrar la fila referenciada (restricción o cascada)"
+        ]
+      },
+      "respuestaModelo": "La clave primaria es la columna, o columnas, que identifica cada fila de una tabla: no se puede repetir y no puede ser nula, como el `id` de `clientes`. La clave foránea es una columna que apunta a la clave primaria de otra tabla, como `pedidos.cliente_id` apuntando a `clientes.id`. Con ella, la base de datos no te deja guardar un pedido de un cliente que no existe; a eso se le llama integridad referencial. Y te obliga a decidir qué pasa si borras un cliente con pedidos: impedirlo o borrar también los pedidos.",
+      "resumen": "Primaria: identifica cada fila, única y no nula. Foránea: apunta a la primaria de otra tabla y la base no deja guardar valores que no existan.",
+      "test": {
+        "enunciado": "Intentas insertar un pedido con `cliente_id = 999` y no existe ningún cliente 999. Hay una clave foránea. ¿Qué pasa?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "Se inserta igual y la base crea un cliente vacío con el id 999 para que la relación cuadre",
+            "porque": "La base nunca inventa filas; rechaza el insert."
+          },
+          {
+            "texto": "La base de datos rechaza el insert, porque la clave foránea exige que el cliente exista",
+            "porque": "Eso es la integridad referencial que da la clave foránea."
+          },
+          {
+            "texto": "Se inserta con `cliente_id` a null",
+            "porque": "No cambia tu valor por null; da error."
+          },
+          {
+            "texto": "Se inserta y solo falla al hacer un JOIN",
+            "porque": "Con clave foránea, el fallo es en el momento del insert."
+          }
+        ]
+      },
+      "etiquetas": ["sql", "claves", "integridad"],
+      "fuentes": [
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "PostgreSQL: clave primaria única y no nula; clave foránea con integridad referencial; restricción UNIQUE."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "datos-sql-07",
+      "version": 1,
+      "pista": "datos",
+      "familia": "sql",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Cómo te aseguras de que no haya dos usuarios con el mismo email? ¿Basta con comprobarlo en el código antes de insertar?",
+        "en": "How do you make sure no two users share the same email? Is checking in code before inserting enough?"
+      },
+      "rubrica": {
+        "junior": [
+          "Propone una restricción UNIQUE en la columna",
+          "Explica que comprobarlo solo en el código falla con dos peticiones a la vez"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice que el código captura el error de duplicado y responde con un mensaje claro"
+        ]
+      },
+      "respuestaModelo": "Con una restricción `UNIQUE` en la columna email, en la propia base de datos. Comprobarlo solo en el código, con un \"busco si existe y si no, inserto\", no basta: si llegan dos registros con el mismo email casi a la vez, los dos buscan, ninguno encuentra nada y los dos insertan. La restricción la hace cumplir la base, así que el segundo insert falla. Puedo comprobar también en el código para dar un mensaje amable antes, pero la garantía es la restricción, y el código tiene que capturar ese error de duplicado y responder algo claro.",
+      "resumen": "Con una restricción `UNIQUE` en la base. Comprobarlo solo en el código falla si llegan dos peticiones a la vez: las dos ven que no existe y las dos insertan.",
+      "test": {
+        "enunciado": "Tu código hace \"si no existe el email, inserto\". Llegan dos registros con el mismo email a la vez. ¿Qué puede pasar sin restricción UNIQUE?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "Nada malo: la base de datos atiende las peticiones de una en una y la segunda siempre verá la primera",
+            "porque": "Las peticiones se atienden a la vez; sin restricción nada lo impide."
+          },
+          {
+            "texto": "Que la base borre el más antiguo",
+            "porque": "Una base de datos no borra filas por su cuenta."
+          },
+          {
+            "texto": "Que se guarden los dos: cada petición busca, no ve al otro todavía y los dos insertan",
+            "porque": "La comprobación y el insert no son un paso único; la restricción sí lo garantiza."
+          },
+          {
+            "texto": "Que el servidor se caiga",
+            "porque": "No se cae nada: simplemente quedan dos filas con el mismo email."
+          }
+        ]
+      },
+      "etiquetas": ["sql", "restricciones", "concurrencia"],
+      "fuentes": [
+        {
+          "url": "https://www.postgresql.org/docs/current/ddl-constraints.html",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "PostgreSQL: clave primaria única y no nula; clave foránea con integridad referencial; restricción UNIQUE."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "datos-sql-08",
+      "version": 1,
+      "pista": "datos",
+      "familia": "sql",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre `COUNT(*)` y `COUNT(telefono)`?",
+        "en": "What is the difference between COUNT(*) and COUNT(phone)?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que COUNT(*) cuenta todas las filas",
+          "Dice que COUNT(columna) solo cuenta las filas donde esa columna no es NULL"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Pone un ejemplo de informe donde la diferencia da un número equivocado"
+        ]
+      },
+      "respuestaModelo": "`COUNT(*)` cuenta filas, todas, tengan lo que tengan. `COUNT(telefono)` cuenta solo las filas en las que `telefono` no es NULL. Si tienes 100 clientes y 30 no han dejado teléfono, `COUNT(*)` da 100 y `COUNT(telefono)` da 70. No es un detalle: si alguien quiere saber cuántos clientes hay y cuentas por una columna que admite nulos, el informe sale con un número más bajo del real y nadie se da cuenta.",
+      "resumen": "`COUNT(*)` cuenta todas las filas. `COUNT(telefono)` solo las que tienen teléfono (no NULL): con 100 clientes y 30 sin teléfono, 100 frente a 70.",
+      "test": {
+        "enunciado": "Hay 100 clientes y 30 tienen `telefono` a NULL. ¿Qué devuelve `SELECT COUNT(telefono) FROM clientes`?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "100, porque `COUNT` cuenta siempre todas las filas de la tabla sin importar la columna",
+            "porque": "Eso es COUNT(*); con una columna, los NULL no cuentan."
+          },
+          {
+            "texto": "30",
+            "porque": "Esas son las que no tienen teléfono, justo las que no se cuentan."
+          },
+          {
+            "texto": "NULL",
+            "porque": "COUNT siempre devuelve un número, como mínimo 0."
+          },
+          {
+            "texto": "70",
+            "porque": "COUNT con una columna se salta las filas donde esa columna es NULL."
+          }
+        ]
+      },
+      "etiquetas": ["sql", "agregados", "null"],
+      "fuentes": [
+        {
+          "url": "https://www.postgresql.org/docs/current/functions-aggregate.html",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "PostgreSQL: count(*) cuenta filas; count(expresión) cuenta las filas donde no es null."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "datos-sql-09",
+      "version": 1,
+      "pista": "datos",
+      "familia": "sql",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Por qué `WHERE fecha_baja = NULL` no devuelve ninguna fila? ¿Cómo se escribe bien?",
+        "en": "Why does WHERE end_date = NULL return no rows, and how do you write it correctly?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que cualquier comparación con NULL da NULL, no verdadero",
+          "Usa IS NULL o IS NOT NULL"
+        ],
+        "senior": ["Lo anterior", "Explica que NULL significa valor desconocido"]
+      },
+      "respuestaModelo": "En SQL, NULL quiere decir \"valor desconocido\", y comparar algo con un desconocido da otro desconocido: `fecha_baja = NULL` no da verdadero ni falso, da NULL. El WHERE solo se queda con las filas donde la condición es verdadera, así que no sale ninguna, ni siquiera las que tienen la fecha vacía. Para preguntar por nulos hay operadores propios: `WHERE fecha_baja IS NULL` para los que siguen activos, e `IS NOT NULL` para los que se han dado de baja.",
+      "resumen": "Comparar con NULL da NULL, no verdadero, y el WHERE descarta la fila. Se escribe `IS NULL` o `IS NOT NULL`.",
+      "test": {
+        "enunciado": "Quieres los clientes que no tienen `fecha_baja`. ¿Qué condición usas?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "`WHERE fecha_baja IS NULL`",
+            "porque": "IS NULL es el operador para preguntar si un valor es nulo."
+          },
+          {
+            "texto": "`WHERE fecha_baja = NULL`, que es la forma estándar de comparar en SQL con cualquier valor",
+            "porque": "Comparar con = NULL da NULL y no devuelve ninguna fila."
+          },
+          {
+            "texto": "`WHERE fecha_baja = ''`",
+            "porque": "Un texto vacío no es lo mismo que NULL."
+          },
+          {
+            "texto": "`WHERE fecha_baja = 0`",
+            "porque": "Una fecha nula no es el número 0."
+          }
+        ]
+      },
+      "etiquetas": ["sql", "null"],
+      "fuentes": [
+        {
+          "url": "https://www.postgresql.org/docs/current/functions-comparison.html",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "PostgreSQL: 7 = NULL da null; usar IS NULL o IS NOT NULL."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "datos-sql-10",
+      "version": 1,
+      "pista": "datos",
+      "familia": "sql",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre `DELETE FROM tabla` y `TRUNCATE tabla`?",
+        "en": "What is the difference between DELETE FROM table and TRUNCATE table?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que DELETE puede llevar WHERE y borra fila a fila",
+          "Dice que TRUNCATE vacía la tabla entera y es más rápido"
+        ],
+        "senior": ["Lo anterior", "Menciona el cuidado con tablas relacionadas por claves foráneas"]
+      },
+      "respuestaModelo": "`DELETE` borra filas y admite `WHERE`, así que puedes borrar solo las que quieras; sin WHERE las borra todas, pero recorriendo la tabla. `TRUNCATE` vacía la tabla entera de golpe, sin WHERE posible, y es mucho más rápido en tablas grandes porque no recorre las filas una a una. La tabla sigue existiendo con su estructura; para eliminarla del todo está `DROP TABLE`. Con tablas relacionadas por claves foráneas hay que ir con cuidado, porque vaciar una puede arrastrar o bloquear a las otras.",
+      "resumen": "`DELETE` borra filas y admite WHERE. `TRUNCATE` vacía la tabla entera de golpe, más rápido, sin WHERE. La tabla sigue existiendo en los dos casos.",
+      "test": {
+        "enunciado": "Quieres borrar solo los pedidos cancelados de hace más de un año. ¿Qué usas?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "`TRUNCATE pedidos`, que es más rápido y borra solo las filas que ya no sirven",
+            "porque": "TRUNCATE no elige filas: vacía la tabla entera."
+          },
+          {
+            "texto": "`DELETE` con un `WHERE` que filtre los cancelados de hace más de un año",
+            "porque": "TRUNCATE no admite condición: vaciaría la tabla entera."
+          },
+          {
+            "texto": "`DROP TABLE pedidos`",
+            "porque": "DROP elimina la tabla completa, estructura incluida."
+          },
+          {
+            "texto": "`UPDATE pedidos SET estado = NULL`",
+            "porque": "Eso cambia un dato de todas las filas; no borra nada."
+          }
+        ]
+      },
+      "etiquetas": ["sql", "borrado"],
+      "fuentes": [
+        {
+          "url": "https://www.postgresql.org/docs/current/sql-truncate.html",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "PostgreSQL: TRUNCATE quita todas las filas rápido, más que un DELETE sin WHERE, porque no recorre la tabla."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

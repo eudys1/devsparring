@@ -100,6 +100,24 @@ test('una sesión se responde, se autoevalúa por criterios y se puede dejar a m
   await expect(page.getByLabel(/Asalto 2 de/)).toBeVisible();
 });
 
+// Solo lectura: ponerse a prueba escribe sesiones.familias, que no existe en
+// producción hasta que el workflow aplique la migración desde_cero.
+test('desde cero recomienda un tramo y cada tramo se lee antes de probarse', async ({ page }) => {
+  await page.goto('/desde-cero');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Desde cero');
+  await expect(page.locator('[aria-current="step"]')).toHaveCount(1);
+  await expect(page.locator('[data-prueba="probar-tramo"]')).toHaveCount(1);
+  await capturar(page, 'desde-cero');
+
+  await page.goto('/desde-cero/react-base');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('React: componentes y estado');
+  const primera = page.locator('details').first();
+  await primera.locator('summary').click();
+  await expect(primera.getByText('La idea')).toBeVisible();
+  await expect(page.locator('[data-prueba="probar-tramo"]').first()).toBeVisible();
+  await capturar(page, 'desde-cero-tramo');
+});
+
 test('la cuenta nombra los modelos y el tema se cambia con un interruptor', async ({ page }) => {
   await page.goto('/cuenta');
   await expect(page.getByLabel('Modelo')).toContainText('Claude Sonnet 5');

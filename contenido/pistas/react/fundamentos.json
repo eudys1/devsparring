@@ -1,0 +1,467 @@
+{
+  "pista": "react",
+  "familia": "fundamentos",
+  "preguntas": [
+    {
+      "id": "react-fundamentos-01",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué es JSX? ¿Qué reglas tiene que no tiene el HTML normal?",
+        "en": "What is JSX and what rules does it have that plain HTML does not?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que es una forma de escribir marcado dentro de JavaScript que se convierte en JavaScript",
+          "Nombra al menos dos reglas: una sola raíz, className, cerrar todas las etiquetas"
+        ],
+        "senior": ["Lo anterior", "Explica que puedes meter expresiones JavaScript con llaves"]
+      },
+      "respuestaModelo": "JSX es una extensión de JavaScript que te deja escribir algo parecido a HTML dentro de tu código; antes de llegar al navegador se convierte en objetos JavaScript normales. Se parece al HTML pero es más estricto: un componente devuelve un solo elemento raíz (si necesitas varios, los envuelves en un fragmento `<>...</>`), todas las etiquetas se cierran, también `<img />`, y los atributos van en camelCase, como `className` en vez de `class`. Entre llaves puedes meter cualquier expresión JavaScript, por ejemplo `{usuario.nombre}`.",
+      "resumen": "Marcado dentro de JavaScript que se convierte en objetos JS. Reglas: una sola raíz (o fragmento), todo cerrado (`<img />`), `className`, y llaves para meter expresiones.",
+      "test": {
+        "enunciado": "Tu componente devuelve `<h1>Hola</h1><p>Bienvenido</p>` y da error. ¿Por qué?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "Porque en JSX los textos tienen que ir siempre entre llaves y comillas, como `{\"Hola\"}`",
+            "porque": "El texto suelto dentro de una etiqueta es válido en JSX."
+          },
+          {
+            "texto": "Porque `<h1>` no existe en React y hay que usar un componente `<Title>`",
+            "porque": "Las etiquetas HTML normales se usan tal cual en JSX."
+          },
+          {
+            "texto": "Un componente tiene que devolver un solo elemento raíz; se arregla envolviendo los dos en `<>...</>`",
+            "porque": "JSX exige una sola raíz; el fragmento agrupa sin añadir nodos al DOM."
+          },
+          {
+            "texto": "Porque falta importar el HTML con `import html from \"react\"` al principio del fichero",
+            "porque": "No existe ese import; el error viene de tener dos raíces."
+          }
+        ]
+      },
+      "etiquetas": ["react", "jsx"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/writing-markup-with-jsx",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: una sola raíz (o fragmento), className, todas las etiquetas cerradas; JSX se convierte en objetos JavaScript."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-02",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué son las props de un componente? ¿Puede un componente cambiar las props que recibe?",
+        "en": "What are props and can a component change the props it receives?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que son los datos que el padre pasa al hijo",
+          "Sabe que son de solo lectura: el hijo no las cambia"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica qué haces si el hijo necesita cambiar algo (estado en el padre y una función por props)",
+          "Menciona children"
+        ]
+      },
+      "respuestaModelo": "Las props son los datos que un componente padre le pasa a un hijo, como los argumentos de una función: `<Avatar nombre=\"Ana\" tamano={40} />`. Para el hijo son de solo lectura; no las cambia nunca. Si el hijo necesita que algo cambie, el dato vive como estado en el padre, y el padre le pasa también una función para pedir el cambio, como `onCambiar`. Hay una prop especial, `children`, que es lo que metes entre las etiquetas de apertura y cierre del componente.",
+      "resumen": "Los datos que el padre pasa al hijo, como argumentos. Son de solo lectura: si algo tiene que cambiar, el estado está en el padre y baja una función por props.",
+      "test": {
+        "enunciado": "Dentro de `<Contador valor={5} />` escribes `props.valor = props.valor + 1` al pulsar un botón. ¿Qué pasa?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "Funciona bien: el contador pasa a 6 y el padre recibe el valor nuevo de forma automática",
+            "porque": "Las props no suben al padre; los datos van de padre a hijo."
+          },
+          {
+            "texto": "React lanza un error de compilación porque las props se declaran con const",
+            "porque": "No es un error de compilación; es un fallo de diseño que React no detecta así."
+          },
+          {
+            "texto": "Funciona, pero solo en modo desarrollo",
+            "porque": "No funciona en ningún modo: cambiar props no provoca un render nuevo."
+          },
+          {
+            "texto": "Está mal: las props son de solo lectura y cambiarlas no pide un render; el valor debería ser estado",
+            "porque": "React no se entera de esa asignación; los cambios van por estado."
+          }
+        ]
+      },
+      "etiquetas": ["react", "props"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/passing-props-to-a-component",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: las props las pasa el padre y son de solo lectura; el JSX anidado llega en children."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-03",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Por qué en React usas `useState` y no una variable normal para guardar, por ejemplo, un contador?",
+        "en": "Why do you use useState instead of a plain variable to store something like a counter?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que una variable local se reinicia en cada render",
+          "Dice que cambiarla no hace que React vuelva a pintar; el setter sí"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que el estado es propio de cada instancia del componente"
+        ]
+      },
+      "respuestaModelo": "Por dos motivos. Una variable normal dentro del componente se vuelve a crear en cada render, así que vuelve a su valor inicial cada vez que React pinta. Y aunque la cambies, React no se entera, así que la pantalla no se actualiza. `useState` resuelve las dos cosas: React guarda el valor entre renders, y al llamar al setter, como `setContador(contador + 1)`, le pides a React que vuelva a renderizar el componente con el valor nuevo.",
+      "resumen": "Una variable normal se reinicia en cada render y cambiarla no repinta nada. El estado se conserva entre renders y su setter pide un render nuevo.",
+      "test": {
+        "enunciado": "Tienes `let clics = 0` en tu componente y un botón que hace `clics++`. ¿Qué ves al pulsarlo?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "La pantalla sigue en 0: cambiar la variable no pide un render nuevo",
+            "porque": "React solo vuelve a pintar cuando cambia el estado; una variable local no cuenta."
+          },
+          {
+            "texto": "El número sube de uno en uno, igual que con `useState`, pero un poco más rápido",
+            "porque": "La variable cambia en memoria, pero React no vuelve a pintar."
+          },
+          {
+            "texto": "Un error de React diciendo que las variables con let no se pueden usar en un componente",
+            "porque": "Usar let es válido; simplemente no sirve para guardar estado."
+          },
+          {
+            "texto": "Sube solo la primera vez y luego se queda parado",
+            "porque": "No llega a verse ningún cambio, ni siquiera el primero."
+          }
+        ]
+      },
+      "etiquetas": ["react", "estado", "usestate"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/state-a-components-memory",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: el estado se conserva entre renders y el setter pide un render nuevo; una variable local no."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-04",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre escribir `onClick={guardar}` y `onClick={guardar()}`?",
+        "en": "What is the difference between onClick={save} and onClick={save()}?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que la primera pasa la función y la segunda la ejecuta al renderizar",
+          "Sabe cómo pasar un argumento (función flecha)"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica el bucle que puede provocar si la función cambia el estado"
+        ]
+      },
+      "respuestaModelo": "Con `onClick={guardar}` le pasas la función a React y React la llama cuando el usuario hace clic, que es lo que quieres. Con `onClick={guardar()}` la estás llamando tú en ese momento, durante el render, y lo que le pasas a onClick es lo que devuelva. Si encima `guardar` cambia el estado, provocas un render nuevo, que la vuelve a llamar, y entras en un bucle. Si necesitas pasarle un argumento, la envuelves: `onClick={() => guardar(id)}`.",
+      "resumen": "`onClick={guardar}` pasa la función y se llama al hacer clic. `onClick={guardar()}` la ejecuta durante el render. Con argumentos: `onClick={() => guardar(id)}`.",
+      "test": {
+        "enunciado": "Escribes `<button onClick={borrar(id)}>Borrar</button>`. ¿Qué pasa?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "Funciona bien: React detecta los paréntesis y espera al clic para llamar a la función",
+            "porque": "React no interpreta nada: los paréntesis la ejecutan en el acto."
+          },
+          {
+            "texto": "`borrar` se ejecuta al renderizar, sin que nadie pulse; lo correcto es `onClick={() => borrar(id)}`",
+            "porque": "Con paréntesis la llamas tú durante el render en vez de pasar la función."
+          },
+          {
+            "texto": "El botón se queda deshabilitado hasta que `id` tenga un valor",
+            "porque": "No hay nada de deshabilitar; la función simplemente se ejecuta al renderizar."
+          },
+          {
+            "texto": "Error de sintaxis de JSX",
+            "porque": "Es sintaxis válida; el problema es de comportamiento."
+          }
+        ]
+      },
+      "etiquetas": ["react", "eventos"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/responding-to-events",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: se pasa onClick={handleClick}; onClick={handleClick()} la ejecuta durante el render."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-05",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Escribes `{mensajes.length && <Aviso />}` y, cuando no hay mensajes, en pantalla aparece un 0. ¿Por qué pasa y cómo lo arreglas?",
+        "en": "You write {messages.length && <Notice />} and a 0 shows up when there are no messages. Why, and how do you fix it?"
+      },
+      "rubrica": {
+        "junior": [
+          "Explica que && devuelve el 0 y React pinta los números",
+          "Lo arregla con una comparación (length > 0) o un ternario"
+        ],
+        "senior": ["Lo anterior", "Explica que false, null y undefined no se pintan pero 0 sí"]
+      },
+      "respuestaModelo": "El `&&` de JavaScript devuelve el valor de la izquierda cuando es falso. Si `mensajes.length` es 0, la expresión entera vale 0, y React pinta los números, así que ves un 0 suelto. Con `false`, `null` o `undefined` no pasa, porque React no pinta esos valores. Se arregla poniendo a la izquierda algo que sea booleano de verdad: `{mensajes.length > 0 && <Aviso />}`, o con un ternario: `{mensajes.length ? <Aviso /> : null}`.",
+      "resumen": "`&&` devuelve el 0 de la izquierda y React pinta números. Usa una comparación: `{mensajes.length > 0 && <Aviso />}`.",
+      "test": {
+        "enunciado": "¿Cuál de estas líneas muestra `<Aviso />` solo si hay mensajes, sin pintar nada raro cuando no hay?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "`{mensajes.length && <Aviso />}`, porque 0 es falso y React no pinta nada cuando la condición es falsa",
+            "porque": "Es justo la que pinta el 0: && devuelve el número tal cual."
+          },
+          {
+            "texto": "`{mensajes && <Aviso />}`",
+            "porque": "Un array vacío es verdadero en JavaScript, así que el aviso saldría siempre."
+          },
+          {
+            "texto": "`{mensajes.length > 0 && <Aviso />}`",
+            "porque": "La comparación da true o false, y React no pinta false."
+          },
+          {
+            "texto": "`{<Aviso /> && mensajes.length}`",
+            "porque": "Al revés, pinta el número de mensajes en vez del aviso."
+          }
+        ]
+      },
+      "etiquetas": ["react", "renderizado-condicional"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/conditional-rendering",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: con un número a la izquierda de && se pinta 0; usar una comparación como count > 0."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-06",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Cómo añades un elemento a un array que tienes en el estado de React? ¿Por qué no vale hacer `push`?",
+        "en": "How do you add an item to an array in React state, and why is push not OK?"
+      },
+      "rubrica": {
+        "junior": [
+          "Crea un array nuevo (spread, concat) en vez de modificar el que hay",
+          "Dice que con push React no ve el cambio"
+        ],
+        "senior": ["Lo anterior", "Sabe quitar (filter) y cambiar (map) elementos sin mutar"]
+      },
+      "respuestaModelo": "Creo un array nuevo y se lo paso al setter: `setTareas([...tareas, nueva])`. El `push` modifica el array que ya está en el estado, y React compara si le has dado un array distinto; como sigue siendo el mismo, puede no volver a pintar, o pintar mal. Para el resto de cambios se hace igual: para quitar, `filter`, que devuelve un array nuevo sin ese elemento, y para cambiar uno, `map`, devolviendo una copia del elemento modificado.",
+      "resumen": "Se crea un array nuevo: `setTareas([...tareas, nueva])`. Nada de push o splice; para quitar, filter; para cambiar, map.",
+      "test": {
+        "enunciado": "¿Cómo quitas la tarea con `id === 3` del estado `tareas`?",
+        "correcta": 3,
+        "opciones": [
+          {
+            "texto": "`tareas.splice(indice, 1)` y después `setTareas(tareas)` para que React se entere del cambio",
+            "porque": "splice modifica el array del estado y le pasas el mismo array: React puede no ver el cambio."
+          },
+          {
+            "texto": "`delete tareas[indice]`",
+            "porque": "Deja un hueco en el array y además lo modifica directamente."
+          },
+          {
+            "texto": "`tareas.pop()`",
+            "porque": "pop quita el último, no el de id 3, y también modifica el array."
+          },
+          {
+            "texto": "`setTareas(tareas.filter((t) => t.id !== 3))`",
+            "porque": "filter devuelve un array nuevo sin esa tarea, sin tocar el original."
+          }
+        ]
+      },
+      "etiquetas": ["react", "estado", "inmutabilidad"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/updating-arrays-in-state",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: los arrays del estado se tratan como de solo lectura; nada de push o splice, sí spread, filter o map."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-07",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Llamas a `setContador(contador + 1)` tres veces seguidas en el mismo clic. ¿Cuánto sube el contador y por qué?",
+        "en": "You call setCount(count + 1) three times in the same click. How much does it go up, and why?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que sube 1, no 3",
+          "Explica que las tres llamadas usan el mismo valor del render actual y da la forma con función"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que React agrupa las actualizaciones y las aplica en el siguiente render"
+        ]
+      },
+      "respuestaModelo": "Sube solo 1. Dentro de ese render, `contador` vale lo mismo en las tres líneas, por ejemplo 0, así que las tres le piden a React \"ponlo a 1\". El setter no cambia la variable al momento: React guarda la petición y aplica los cambios en el siguiente render. Si quieres que cada llamada parta del valor anterior, pasas una función: `setContador((c) => c + 1)` tres veces sí suma 3, porque React encadena las funciones una detrás de otra.",
+      "resumen": "Sube 1: las tres llamadas leen el mismo valor de este render. Con `setContador((c) => c + 1)` se encadenan y suma 3.",
+      "test": {
+        "enunciado": "El contador vale 0. En un clic ejecutas `setContador(contador + 1)` tres veces. ¿Qué valor muestra después?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "1, porque las tres llamadas leen el mismo `contador` del render actual",
+            "porque": "Cada llamada pide 0 + 1; para sumar 3 hay que usar la forma con función."
+          },
+          {
+            "texto": "3, porque cada llamada al setter actualiza la variable antes de que se ejecute la siguiente línea",
+            "porque": "El setter no cambia la variable en el acto; el valor nuevo llega en el siguiente render."
+          },
+          {
+            "texto": "0, porque React descarta las llamadas que se repiten en el mismo evento",
+            "porque": "React no las descarta; simplemente las tres piden lo mismo."
+          },
+          {
+            "texto": "Depende del navegador",
+            "porque": "Es un comportamiento de React, igual en todos los navegadores."
+          }
+        ]
+      },
+      "etiquetas": ["react", "estado", "usestate"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/queueing-a-series-of-state-updates",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: tres setNumber(number + 1) suman 1; con setNumber(n => n + 1) suman 3."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-fundamentos-08",
+      "version": 1,
+      "pista": "react",
+      "familia": "fundamentos",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué es un input controlado en React? ¿Qué pasa si le pones `value` pero no `onChange`?",
+        "en": "What is a controlled input in React, and what happens with value but no onChange?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que el valor del input sale del estado y se actualiza con onChange",
+          "Sabe que sin onChange el campo no deja escribir"
+        ],
+        "senior": ["Lo anterior", "Menciona la alternativa: defaultValue o un input no controlado"]
+      },
+      "respuestaModelo": "Un input controlado es el que muestra lo que dice tu estado: `value={nombre}` y `onChange={(e) => setNombre(e.target.value)}`. Cada tecla dispara onChange, actualizas el estado y React pinta el input con el valor nuevo. Así siempre tienes el valor a mano, para validar mientras se escribe o para enviarlo. Si pones `value` sin `onChange`, el campo queda de solo lectura: escribes y no cambia nada, porque nadie actualiza el estado, y React te avisa en la consola. Si solo quieres un valor inicial, se usa `defaultValue`.",
+      "resumen": "El input muestra lo que dice tu estado (`value`) y cada tecla lo actualiza (`onChange`). Con value y sin onChange queda de solo lectura.",
+      "test": {
+        "enunciado": "Pones `<input value={email} />` sin nada más e intentas escribir. ¿Qué pasa?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "Escribes con normalidad y React guarda lo que escribes en la variable `email` automáticamente",
+            "porque": "React no actualiza tu estado solo; eso lo hace tu onChange."
+          },
+          {
+            "texto": "No puedes escribir: el campo muestra siempre `email` y React avisa en la consola de que falta onChange",
+            "porque": "Sin onChange nadie actualiza el estado, así que el valor no cambia."
+          },
+          {
+            "texto": "El input no aparece en pantalla",
+            "porque": "Aparece, pero no deja cambiar su valor."
+          },
+          {
+            "texto": "Funciona, pero solo pierde el valor al recargar",
+            "porque": "No llega a funcionar: cada tecla se ignora."
+          }
+        ]
+      },
+      "etiquetas": ["react", "formularios"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/reference/react-dom/components/input",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: un input controlado necesita value y onChange; con value y sin onChange queda de solo lectura."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    }
+  ]
+}

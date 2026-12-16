@@ -22,7 +22,7 @@ export function TipoTest({
   return (
     <div>
       <p className="rotulo mb-2">
-        {respondida ? 'Por qué vale o no cada una' : 'Elige una · A a D'}
+        {respondida ? 'Por qué vale o no cada una' : 'Elige una, de la A a la D'}
       </p>
       <ol className="grid gap-2.5">
         {test.opciones.map((o, i) => {

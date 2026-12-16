@@ -58,6 +58,8 @@ export type CriteriosSesion = {
   pista?: Pista;
   // Tu stack: sin pista concreta, la sesión sale solo de estas. Vacío = todas.
   pistas?: Pista[];
+  // Un tramo de ruta: solo estas familias, como "pista/familia".
+  familias?: string[];
   cantidad: number;
   semilla: number;
   // Ids que deben ir primero (por ejemplo, las que el repaso espaciado marca como vencidas).
@@ -70,6 +72,10 @@ export function seleccionar(preguntas: Pregunta[], c: CriteriosSesion): Pregunta
   else if (c.pistas?.length) {
     const del = new Set(c.pistas);
     candidatas = candidatas.filter((p) => del.has(p.pista));
+  }
+  if (c.familias?.length) {
+    const del = new Set(c.familias);
+    candidatas = candidatas.filter((p) => del.has(`${p.pista}/${p.familia}`));
   }
   const prioridad = new Set(c.prioritarias ?? []);
   const primero = candidatas.filter((p) => prioridad.has(p.id));

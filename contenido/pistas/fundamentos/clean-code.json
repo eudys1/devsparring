@@ -68,7 +68,7 @@
       "familia": "clean-code",
       "tipo": "fundamento",
       "modos": ["flash", "verbal"],
-      "nivelMinimo": "mid",
+      "nivelMinimo": "junior",
       "frecuencia": "media",
       "texto": {
         "es": "¿Qué significan DRY, KISS y YAGNI? ¿Me pones un ejemplo de cuando aplicar DRY demasiado pronto sale caro?",

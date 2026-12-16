@@ -43,7 +43,10 @@
             "texto": "DELETE",
             "porque": "Es idempotente: tras borrarlo, repetir la petición deja el mismo estado (ya no existe)."
           },
-          { "texto": "GET", "porque": "Solo lee, así que es idempotente y además seguro." }
+          {
+            "texto": "GET",
+            "porque": "Solo lee, así que es idempotente y además seguro."
+          }
         ]
       },
       "etiquetas": ["http", "metodos", "idempotencia"],
@@ -171,6 +174,121 @@
           "fecha": "2026-09-14",
           "tipo": "resumen",
           "nota": "Patrón estándar de HTTP caching (MDN/RFC 9111), tratado como conocimiento consolidado en el informe fuente."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-http-04",
+      "version": 1,
+      "pista": "web",
+      "familia": "http",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "Tu API crea un pedido con `POST /pedidos`. ¿Qué código de estado devuelves y qué más le das al cliente?",
+        "en": "Your API creates an order with POST /orders. What status code do you return and what else do you send back?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice 201 Created",
+          "Menciona devolver dónde está el recurso nuevo (cabecera Location o el propio recurso en el cuerpo)"
+        ],
+        "senior": ["Lo anterior", "Explica por qué 200 funciona pero comunica menos"]
+      },
+      "respuestaModelo": "Devuelvo 201 Created, que es el código que dice exactamente que se ha creado algo. Además le digo al cliente dónde está: la cabecera `Location` con la URL del pedido nuevo, por ejemplo `/pedidos/123`, y normalmente el pedido creado en el cuerpo, para que no tenga que pedirlo otra vez. Un 200 también funcionaría, pero comunica menos: con 201 el cliente sabe sin leer el cuerpo que se ha creado un recurso.",
+      "resumen": "201 Created, con la cabecera `Location` apuntando al recurso nuevo y normalmente el recurso en el cuerpo.",
+      "test": {
+        "enunciado": "`POST /pedidos` ha creado el pedido 123 sin problemas. ¿Qué respondes?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "201 Created, con `Location: /pedidos/123` y el pedido en el cuerpo",
+            "porque": "201 dice que se creó un recurso y Location dice dónde encontrarlo."
+          },
+          {
+            "texto": "204 No Content, porque el cliente ya sabe lo que ha enviado y no hace falta devolverle nada más",
+            "porque": "204 es para éxito sin cuerpo; aquí el cliente necesita saber al menos el id o la URL nueva."
+          },
+          {
+            "texto": "302 Found, redirigiendo al listado de pedidos",
+            "porque": "Una redirección es para navegadores y páginas, no para contestar a una API que crea algo."
+          },
+          {
+            "texto": "202 Accepted",
+            "porque": "202 es para cuando aceptas la petición pero aún no la has procesado; aquí ya está creado."
+          }
+        ]
+      },
+      "etiquetas": ["http", "codigos-de-estado", "rest"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/201",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: 201 indica que la petición creó un recurso, accesible en la URL o en la cabecera Location."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "web-http-05",
+      "version": 1,
+      "pista": "web",
+      "familia": "http",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué diferencia hay entre los códigos de estado 4xx y 5xx? Pon un ejemplo de cada uno.",
+        "en": "What is the difference between 4xx and 5xx status codes? Give an example of each."
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que 4xx es un error de la petición (del cliente) y 5xx un fallo del servidor",
+          "Da un ejemplo correcto de cada grupo"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica qué hace distinto el cliente con cada uno (corregir la petición o reintentar)"
+        ]
+      },
+      "respuestaModelo": "Los 4xx dicen que el problema está en la petición: el cliente ha pedido algo que no existe (404), le faltan datos o vienen mal (400) o no tiene permiso (401, 403). Repetir lo mismo no va a funcionar; hay que cambiar la petición. Los 5xx dicen que la petición era válida pero el servidor ha fallado: un error no controlado (500) o un servicio caído detrás (503). Ahí la culpa no es del cliente y reintentar más tarde sí puede funcionar.",
+      "resumen": "4xx: la petición está mal (400, 404, 403) y repetirla no sirve. 5xx: falla el servidor (500, 503) y reintentar más tarde puede funcionar.",
+      "test": {
+        "enunciado": "Un usuario envía un formulario sin el campo email, que es obligatorio. ¿De qué grupo es el código que devuelves?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "5xx, por ejemplo 500, porque el servidor no ha podido guardar el registro en la base de datos",
+            "porque": "El servidor no ha fallado: ha detectado bien que faltaba un dato."
+          },
+          {
+            "texto": "4xx, por ejemplo 400: la petición viene incompleta y es el cliente quien tiene que corregirla",
+            "porque": "El fallo está en lo que se ha enviado, no en el servidor."
+          },
+          {
+            "texto": "2xx, devolviendo 200 con un mensaje de error en el cuerpo",
+            "porque": "Un 200 con error dentro engaña a cualquier cliente que mire el código."
+          },
+          {
+            "texto": "3xx, redirigiendo de vuelta al formulario",
+            "porque": "En una API eso no se hace; se devuelve un error que diga qué falta."
+          }
+        ]
+      },
+      "etiquetas": ["http", "codigos-de-estado"],
+      "fuentes": [
+        {
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "MDN: 400-499 son errores del cliente y 500-599 errores del servidor."
         }
       ],
       "origen": "generada-revisada",

@@ -98,6 +98,8 @@ export const NOMBRE_FAMILIA: Record<string, string> = {
   embeddings: 'Embeddings',
   'errores-validacion': 'Errores y validación',
   'es-moderno': 'JavaScript moderno',
+  // En react y node, lo primero que se aprende de cada uno.
+  fundamentos: 'Lo básico',
   escalado: 'Escalado',
   estado: 'Estado',
   'evals-alucinaciones': 'Evals y alucinaciones',
@@ -109,6 +111,7 @@ export const NOMBRE_FAMILIA: Record<string, string> = {
   genericos: 'Genéricos',
   git: 'Git',
   hooks: 'Hooks',
+  html: 'HTML y accesibilidad',
   http: 'HTTP',
   indices: 'Índices',
   ingles: 'En inglés',

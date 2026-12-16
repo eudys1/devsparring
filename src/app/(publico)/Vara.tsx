@@ -36,9 +36,7 @@ export function ConmutadorVara({ etiqueta = 'Se juzga de' }: { etiqueta?: string
       aria-label={`${etiqueta}: junior o senior`}
       className="inline-flex shrink-0 items-center gap-0.5 rounded-r border-2 border-ink bg-papel-2 p-0.5 text-tinta shadow-[var(--dura)]"
     >
-      <span className="hidden px-2.5 font-mono text-[0.625rem] uppercase tracking-[0.12em] opacity-70 sm:inline">
-        {etiqueta}
-      </span>
+      <span className="hidden px-2.5 text-[0.75rem] opacity-80 sm:inline">{etiqueta}</span>
       {(['junior', 'senior'] as const).map((n) => {
         const activo = vara === n;
         return (

@@ -276,6 +276,124 @@
       ],
       "origen": "generada-revisada",
       "estado": "publicada"
+    },
+    {
+      "id": "react-renderizado-05",
+      "version": 1,
+      "pista": "react",
+      "familia": "renderizado",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Qué quiere decir que un componente de React tiene que ser puro? ¿Por qué en desarrollo ves que se ejecuta dos veces?",
+        "en": "What does it mean that a React component must be pure, and why does it run twice in development?"
+      },
+      "rubrica": {
+        "junior": [
+          "Dice que con las mismas props y estado devuelve lo mismo y no cambia nada de fuera durante el render",
+          "Explica que Strict Mode lo llama dos veces en desarrollo para detectar fallos"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Dice dónde van los efectos secundarios: en manejadores de eventos o en useEffect"
+        ]
+      },
+      "respuestaModelo": "Puro quiere decir dos cosas: con las mismas props y el mismo estado devuelve siempre el mismo JSX, y mientras renderiza no cambia nada que existiera antes, como una variable de fuera, un array recibido o el DOM. Las cosas con efecto, como guardar o pedir datos, van en manejadores de eventos o en `useEffect`. En desarrollo, el modo estricto (Strict Mode) llama a cada componente dos veces a propósito: si es puro no pasa nada, y si no lo es, el fallo salta a la vista. En producción solo se llama una vez.",
+      "resumen": "Mismas props y estado, mismo JSX, y sin cambiar nada de fuera al renderizar. Strict Mode lo llama dos veces en desarrollo para destapar lo que no es puro.",
+      "test": {
+        "enunciado": "En desarrollo, el `console.log` de tu componente sale dos veces en cada render. ¿Qué pasa?",
+        "correcta": 0,
+        "opciones": [
+          {
+            "texto": "Es el modo estricto, que en desarrollo llama dos veces a cada componente para detectar los que no son puros",
+            "porque": "Es intencionado y en producción no ocurre."
+          },
+          {
+            "texto": "Tienes un bug grave: el componente está montado dos veces en el árbol y hay que buscar el duplicado",
+            "porque": "No hay nada duplicado; es una comprobación de React en desarrollo."
+          },
+          {
+            "texto": "Es un fallo del navegador al recargar en caliente",
+            "porque": "No tiene que ver con el navegador; lo hace React a propósito."
+          },
+          {
+            "texto": "Que el estado se ha inicializado dos veces y has perdido datos",
+            "porque": "El estado no se pierde; React solo repite la llamada para comprobar."
+          }
+        ]
+      },
+      "etiquetas": ["react", "renderizado", "strict-mode"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/keeping-components-pure",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: componentes puros; Strict Mode llama dos veces a cada componente en desarrollo."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
+    },
+    {
+      "id": "react-renderizado-06",
+      "version": 1,
+      "pista": "react",
+      "familia": "renderizado",
+      "tipo": "fundamento",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "alta",
+      "texto": {
+        "es": "¿Cuándo vuelve a renderizar React un componente?",
+        "en": "When does React re-render a component?"
+      },
+      "rubrica": {
+        "junior": [
+          "Nombra el primer render y el cambio de estado del componente",
+          "Sabe que si se renderiza el padre se renderizan también los hijos"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Distingue renderizar (llamar al componente) de cambiar el DOM (solo lo que difiere)"
+        ]
+      },
+      "respuestaModelo": "Hay render en dos casos: la primera vez, al montarse, y cuando cambia un estado, del propio componente o de uno de sus padres. Cuando un componente se renderiza, por defecto se renderizan también todos los que tiene dentro, aunque sus props no hayan cambiado. Renderizar quiere decir que React vuelve a llamar a tu función; no quiere decir que cambie todo el DOM. Después React compara el resultado con el anterior y solo toca en el DOM lo que es distinto.",
+      "resumen": "Al montarse y cuando cambia el estado del componente o de un padre; si se renderiza el padre, también los hijos. Renderizar es llamar a la función, no rehacer el DOM.",
+      "test": {
+        "enunciado": "Cambia un estado en `<App>`. Su hijo `<Cabecera>` no recibe props. ¿Se vuelve a renderizar?",
+        "correcta": 1,
+        "opciones": [
+          {
+            "texto": "No: React solo renderiza los hijos cuyas props han cambiado desde el render anterior",
+            "porque": "Eso pasa solo si envuelves el hijo con memo; por defecto se renderizan todos."
+          },
+          {
+            "texto": "Sí: por defecto, al renderizarse el padre se renderizan todos sus hijos, tengan props o no",
+            "porque": "React vuelve a llamar a los hijos y luego solo cambia en el DOM lo que difiere."
+          },
+          {
+            "texto": "No, porque un componente sin props nunca se vuelve a renderizar",
+            "porque": "Tener props o no da igual: se renderiza porque se renderiza su padre."
+          },
+          {
+            "texto": "Solo si `<Cabecera>` tiene su propio estado",
+            "porque": "El estado propio es otro motivo de render, pero no el único."
+          }
+        ]
+      },
+      "etiquetas": ["react", "renderizado"],
+      "fuentes": [
+        {
+          "url": "https://react.dev/learn/render-and-commit",
+          "fecha": "2026-12-16",
+          "tipo": "leida",
+          "nota": "react.dev: hay render en el montaje y cuando cambia el estado del componente o de un ancestro; los hijos se vuelven a renderizar."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "publicada"
     }
   ]
 }

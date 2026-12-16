@@ -4,7 +4,15 @@
 // aparte de la concha porque necesita la ruta del navegador (cliente) y la
 // concha es un componente de servidor. Los iconos son funciones y por eso las
 // entradas se definen aquí, no en la concha.
-import { BookOpen, ClipboardList, Flame, History, Route, UserRound } from 'lucide-react';
+import {
+  BookOpen,
+  ClipboardList,
+  Flame,
+  History,
+  LibraryBig,
+  Route,
+  UserRound,
+} from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
@@ -13,15 +21,16 @@ const GRUPOS = [
     titulo: 'Entrenar',
     entradas: [
       { href: '/inicio', texto: 'Inicio', Icono: Flame },
+      { href: '/desde-cero', texto: 'Desde cero', Icono: Route },
       { href: '/practicar', texto: 'Practicar', Icono: BookOpen },
-      { href: '/pistas', texto: 'Temario', Icono: Route },
+      { href: '/pistas', texto: 'Temario', Icono: LibraryBig },
     ],
   },
   {
     titulo: 'Lo tuyo',
     entradas: [
       { href: '/historial', texto: 'Historial', Icono: History, soloCarril: true },
-      { href: '/entrevistas', texto: 'Entrevistas', Icono: ClipboardList },
+      { href: '/entrevistas', texto: 'Entrevistas', Icono: ClipboardList, soloCarril: true },
       { href: '/cuenta', texto: 'Cuenta', Icono: UserRound },
     ],
   },
@@ -40,7 +49,7 @@ export function NavEnlaces({
   if (variante === 'barra') {
     return (
       <>
-        {/* En la barra del móvil caben cinco: el historial se abre desde Inicio. */}
+        {/* En la barra del móvil caben cinco: el historial y las entrevistas se abren desde Inicio. */}
         {GRUPOS.flatMap((g) => g.entradas)
           .filter((e) => !('soloCarril' in e))
           .map(({ href, texto, Icono }) => {

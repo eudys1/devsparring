@@ -58,7 +58,7 @@ export function InformeSesion({
   const ancho = (n: number) => `${total ? (n / total) * 100 : 0}%`;
   return (
     <div className="pagina">
-      <p className="rotulo">Fin de la sesión · {NOMBRE_NIVEL[nivel].nombre}</p>
+      <p className="rotulo">Fin de la sesión, nivel {NOMBRE_NIVEL[nivel].nombre.toLowerCase()}</p>
       <h1 className="display mt-1 text-[2.5rem] text-tinta">{titulo}</h1>
 
       <div className="mt-8 grid items-start gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
@@ -71,7 +71,8 @@ export function InformeSesion({
               {acierto}%
             </span>
             <span className="text-[1.0625rem] text-tinta-2">
-              de acierto en {total} {total === 1 ? 'pregunta' : 'preguntas'} · {informe.minutos} min
+              de acierto en {total} {total === 1 ? 'pregunta' : 'preguntas'}, en {informe.minutos}{' '}
+              min
             </span>
           </p>
           {/* La forma manda: la barra se lee antes que las cifras */}

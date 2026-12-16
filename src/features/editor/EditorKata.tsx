@@ -131,7 +131,7 @@ export function EditorKata({
   return (
     <div className="overflow-hidden rounded-r border border-linea-fuerte shadow-[inset_0_2px_12px_rgb(0_0_0/0.35)]">
       <div className="flex items-center justify-between border-b border-linea bg-papel px-3 py-1.5 font-mono text-[0.75rem] text-tinta-3">
-        <span>solucion.ts · TypeScript</span>
+        <span>solucion.ts</span>
         <button
           type="button"
           onClick={() => void ejecutar()}
@@ -187,7 +187,7 @@ export function ResultadoTests({ r }: { r: ResultadoEjecucion }) {
                 <span className={c.ok ? 'text-tinta-2' : 'text-tinta'}>{c.nombre}</span>
                 {!c.ok ? (
                   <span className="block text-tinta-3">
-                    esperado {c.esperado} · recibido {c.recibido}
+                    esperado {c.esperado}, recibido {c.recibido}
                   </span>
                 ) : null}
               </span>

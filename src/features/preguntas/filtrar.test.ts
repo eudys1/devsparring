@@ -67,6 +67,23 @@ describe('seleccionar', () => {
     expect(sel.map((x) => x.id)).not.toContain('c');
     expect(sel.map((x) => x.id)).not.toContain('d');
   });
+
+  // Un tramo de la ruta es una lista de familias "pista/familia", no de pistas.
+  it('con familias, solo entran las de esas familias', () => {
+    const lista = [
+      p('a', 'junior'),
+      { ...p('b', 'junior'), familia: 'asincronia' } as Pregunta,
+      { ...p('c', 'junior'), pista: 'react', familia: 'closures' } as Pregunta,
+    ];
+    const sel = seleccionar(lista, {
+      modo: 'flash',
+      nivel: 'junior',
+      cantidad: 10,
+      semilla: 1,
+      familias: ['javascript/asincronia', 'react/closures'],
+    });
+    expect(sel.map((x) => x.id).sort()).toEqual(['b', 'c']);
+  });
 });
 
 describe('paraModo', () => {

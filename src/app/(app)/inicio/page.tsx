@@ -5,6 +5,13 @@ import { obtenerPerfil } from '@/features/cuenta/db';
 import { cargarBanco } from '@/features/preguntas/cargar';
 import { MODOS, PISTAS, type Pista } from '@/features/preguntas/esquema';
 import { publicadas } from '@/features/preguntas/filtrar';
+import {
+  numeroDe,
+  preguntasDeTramo,
+  progresoDe,
+  siguienteTramo,
+  todosLosTramos,
+} from '@/features/desde-cero/plan';
 import { NOMBRE_MODO, NOMBRE_PISTA } from '@/features/preguntas/nombres';
 import { CANTIDAD } from '@/features/sesion/cantidad';
 import {
@@ -18,6 +25,7 @@ import { rachaConRespiro } from '@/features/srs/racha';
 import { State } from '@/features/srs/scheduler';
 import { ahora } from '@/lib/reloj';
 import { supabaseServidor, usuarioActual } from '@/lib/supabase/server';
+import { empezarTramo } from '../desde-cero/acciones';
 import { descartarSesion } from './acciones';
 
 export const metadata = { title: 'Inicio' };
@@ -61,6 +69,9 @@ export default async function Inicio({
   const saludo = hora < 13 ? 'Buenos días' : hora < 20 ? 'Buenas tardes' : 'Buenas noches';
   const primeraVencida = vencidas.map((id) => porId.get(id)).find(Boolean);
   const arranque = primeraVencida?.modos[0] ?? 'flash';
+  // Desde cero: el tramo recomendado ahora, para seguir sin pensar.
+  const tramo = siguienteTramo(banco, tarjetas);
+  const progresoTramo = tramo ? progresoDe(preguntasDeTramo(banco, tramo), tarjetas) : undefined;
   // Lo que toca, repartido por el modo en el que se repasa cada pregunta.
   const reparto = MODOS.map(
     (m) => [m, vencidas.filter((id) => porId.get(id)?.modos[0] === m).length] as const,
@@ -106,8 +117,8 @@ export default async function Inicio({
                 ) : (
                   <p className="mt-1 max-w-[40ch] text-[1.125rem] leading-snug">
                     {total === 0
-                      ? 'Empieza por una sesión de Tipo test: cinco minutos y sabes por dónde andas.'
-                      : 'No tienes nada pendiente. Buen momento para probar un tema nuevo.'}
+                      ? 'Si llevas tiempo sin preparar entrevistas o estás verde, empieza desde cero: un poco de todo, en orden, leyendo antes de ponerte a prueba.'
+                      : 'No tienes nada pendiente. Buen momento para seguir desde cero o probar un tema nuevo.'}
                   </p>
                 )}
                 {reparto.length ? (
@@ -139,14 +150,71 @@ export default async function Inicio({
                   </p>
                 ) : null}
               </div>
-              <Link
-                href={`/practicar?modo=${arranque}`}
-                className={estilosBoton('esquina', 'grande')}
-              >
-                {vencidas.length ? 'Repasar ahora' : 'Nueva sesión'}
-              </Link>
+              {!vencidas.length && total === 0 ? (
+                <Link href="/desde-cero" className={estilosBoton('esquina', 'grande')}>
+                  Empezar desde cero
+                </Link>
+              ) : (
+                <Link
+                  href={`/practicar?modo=${arranque}`}
+                  className={estilosBoton(
+                    !vencidas.length && tramo ? 'normal' : 'esquina',
+                    'grande',
+                  )}
+                >
+                  {vencidas.length ? 'Repasar ahora' : 'Nueva sesión'}
+                </Link>
+              )}
             </div>
           </section>
+
+          {/* Desde cero: el tramo recomendado, con sus dos pasos a mano. */}
+          {tramo && progresoTramo ? (
+            <section aria-labelledby="desde-cero" className="tarjeta px-6 py-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <p id="desde-cero" className="rotulo">
+                  Desde cero: lo recomendado ahora
+                </p>
+                <Link
+                  href="/desde-cero"
+                  className="text-[0.875rem] text-tinta-2 underline decoration-linea-fuerte underline-offset-2 hover:text-tinta"
+                >
+                  Ver el plan entero
+                </Link>
+              </div>
+              <h2 className="mt-1 text-[1.25rem] font-semibold text-tinta">
+                Tramo {numeroDe(tramo)} de {todosLosTramos().length}: {tramo.titulo}
+              </h2>
+              <p className="mt-0.5 text-[0.9375rem] text-tinta-2">{tramo.frase}</p>
+              <div className="mt-3 flex max-w-[30rem] items-center gap-3">
+                <span className="flex-1">
+                  <Progreso
+                    total={progresoTramo.total}
+                    vistas={progresoTramo.vistas}
+                    dominadas={progresoTramo.dominadas}
+                    etiqueta={tramo.titulo}
+                  />
+                </span>
+                <span className="tabular font-mono text-[0.75rem] text-tinta-3">
+                  {progresoTramo.vistas}/{progresoTramo.total}
+                </span>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href={`/desde-cero/${tramo.id}`} className={estilosBoton('normal')}>
+                  1. Aprende
+                </Link>
+                <form action={empezarTramo}>
+                  <input type="hidden" name="tramo" value={tramo.id} />
+                  <button
+                    type="submit"
+                    className={estilosBoton(vencidas.length ? 'normal' : 'esquina')}
+                  >
+                    2. Ponte a prueba
+                  </button>
+                </form>
+              </div>
+            </section>
+          ) : null}
 
           {/* Todas las sesiones a medias, no solo la última: lo respondido ya
               está guardado y cada una se retoma donde se dejó. Van en filas
@@ -171,7 +239,7 @@ export default async function Inicio({
                             {s.pista ? <Ficha>{NOMBRE_PISTA[s.pista]}</Ficha> : null}
                           </p>
                           <p className="tabular mt-0.5 text-[0.8125rem] text-tinta-2">
-                            {s.respondidas} de {de} · empezada el{' '}
+                            {s.respondidas} de {de}, empezada el{' '}
                             {new Date(s.iniciada_en).toLocaleDateString('es-ES', {
                               weekday: 'long',
                               day: 'numeric',
@@ -220,12 +288,20 @@ export default async function Inicio({
                 <h2 id="ultimos" className="text-[1.125rem] font-semibold text-tinta">
                   Últimas respuestas
                 </h2>
-                <Link
-                  href="/historial"
-                  className="text-[0.875rem] text-tinta-2 underline decoration-linea-fuerte underline-offset-2 hover:text-tinta hover:decoration-tinta-3"
-                >
-                  Ver los informes de tus sesiones
-                </Link>
+                <span className="flex flex-wrap gap-x-4">
+                  <Link
+                    href="/historial"
+                    className="text-[0.875rem] text-tinta-2 underline decoration-linea-fuerte underline-offset-2 hover:text-tinta hover:decoration-tinta-3"
+                  >
+                    Ver los informes de tus sesiones
+                  </Link>
+                  <Link
+                    href="/entrevistas"
+                    className="text-[0.875rem] text-tinta-2 underline decoration-linea-fuerte underline-offset-2 hover:text-tinta hover:decoration-tinta-3 md:hidden"
+                  >
+                    Tus entrevistas
+                  </Link>
+                </span>
               </div>
               <ul className="mt-3 divide-y divide-linea border-y border-linea">
                 {ultimas.map((r) => {
@@ -258,12 +334,12 @@ export default async function Inicio({
                           </span>
                         )}
                         <span className="block text-[0.8125rem] text-tinta-3">
-                          {NOMBRE_MODO[r.modo].nombre} ·{' '}
+                          {NOMBRE_MODO[r.modo].nombre}, el{' '}
                           {new Date(r.creada_en).toLocaleDateString('es-ES')}
                         </span>
                       </span>
                       <span className="tabular pr-1 font-mono text-[0.875rem] text-tinta-2">
-                        {r.puntuacion ?? '·'}
+                        {r.puntuacion ?? <span className="sr-only">Sin nota</span>}
                       </span>
                     </li>
                   );

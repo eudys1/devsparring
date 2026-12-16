@@ -45,7 +45,7 @@ export function Dialogo({
                 <Button
                   onPress={close}
                   aria-label="Cerrar"
-                  className="-mr-2 -mt-1 grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-[8px] text-tinta-3 outline-none transition-colors duration-[160ms] ease-salida hover:bg-punto/10 hover:text-tinta data-[focus-visible]:ring-2 data-[focus-visible]:ring-punto"
+                  className="-mr-2 -mt-1 grid h-10 w-10 shrink-0 cursor-pointer place-items-center rounded-[8px] text-tinta-3 outline-none transition-colors duration-[160ms] ease-salida hover:bg-punto/10 hover:text-tinta data-[pressed]:bg-punto/20 data-[focus-visible]:ring-2 data-[focus-visible]:ring-punto"
                 >
                   <X className="h-5 w-5" strokeWidth={2} aria-hidden />
                 </Button>

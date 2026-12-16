@@ -60,13 +60,13 @@ export function RondaViva({ guiones }: { guiones: Guion[] }) {
       <div className="tarjeta franja-modo m-flash relative flex flex-col px-5 pb-5 pt-5 sm:px-7 sm:pb-6 sm:pt-6">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
           <div className="min-w-0">
-            <p className="rotulo">Simulación · pregunta real de {g.pista}</p>
+            <p className="rotulo">Simulación con una pregunta real de {g.pista}</p>
             <p className="mt-1.5 flex items-center gap-2 font-mono text-[0.75rem] text-tinta-2">
               <span className="relative flex h-2 w-2" aria-hidden>
                 <span className="absolute inset-0 animate-ping rounded-full bg-punto/60" />
                 <span className="relative h-2 w-2 rounded-full bg-punto" />
               </span>
-              En directo · asalto {n + 1} de {guiones.length}
+              En directo: asalto {n + 1} de {guiones.length}
             </p>
           </div>
           <ConmutadorVara />
