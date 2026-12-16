@@ -60,7 +60,9 @@ jobs:
 
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          # Fijada (16-12-2026): la 3.x cambió el destino por defecto a la base LOCAL y
+          # con `latest` el workflow dejó de llegar a producción. Subirla a propósito.
+          version: 3.6.0
 
       - name: Enlazar el proyecto
         run: |
@@ -75,14 +77,14 @@ jobs:
       - name: Registrar las aplicadas a mano
         run: |
           for version in 20260914200000 20260915090000 20260929120000; do
-            supabase migration repair --status applied "$version"
+            supabase migration repair --remote --password "$SUPABASE_DB_PASSWORD" --status applied "$version"
           done
 
       - name: Aplicar las pendientes
-        run: supabase db push
+        run: supabase db push --remote --password "$SUPABASE_DB_PASSWORD"
 
       - name: Regenerar los tipos de la base
-        run: supabase gen types typescript --linked --schema public > src/lib/supabase/tipos.ts
+        run: supabase gen types typescript --remote --schema public > src/lib/supabase/tipos.ts
 
       - name: Proponer los tipos si han cambiado
         env:

@@ -107,7 +107,12 @@ capturas revisadas y palpa (un HIGH falso: la ronda de la portada cambia sola).
 - **PR #2 del barrido de noviembre** (2 preguntas de "Programar con agentes")
   traída al árbol, reescrita en lenguaje llano, sin las cifras de un solo informe
   como dato firme, y publicada (la 09 y la 10, con sus fuentes). La PR se cierra.
-- **Norma nueva:** cambios directo a `main`, sin PR (`C:\dev\CLAUDE.md`).
+- **Migraciones rotas por la CLI:** el push del 16-12 falló porque `setup-cli`
+  con `latest` instaló la 3.x, que apunta por defecto a la base local
+  (`ECONNREFUSED 127.0.0.1:54322`). Ahora el workflow fija la 3.6.0 y pasa
+  `--remote` y la contraseña a `repair`, `db push` y `gen types`.
+- **Normas nuevas** (`C:\dev\CLAUDE.md`): cambios directo a `main` sin PR, y
+  mensajes de commit sin firma.
 
 ## Bloqueos (dependen de Eudys)
 
