@@ -134,7 +134,7 @@
     },
     {
       "id": "ts-configuracion-04",
-      "version": 2,
+      "version": 3,
       "pista": "typescript",
       "familia": "configuracion",
       "tipo": "definicion",
@@ -190,7 +190,74 @@
         }
       ],
       "origen": "generada-revisada",
-      "estado": "publicada"
+      "estado": "obsoleta",
+      "motivoObsoleta": "Desde TypeScript 7.0 (8 de julio de 2026), `tsc` usa un compilador nativo escrito en Go (antes en código `tsgo`) y ya no es el `tsc` lento en JavaScript: Microsoft reporta builds completos hasta 10 veces más rápidos. El dato clave de la rúbrica y de `respuestaModelo`, que esbuild y SWC son 'muchísimo más rápidos' que `tsc`, ya no describe la situación de 2027. Ver ts-configuracion-09 con el dato actualizado."
+    },
+    {
+      "id": "ts-configuracion-09",
+      "version": 1,
+      "pista": "typescript",
+      "familia": "configuracion",
+      "tipo": "definicion",
+      "modos": ["flash", "verbal"],
+      "nivelMinimo": "junior",
+      "frecuencia": "media",
+      "texto": {
+        "es": "¿Qué pasos sigue tu código TypeScript hasta llegar a JavaScript, y qué controla el `target` del `tsconfig.json` en ese proceso?",
+        "en": "What happens to your TypeScript code on its way to becoming JavaScript, and what does `target` in `tsconfig.json` control in that process?"
+      },
+      "rubrica": {
+        "junior": [
+          "Sabe que el compilador `tsc` (u otra herramienta de build) convierte `.ts` en `.js`, quitando los tipos"
+        ],
+        "senior": [
+          "Lo anterior",
+          "Explica que `target` decide a qué versión de ECMAScript se transpila la sintaxis moderna (por ejemplo `ES2020`)",
+          "Explica que un `target` muy antiguo genera código más compatible pero más verboso (transpila arrow functions, clases, etc.)",
+          "Sabe que desde TypeScript 7 (julio de 2026) `tsc` usa un compilador nativo en Go, varias veces más rápido que el `tsc` anterior en JavaScript, y que herramientas como esbuild o SWC siguen sin comprobar tipos (eso sigue siendo trabajo de `tsc --noEmit`)"
+        ]
+      },
+      "respuestaModelo": "El compilador (`tsc`, que desde TypeScript 7 corre de forma nativa en vez de sobre JavaScript) coge tus `.ts`, les quita los tipos y te da `.js`. Por el camino también reescribe la sintaxis que el entorno de destino no entienda. Eso lo decide el `target`: con `target: 'ES2015'`, una arrow function o una clase se reescriben con funciones de las de antes para navegadores viejos; con uno moderno como `ES2020`, se deja casi todo tal cual, y el código sale más corto pero no funciona en entornos antiguos. Un detalle que suelen preguntar: herramientas como esbuild o SWC siguen sin comprobar tipos al transpilar, así que aunque ya no sean la única vía rápida, lo normal sigue siendo usar `tsc --noEmit` solo para revisar los tipos y dejar la generación del JavaScript a la herramienta de build del proyecto.",
+      "resumen": "`tsc` (nativo desde TypeScript 7) quita los tipos y reescribe la sintaxis que el entorno no entienda. `target` dice a qué versión de JavaScript se baja: con uno antiguo, las arrow functions y las clases se reescriben.",
+      "test": {
+        "enunciado": "¿Qué decide el `target` de `tsconfig.json`?",
+        "correcta": 2,
+        "opciones": [
+          {
+            "texto": "Qué archivos `.ts` se compilan.",
+            "porque": "Eso lo deciden `include`, `exclude` y `files`."
+          },
+          {
+            "texto": "Si el compilador comprueba o no los tipos antes de generar el JavaScript.",
+            "porque": "La comprobación de tipos no depende del `target`; la endurecen flags como `strict`."
+          },
+          {
+            "texto": "A qué versión de ECMAScript se transpila la sintaxis.",
+            "porque": "Con un `target` antiguo, las arrow functions o las clases se reescriben para entornos que no las soportan."
+          },
+          {
+            "texto": "La carpeta donde se escribe el JavaScript.",
+            "porque": "Eso es `outDir`, la carpeta de salida."
+          }
+        ]
+      },
+      "etiquetas": ["configuracion"],
+      "fuentes": [
+        {
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+          "fecha": "2027-01-01",
+          "tipo": "leida",
+          "nota": "Anuncio de TypeScript 7.0 (8 de julio de 2026): compilador nativo en Go, builds hasta 10x más rápidos que el `tsc` anterior en JavaScript."
+        },
+        {
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/",
+          "fecha": "2027-01-01",
+          "tipo": "leida",
+          "nota": "TypeScript 7.1 (17 de diciembre de 2026), siguiente versión tras el compilador nativo; confirma que sigue la línea de TypeScript 7."
+        }
+      ],
+      "origen": "generada-revisada",
+      "estado": "borrador"
     }
   ]
 }
